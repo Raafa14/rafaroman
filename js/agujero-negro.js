@@ -17,7 +17,13 @@ import { movimientoActivo } from "./movimiento.js";
 import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
-const ms = (nombre, porDefecto) => parseFloat(leerToken(nombre)) || porDefecto;
+/* duración de un token en ms: acepta «700ms» y «2.4s» */
+const ms = (nombre, porDefecto) => {
+  const v = leerToken(nombre);
+  const n = parseFloat(v);
+  if (!n) return porDefecto;
+  return /\ds$/.test(v) ? n * 1000 : n;
+};
 const aRgb = (hex) => {
   const h = (hex || "#ffffff").replace("#", "");
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
