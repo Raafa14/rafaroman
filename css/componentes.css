@@ -55,6 +55,19 @@ a:hover { color: var(--c-lila-claro); }
   color: var(--c-texto-suave);
 }
 
+/* Etiqueta con icono: «✳ AUTOMATIZACIÓN CON IA». El icono es una chispa plana
+   (rayos redondeados) en lila, del mismo alto que el texto */
+.etiqueta--icono { display: inline-flex; align-items: center; gap: var(--e-2); }
+.etiqueta__icono {
+  inline-size: 1.35em;
+  block-size: 1.35em;
+  flex: none;
+  fill: none;
+  stroke: var(--c-lila);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
 /* ── Insignia (pastilla con borde: "Cursando 2º DAW") ────── */
 .insignia {
   display: inline-flex;
