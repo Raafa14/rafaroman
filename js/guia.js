@@ -10,7 +10,7 @@ const textos = {
   es: {
     rol: "Desarrollador web",
     saludo: "Hola, soy",
-    frase: "Diseño y desarrollo webs rápidas, claras y accesibles.",
+    frase: "Hago webs para negocios reales y automatizo procesos con IA.",
     proyectos: "Proyectos",
     contacto: "Contacto",
     otroLado: "Al otro lado del horizonte",
@@ -20,7 +20,7 @@ const textos = {
   en: {
     rol: "Web developer",
     saludo: "Hi, I'm",
-    frase: "I design and build fast, clear and accessible websites.",
+    frase: "I build websites for real businesses and automate processes with AI.",
     proyectos: "Projects",
     contacto: "Contact",
     otroLado: "Beyond the event horizon",
@@ -64,8 +64,8 @@ function iniciarMaqueta() {
   });
   document.getElementById("volver").addEventListener("click", () => viaje.volver());
 
-  /* En la maqueta los enlaces de las tarjetas no navegan */
-  escena.querySelectorAll(".tarjeta, [href='#contacto']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+  /* En la maqueta las tarjetas de ejemplo no navegan */
+  escena.querySelectorAll(".tarjeta").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
   iniciarIdioma(escena);
 }
