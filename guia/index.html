@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guía de estilos Rafa Roman</title>
+  <meta name="description" content="Colores, tipografía, espaciado, componentes y movimiento del portafolio de Rafa Roman.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/guia.css">
+  <script type="module" src="../js/guia.js"></script>
+</head>
+<body>
+
+<header class="guia-cabecera">
+  <div class="guia-ancho">
+    <p class="etiqueta">Portafolio · 2026 · Guía de estilos v0.1</p>
+    <h1>Rafa Roman</h1>
+    <p class="guia-intro">Espacio profundo en azul marino y morado, un único acento lila y un agujero negro como pieza central. Esta página es la referencia: todo lo que se construya en la web sale de estos tokens y componentes.</p>
+    <nav class="guia-indice" aria-label="Secciones de la guía">
+      <a href="#portada">Portada</a>
+      <a href="#color">Color</a>
+      <a href="#tipografia">Tipografía</a>
+      <a href="#espaciado">Espaciado</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#movimiento">Movimiento</a>
+      <a href="#responsive">Responsive</a>
+      <a href="#pendiente">Contenido</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Portada ─────────────────────────────────────────── -->
+  <section class="guia-seccion" id="portada" aria-labelledby="t-portada">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-portada">Portada (diseño 08)</h2>
+      <p>Maqueta funcional. Pulsa <strong>Proyectos</strong> para ver el efecto «Cruzar el horizonte». El interruptor de abajo apaga el movimiento, y entonces el cambio es un fundido corto.</p>
+    </div>
+
+    <div class="guia-ancho">
+      <div class="escena maqueta" id="maqueta">
+        <canvas class="escena__estrellas" aria-hidden="true"></canvas>
+        <div class="escena__marco">
+          <div class="escena__barra">
+            <span class="etiqueta">Portafolio · 2026</span>
+          </div>
+
+          <div class="portada" id="maqueta-portada">
+            <div class="portada__texto">
+              <span class="etiqueta" data-cae data-i18n="rol">Desarrollador web</span>
+              <h1 class="resalte" data-cae>Rafa Roman</h1>
+              <p class="portada__frase" data-cae data-i18n="frase">Hago webs para negocios reales y automatizo procesos con IA.</p>
+              <div class="portada__acciones" data-cae>
+                <a class="boton boton--primario" href="#proyectos" id="ir-proyectos" data-i18n="proyectos">Proyectos</a>
+                <a class="boton boton--borde" href="mailto:churre9834@gmail.com" data-i18n="contacto">Contacto</a>
+              </div>
+            </div>
+            <div class="agujero" aria-hidden="true">
+              <canvas class="agujero__lienzo"></canvas>
+              <div class="agujero__horizonte"></div>
+            </div>
+          </div>
+
+          <section class="vista-proyectos" id="maqueta-proyectos" hidden aria-labelledby="t-proyectos">
+            <div class="vista-proyectos__cabecera">
+              <span class="etiqueta" data-i18n="otroLado">Al otro lado del horizonte</span>
+              <h2 id="t-proyectos" data-i18n="proyectos">Proyectos</h2>
+            </div>
+            <div class="rejilla-proyectos">
+              <a class="tarjeta" href="#portada" data-sale>
+                <span class="etiqueta">Ejemplo · 2026</span>
+                <h3>Proyecto de ejemplo 1</h3>
+                <p>Una línea sobre qué problema resuelve y para quién.</p>
+                <ul class="tarjeta__pila"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+              </a>
+              <a class="tarjeta" href="#portada" data-sale>
+                <span class="etiqueta">Ejemplo · 2025</span>
+                <h3>Proyecto de ejemplo 2</h3>
+                <p>Una línea sobre qué problema resuelve y para quién.</p>
+                <ul class="tarjeta__pila"><li>Accesibilidad</li><li>Rendimiento</li></ul>
+              </a>
+              <a class="tarjeta" href="#portada" data-sale>
+                <span class="etiqueta">Ejemplo · 2025</span>
+                <h3>Proyecto de ejemplo 3</h3>
+                <p>Una línea sobre qué problema resuelve y para quién.</p>
+                <ul class="tarjeta__pila"><li>Diseño</li><li>Responsive</li></ul>
+              </a>
+            </div>
+            <div><button class="boton boton--borde" type="button" id="volver" data-i18n="volver">Volver a la portada</button></div>
+          </section>
+
+          <div class="escena__barra">
+            <div class="idioma" role="group" aria-label="Idioma">
+              <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+              <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+            </div>
+            <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
+              <span data-i18n="animacion">Animación</span>
+              <span class="interruptor__pista" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guia-ancho">
+      <ol class="guia-fases">
+        <li><span class="etiqueta">0 – 1,4 s · Absorción</span><p>Las estrellas caen en espiral, cada vez más rápido, se calientan al acercarse y desaparecen en el horizonte. El nombre, la frase y los botones se estiran hacia el agujero y se los traga.</p></li>
+        <li><span class="etiqueta">0,9 – 1,9 s · Horizonte</span><p>El disco gira a toda velocidad y el agujero crece hasta que el negro llena la pantalla. Es el momento en que «entras».</p></li>
+        <li><span class="etiqueta">1,9 – 4 s · Al otro lado</span><p>Nos alejamos de otro agujero en el centro, las estrellas salen disparadas y los proyectos salen girando del agujero hasta su sitio. Al final el agujero colapsa con un destello. El botón Atrás hace el camino inverso.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Color ───────────────────────────────────────────── -->
+  <section class="guia-seccion" id="color" aria-labelledby="t-color">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-color">Color</h2>
+      <p>Tema oscuro único, a propósito: la web es el espacio. El lila es el único acento; el tono melocotón del disco solo vive dentro del agujero negro. Los contrastes están medidos sobre <code>--c-espacio</code>.</p>
+      <div class="muestras">
+        <figure class="muestra" data-color="vacio"><div></div><figcaption><b>--c-vacio</b><code>#07061A</code><span>Viñetas, centro de la escena</span></figcaption></figure>
+        <figure class="muestra" data-color="espacio"><div></div><figcaption><b>--c-espacio</b><code>#0E0C2B</code><span>Fondo base</span></figcaption></figure>
+        <figure class="muestra" data-color="nebulosa"><div></div><figcaption><b>--c-nebulosa</b><code>#1D1650</code><span>Superficies, tarjetas</span></figcaption></figure>
+        <figure class="muestra" data-color="borde"><div></div><figcaption><b>--c-borde</b><code>#3A3180</code><span>Divisores decorativos · 1,8:1, no para controles</span></figcaption></figure>
+        <figure class="muestra" data-color="lila"><div></div><figcaption><b>--c-lila</b><code>#B49CFF</code><span>Acento · 8,3:1</span></figcaption></figure>
+        <figure class="muestra" data-color="lila-claro"><div></div><figcaption><b>--c-lila-claro</b><code>#D9CCFF</code><span>Hover, foco · 12,7:1</span></figcaption></figure>
+        <figure class="muestra" data-color="texto"><div></div><figcaption><b>--c-texto</b><code>#EFEAFF</code><span>Texto principal · 16,2:1</span></figcaption></figure>
+        <figure class="muestra" data-color="texto-suave"><div></div><figcaption><b>--c-texto-suave</b><code>#AAA3D6</code><span>Texto secundario · 8,1:1</span></figcaption></figure>
+        <figure class="muestra" data-color="sobre-lila"><div></div><figcaption><b>--c-sobre-lila</b><code>#160F3D</code><span>Texto sobre lila · 7,8:1</span></figcaption></figure>
+        <figure class="muestra" data-color="disco"><div></div><figcaption><b>--c-disco</b><code>#FFD9B8</code><span>Solo en el disco de acreción</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tipografía ──────────────────────────────────────── -->
+  <section class="guia-seccion" id="tipografia" aria-labelledby="t-tipografia">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-tipografia">Tipografía</h2>
+      <p>Tres familias de Google Fonts, cada una con un papel. Los tamaños son fluidos con <code>clamp()</code>: crecen con la pantalla entre 360 y 1280 px sin saltos.</p>
+      <div class="familias">
+        <div class="familia"><span class="etiqueta">Display · Unbounded 600</span><p class="familia__muestra familia__muestra--display">Rafa Roman</p><p>Titulares y nombre. Geométrica y ancha, con aire espacial. Solo en títulos.</p></div>
+        <div class="familia"><span class="etiqueta">Texto · Manrope 400–700</span><p class="familia__muestra familia__muestra--texto">Hago webs para negocios reales.</p><p>Párrafos, botones y tarjetas. Muy legible en tamaños pequeños.</p></div>
+        <div class="familia"><span class="etiqueta">Utilidad · JetBrains Mono 500</span><p class="familia__muestra familia__muestra--mono">PORTAFOLIO · 2026</p><p>Etiquetas, fechas, tecnologías. Siempre en mayúsculas con espaciado.</p></div>
+      </div>
+      <div class="escala">
+        <div class="escala__fila"><code>--t-heroe</code><span class="etiqueta">40 → 80 px</span><p class="escala--heroe">Hola, soy</p></div>
+        <div class="escala__fila"><code>--t-titulo</code><span class="etiqueta">28 → 40 px</span><p class="escala--titulo">Proyectos</p></div>
+        <div class="escala__fila"><code>--t-subtitulo</code><span class="etiqueta">20 → 24 px</span><p class="escala--subtitulo">Frase de presentación</p></div>
+        <div class="escala__fila"><code>--t-texto</code><span class="etiqueta">16 → 18 px</span><p class="escala--texto">Texto de párrafo. Máximo 62 caracteres por línea.</p></div>
+        <div class="escala__fila"><code>--t-pequeno</code><span class="etiqueta">14 → 15 px</span><p class="escala--pequeno">Botones y notas</p></div>
+        <div class="escala__fila"><code>--t-etiqueta</code><span class="etiqueta">11 → 12 px</span><p class="etiqueta">Etiqueta mono</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Espaciado ───────────────────────────────────────── -->
+  <section class="guia-seccion" id="espaciado" aria-labelledby="t-espaciado">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-espaciado">Espaciado y formas</h2>
+      <p>Base de 4 px. Los grupos se separan con <code>gap</code> en flex o grid, nunca con márgenes sueltos. El margen lateral nunca baja de 16 px.</p>
+      <div class="espacios">
+        <div class="espacio" data-espacio="1"><code>--e-1</code><span>4</span><i></i></div>
+        <div class="espacio" data-espacio="2"><code>--e-2</code><span>8</span><i></i></div>
+        <div class="espacio" data-espacio="3"><code>--e-3</code><span>12</span><i></i></div>
+        <div class="espacio" data-espacio="4"><code>--e-4</code><span>16</span><i></i></div>
+        <div class="espacio" data-espacio="5"><code>--e-5</code><span>24</span><i></i></div>
+        <div class="espacio" data-espacio="6"><code>--e-6</code><span>32</span><i></i></div>
+        <div class="espacio" data-espacio="7"><code>--e-7</code><span>48</span><i></i></div>
+        <div class="espacio" data-espacio="8"><code>--e-8</code><span>48 → 96 · secciones</span><i></i></div>
+      </div>
+      <div class="formas">
+        <div class="forma forma--boton"><code>--r-boton</code><span>8 px</span></div>
+        <div class="forma forma--tarjeta"><code>--r-tarjeta</code><span>16 px</span></div>
+        <div class="forma forma--pastilla"><code>--r-pastilla</code><span>redondo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Componentes ─────────────────────────────────────── -->
+  <section class="guia-seccion" id="componentes" aria-labelledby="t-componentes">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-componentes">Componentes</h2>
+
+      <div class="componente">
+        <div class="componente__info"><h3>Botones</h3><p>Uno relleno por pantalla para la acción principal; el resto con borde. Altura mínima de 44 px para el dedo.</p></div>
+        <div class="componente__demo">
+          <a class="boton boton--primario" href="#componentes">Proyectos</a>
+          <a class="boton boton--borde" href="#componentes">Contacto</a>
+          <button class="boton boton--borde" type="button" disabled>Desactivado</button>
+        </div>
+      </div>
+
+      <div class="componente">
+        <div class="componente__info"><h3>Etiqueta</h3><p>Texto mono en mayúsculas para contexto: año, rol, tecnologías.</p></div>
+        <div class="componente__demo"><span class="etiqueta">Portafolio · 2026</span><span class="etiqueta">Desarrollador web</span></div>
+      </div>
+
+      <div class="componente">
+        <div class="componente__info"><h3>Selector de idioma</h3><p>Dos botones con <code>aria-pressed</code>. El activo va relleno de lila.</p></div>
+        <div class="componente__demo">
+          <div class="idioma" role="group" aria-label="Idioma (ejemplo)">
+            <button type="button" aria-pressed="true">ES</button>
+            <button type="button" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="componente">
+        <div class="componente__info"><h3>Interruptor de animación</h3><p>Un <code>role="switch"</code>. Arranca según la preferencia del sistema (<code>prefers-reduced-motion</code>) y, si la persona lo cambia, se recuerda.</p></div>
+        <div class="componente__demo">
+          <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
+            <span>Animación</span><span class="interruptor__pista" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="componente">
+        <div class="componente__info"><h3>Tarjeta de proyecto</h3><p>Toda la tarjeta es un enlace. Al pasar por encima sube 3 px y el borde se vuelve lila. La rejilla usa <code>repeat(auto-fill, minmax(min(100%, 17rem), 1fr))</code>, sin breakpoints.</p></div>
+        <div class="componente__demo componente__demo--ancho">
+          <a class="tarjeta" href="#componentes">
+            <span class="etiqueta">Ejemplo · 2026</span>
+            <h3>Proyecto de ejemplo</h3>
+            <p>Una línea sobre qué problema resuelve y para quién.</p>
+            <ul class="tarjeta__pila"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+          </a>
+        </div>
+      </div>
+
+      <div class="componente">
+        <div class="componente__info"><h3>Agujero negro</h3><p>Se renderiza con la tarjeta gráfica: cada píxel sigue un rayo de luz que la gravedad curva. Así aparecen solos el arco de luz por encima de la sombra, la imagen fina por debajo y el anillo de fotones. El disco gira más rápido por dentro y el lado que viene hacia ti brilla más. Si el navegador no tiene WebGL, se usa un dibujo 2D. Con el movimiento desactivado se queda quieto.</p></div>
+        <div class="componente__demo componente__demo--centro">
+          <div class="agujero agujero--muestra" aria-hidden="true">
+            <canvas class="agujero__lienzo"></canvas>
+            <div class="agujero__horizonte"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Movimiento ──────────────────────────────────────── -->
+  <section class="guia-seccion" id="movimiento" aria-labelledby="t-movimiento">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-movimiento">Movimiento</h2>
+      <p>Un único momento grande (el viaje al agujero negro) y el resto tranquilo: transiciones cortas en hover y foco, y el giro lento del disco.</p>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+          <tbody>
+            <tr><td><code>--m-rapido</code></td><td>150 ms</td><td>Hover, foco, interruptores</td></tr>
+            <tr><td><code>--m-medio</code></td><td>300 ms</td><td>Aparición de elementos</td></tr>
+            <tr><td><code>--m-lento</code></td><td>700 ms</td><td>Volver desde proyectos</td></tr>
+            <tr><td><code>--m-viaje</code></td><td>1600 ms</td><td>Viaje completo al agujero negro</td></tr>
+            <tr><td><code>--ease-salida</code></td><td>cubic-bezier(.2,.8,.2,1)</td><td>General: rápido al empezar, suave al acabar</td></tr>
+            <tr><td><code>--ease-gravedad</code></td><td>cubic-bezier(.55,0,.9,.3)</td><td>Caída: lento al empezar, acelera hacia el centro</td></tr>
+            <tr><td><code>--ease-emerger</code></td><td>cubic-bezier(.16,1,.3,1)</td><td>Salir al otro lado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="reglas">
+        <li>Si el sistema pide menos movimiento, la web arranca con la animación apagada.</li>
+        <li>El interruptor manda sobre el sistema y se recuerda entre visitas.</li>
+        <li>Con la animación apagada: el disco y las estrellas quietos, y el paso a proyectos es un fundido de 0,2 s.</li>
+        <li>Solo se animan <code>transform</code>, <code>opacity</code> y <code>filter</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Responsive ──────────────────────────────────────── -->
+  <section class="guia-seccion" id="responsive" aria-labelledby="t-responsive">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-responsive">Responsive</h2>
+      <ul class="reglas">
+        <li><b>Contenido primero.</b> En móvil va primero el texto y los botones; el agujero negro debajo, más pequeño.</li>
+        <li><b>Móvil primero.</b> El CSS sin consultas es el del móvil; las consultas solo añaden.</li>
+        <li><b>Diseño intrínseco.</b> Tamaños con <code>clamp()</code>, rejillas con <code>minmax()</code> y <code>auto-fill</code>, sin anchos fijos.</li>
+        <li><b>Container queries.</b> La portada pasa a dos columnas cuando su contenedor mide 48 rem o más, no según el dispositivo.</li>
+        <li><b>Altura de pantalla.</b> <code>100svh</code> para la portada, para que la barra del navegador móvil no corte nada; <code>dvh</code> solo en capas que deban seguir a la barra.</li>
+        <li><b>Zonas seguras.</b> Márgenes con <code>env(safe-area-inset-*)</code> para móviles con muesca.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Pendiente ───────────────────────────────────────── -->
+  <section class="guia-seccion" id="pendiente" aria-labelledby="t-pendiente">
+    <div class="guia-ancho guia-pila">
+      <h2 id="t-pendiente">Contenido de la web</h2>
+      <ul class="reglas">
+        <li><b>Frase:</b> «Hago webs para negocios reales y automatizo procesos con IA.»</li>
+        <li><b>Contacto:</b> el botón «Contacto» abre un correo nuevo a <code>churre9834@gmail.com</code>.</li>
+        <li><b>Proyectos:</b> de momento, tres tarjetas de ejemplo para lucir la animación.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="guia-pie">
+  <div class="guia-ancho"><p class="etiqueta">Fuente de verdad: css/tokens.css · css/componentes.css</p></div>
+</footer>
+
+</body>
+</html>

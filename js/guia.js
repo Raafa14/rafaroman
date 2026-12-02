@@ -1,0 +1,42 @@
+/*
+ * Lógica de la página de la guía: monta la maqueta de la portada
+ * con el efecto del agujero negro y el selector de idioma.
+ */
+
+import { iniciarMovimiento } from "./movimiento.js";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js";
+import { iniciarIdioma } from "./idioma.js";
+
+function iniciarMaqueta() {
+  const escena = document.getElementById("maqueta");
+  if (!escena) return;
+
+  const estrellas = new Estrellas(escena.querySelector(".escena__estrellas"));
+  const viaje = crearViaje({
+    escena,
+    agujero: escena.querySelector(".portada .agujero"),
+    motor: crearAgujero(escena.querySelector(".portada .agujero")),
+    portada: document.getElementById("maqueta-portada"),
+    destino: document.getElementById("maqueta-proyectos"),
+    caen: [...escena.querySelectorAll("[data-cae]")],
+    estrellas,
+  });
+
+  document.getElementById("ir-proyectos").addEventListener("click", (e) => {
+    e.preventDefault();
+    viaje.ir();
+  });
+  document.getElementById("volver").addEventListener("click", () => viaje.volver());
+
+  /* En la maqueta las tarjetas de ejemplo no navegan */
+  escena.querySelectorAll(".tarjeta").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+
+  iniciarIdioma(escena);
+}
+
+/* Los ejemplos de componentes no navegan */
+document.querySelectorAll("#componentes a[href='#componentes']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+
+iniciarMovimiento();
+document.querySelectorAll(".agujero:not(.portada .agujero)").forEach((el) => crearAgujero(el));
+iniciarMaqueta();
