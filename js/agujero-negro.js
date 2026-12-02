@@ -553,8 +553,16 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     const resto = [...destino.children].filter((el) => !el.matches("[data-sale]") && !el.querySelector("[data-sale]"));
     return { salen, resto };
   };
-  const centroEscena = () => centro(escena);
-  const escalaEscena = () => { const r = escena.getBoundingClientRect(); return Math.min(r.width, r.height) * 0.5; };
+  /* Parte de la escena que se ve en pantalla: en móvil la lista de proyectos es más alta
+     que la pantalla, y el agujero tiene que aparecer donde está mirando la persona */
+  const zonaVisible = () => {
+    const r = escena.getBoundingClientRect();
+    const arriba = Math.max(r.top, 0), abajo = Math.min(r.bottom, window.innerHeight);
+    const izq = Math.max(r.left, 0), der = Math.min(r.right, window.innerWidth);
+    return { x: (izq + der) / 2, y: (arriba + abajo) / 2, w: der - izq, h: abajo - arriba };
+  };
+  const centroEscena = () => { const z = zonaVisible(); return { x: z.x, y: z.y, w: z.w }; };
+  const escalaEscena = () => { const z = zonaVisible(); return Math.min(z.w, z.h) * 0.5; };
 
   async function fundido(salir, entrar) {
     await salir.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" }).finished;
@@ -726,7 +734,14 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
         ], { duration: viaje * 0.55, delay: viaje * 0.3 + i * 70, easing: emerger, fill: "backwards" });
       });
       reloj = await camara.recorrido({ centro: c, escala: agujero.offsetWidth / 2, desde: 1.55, hasta: 15, duracion: viaje * 0.8, tiempo: reloj, giro: 5, curva: salir });
-      if (motor) motor.tiempo = reloj;
+      if (motor) {
+        /* el agujero de la portada sigue justo donde lo deja la cámara: mismo giro y
+           misma velocidad (que luego frena sola), y dibujado antes de enseñarlo */
+        motor.tiempo = reloj;
+        motor.velocidad = 5;
+        motor.objetivo = 1;
+        motor.dibujar?.();
+      }
       agujero.classList.remove("agujero--oculto");
       lienzo.hidden = true;
       await Promise.all(emergen.map((a) => a.finished));
