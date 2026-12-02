@@ -428,19 +428,23 @@ a.tarjeta:active { scale: 0.98; }
 }
 html:has(.dialogo[open]) { overflow: hidden; }
 
-/* ── Texto que brilla bajo el ratón ───────────────────────────
- * Con ratón, el texto que tienes debajo se alumbra un poco en lila. Solo filter.
+/* ── Luz en el texto ──────────────────────────────────────────
+ * Con ratón, un foco de luz sigue al puntero y alumbra solo las letras de debajo
+ * (js/luz-texto.js pone .luz-texto y la posición --luz-x/--luz-y). El resto del
+ * texto conserva su color (currentColor). Sin la clase, el texto es el de siempre.
  */
-@media (hover: hover) and (pointer: fine) {
-  :is(h1, h2, h3, h4, p, label, li, .etiqueta, .insignia) {
-    transition: filter var(--m-medio) var(--ease-salida);
-  }
-  :is(h1, h2, h3, h4, p, label, li, .etiqueta, .insignia):hover { filter: var(--brillo-texto); }
+.luz-texto {
+  background: radial-gradient(circle var(--luz-radio) at var(--luz-x, -100%) var(--luz-y, -100%), var(--c-luz-texto), currentColor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ── Estela del ratón ─────────────────────────────────────────
  * Capa a pantalla completa en la capa superior (popover manual, js/estela.js),
- * transparente y sin eventos. Cada punto se coloca con --estela-x/y y se apaga solo.
+ * transparente y sin eventos, con un lienzo 2D donde se dibuja la línea.
+ * color y font-size no pintan nada aquí: le pasan al lienzo el color y el grosor
+ * de la estela desde los tokens.
  */
 .estela {
   position: fixed;
@@ -455,19 +459,10 @@ html:has(.dialogo[open]) { overflow: hidden; }
   background: transparent;
   overflow: visible;
   pointer-events: none;
+  color: var(--c-estela);
+  font-size: var(--estela-tamano);
 }
-.estela__punto {
-  position: absolute;
-  inset-block-start: var(--estela-y, -1rem);
-  inset-inline-start: var(--estela-x, -1rem);
-  inline-size: var(--estela-tamano);
-  aspect-ratio: 1;
-  margin: calc(var(--estela-tamano) / -2);
-  border-radius: 50%;
-  background: var(--c-estela);
-  filter: var(--halo-suave);
-  opacity: 0;
-}
+.estela__lienzo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 
 /* ── Agujero negro ────────────────────────────────────────────
  * Se dibuja en un <canvas> desde js/agujero-negro.js (clase AgujeroNegro):

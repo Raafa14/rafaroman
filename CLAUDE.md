@@ -49,6 +49,7 @@ js/idioma.js          textos ES/EN y selector de idioma
 js/efectos.js         efecto «Órbita»: onda al pulsar, lente de las tarjetas, agujero que se agita
 js/contacto.js        diálogo del formulario de contacto y envío a Web3Forms
 js/estela.js          estela de luz que deja el ratón al moverse
+js/luz-texto.js       foco de luz que alumbra las letras bajo el ratón
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
 .github/workflows/calidad.yml       comprobaciones automáticas en cada PR

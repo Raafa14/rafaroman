@@ -90,10 +90,13 @@
   --luz-onda: color-mix(in oklab, var(--c-lila-claro) 45%, transparent); /* aro fino de la onda del formulario */
   --luz-onda-estela: color-mix(in oklab, var(--c-lila) 7%, transparent); /* brillo tenue que deja detrás */
   --c-estela: color-mix(in oklab, var(--c-lila-claro) 80%, transparent); /* puntos de la estela del ratón */
-  --estela-tamano: 0.375rem;   /* 6px: diámetro de cada punto de la estela */
+  --estela-tamano: 0.1875rem;  /* 3px: grosor de la estela en la punta; se afina hacia la cola */
   --brillo-campo: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 45%, transparent)) brightness(1.35); /* campo que toca la onda */
-  --brillo-texto: drop-shadow(0 0 0.6rem color-mix(in oklab, var(--c-lila) 40%, transparent)) brightness(1.1);  /* texto bajo el ratón */
+  --c-luz-texto: #ffffff;     /* color de las letras justo bajo el foco de luz del ratón */
+  --luz-radio: 1.6em;         /* radio del foco que alumbra el texto: una o dos letras */
   --ancho-campo-min: 12rem;    /* ancho mínimo de un campo antes de bajar a la línea siguiente */
+  --desenfoque-gota: blur(6px);        /* el formulario recién escupido o casi absorbido: una gota borrosa */
+  --desenfoque-gota-suave: blur(2px);  /* la gota mientras vuela */
   --luz-lente: color-mix(in oklab, var(--c-lila) 22%, transparent);  /* luz que sigue al puntero en las tarjetas */
   --orbita-grosor: 1.5px;      /* grosor del borde por donde asoma el anillo */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
@@ -106,9 +109,11 @@
   --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */
   --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
   --m-orbita: 2.6s;     /* una vuelta del anillo de luz de botones y tarjetas */
-  --m-abrir: 650ms;    /* el formulario sale del botón Contacto (y vuelve a él al cerrar) */
+  --m-escupir: 900ms;  /* Contacto escupe el formulario: vuelo, choque y rebotes */
+  --m-absorber: 700ms; /* Contacto absorbe el formulario al cerrarlo */
+  --m-abrir: 650ms;    /* fundido del velo de detrás del formulario */
   --m-onda-caja: 1400ms; /* onda que cruza el formulario entero, más lenta para que se vea viajar */
-  --m-estela: 600ms;   /* lo que tarda en apagarse un punto de la estela del ratón */
+  --m-estela: 450ms;   /* lo que tarda en apagarse la cola de la estela del ratón */
   --m-onda: 700ms;
   --m-onda-expansiva: 2.4s; /* aros que se abren por el fondo al colapsar el agujero */
   --m-latido: 2.4s;     /* punto que late en la insignia de estudios */      /* onda gravitatoria al pulsar */
@@ -116,5 +121,4 @@
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
   --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */
   --ease-emerger: cubic-bezier(0.16, 1, 0.3, 1);     /* salir del otro lado */
-  --ease-abrir: cubic-bezier(0.6, 0, 0.15, 1);       /* el formulario despega despacio del botón y se posa suave */
 }

@@ -11,6 +11,7 @@ import { iniciarIdioma } from "./idioma.js";
 import { iniciarEfectos, agitarAlApuntar } from "./efectos.js";
 import { iniciarContacto } from "./contacto.js";
 import { iniciarEstela } from "./estela.js";
+import { iniciarLuzTexto } from "./luz-texto.js";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");
@@ -44,6 +45,7 @@ const botonProyectos = document.getElementById("ir-proyectos");
 
 iniciarEfectos();
 iniciarEstela();
+iniciarLuzTexto();
 iniciarContacto(document.querySelector("[data-contacto]"), document.getElementById("contacto"));
 /* El agujero se agita al apuntar a «Proyectos», salvo mientras dura el viaje */
 agitarAlApuntar(botonProyectos, portada.querySelector(".agujero"),
