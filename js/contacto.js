@@ -44,8 +44,15 @@ export function iniciarContacto(enlace, dialogo) {
   });
 
   dialogo.querySelector("[data-cerrar]").addEventListener("click", () => dialogo.close());
-  /* Pulsar fuera de la caja (en el fondo oscuro) también cierra */
-  dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
+  /* Pulsar fuera de la caja (en el fondo oscuro) también cierra. La caja no tiene relleno
+     propio, así que solo el fondo es el propio <dialog>. Se mira también dónde empezó
+     la pulsación, para no cerrar al terminar fuera una selección de texto. */
+  let empezoFuera = false;
+  dialogo.addEventListener("pointerdown", (e) => { empezoFuera = e.target === dialogo; });
+  dialogo.addEventListener("click", (e) => {
+    if (empezoFuera && e.target === dialogo) dialogo.close();
+    empezoFuera = false;
+  });
 
   formulario.addEventListener("submit", async (e) => {
     e.preventDefault();

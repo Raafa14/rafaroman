@@ -6,7 +6,8 @@ fallos=0
 fallo() { echo "✗ $1"; fallos=$((fallos + 1)); }
 
 # 1. Nada de estilos ni scripts dentro del HTML
-if grep -rnE '\sstyle=|<style|\son[a-z]+=|<script>' --include=*.html . ; then
+if grep -rnE '\sstyle=|<style|\son[a-z]+=' --include=*.html . \
+  || grep -rnE '<script(\s[^>]*)?>' --include=*.html . | grep -v 'src=' ; then
   fallo "Hay estilos o scripts dentro del HTML (style=, <style>, on...=, <script> con código)."
 fi
 
@@ -22,7 +23,7 @@ fi
 
 # 4. La misma versión ?v= en todos los recursos de todas las páginas
 versiones=$(grep -rhoE '\?v=[0-9A-Za-z-]+' --include=*.html . | sort -u)
-if [ "$(echo "$versiones" | wc -l)" -ne 1 ]; then
+if [ -z "$versiones" ] || [ "$(printf '%s\n' "$versiones" | wc -l)" -ne 1 ]; then
   fallo "Los recursos llevan versiones ?v= distintas: $(echo $versiones)"
 fi
 

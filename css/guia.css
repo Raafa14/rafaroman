@@ -199,9 +199,10 @@ code {
 
 /* Muestra del formulario de contacto: la caja del diálogo, sin abrirlo */
 .formulario--muestra {
-  inline-size: min(100%, 34rem);
+  inline-size: min(100%, var(--ancho-dialogo));
+  max-inline-size: none;
   padding: var(--e-5);
   border: var(--borde-fino);
   border-radius: var(--r-tarjeta);
-  background: linear-gradient(160deg, var(--c-nebulosa), var(--c-espacio) 70%);
+  background: var(--fondo-dialogo);
 }

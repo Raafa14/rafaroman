@@ -347,13 +347,12 @@ a.tarjeta:active { scale: 0.98; }
   font-size: var(--t-texto);   /* 16 px o más: iOS no amplía la página al escribir */
   transition: filter var(--m-rapido) var(--ease-salida);
 }
-.campo textarea { min-block-size: 8rem; resize: vertical; }
+.campo textarea { min-block-size: var(--alto-mensaje); resize: vertical; }
 .campo :is(input, textarea):hover { border-color: var(--c-lila); filter: var(--halo-suave); }
 .campo :is(input, textarea):focus-visible { border-color: var(--c-lila); filter: var(--halo-suave); }
 .campo :is(input, textarea):user-invalid { border-style: dashed; border-color: var(--c-lila-claro); }
 
 .formulario__estado { font-size: var(--t-pequeno); color: var(--c-texto-suave); }
-.formulario__estado:empty { display: none; }
 .formulario__estado[data-estado="enviado"] { color: var(--c-lila-claro); }
 .formulario__acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--e-3); }
 .formulario__alternativa { color: var(--c-texto-suave); font-size: var(--t-pequeno); overflow-wrap: anywhere; }
@@ -364,13 +363,13 @@ a.tarjeta:active { scale: 0.98; }
  * empieza encogido (--tiron) y transparente. Con la animación apagada aparece sin más.
  */
 .dialogo {
-  inline-size: min(100% - 2 * var(--e-margen), 34rem);
+  inline-size: min(100% - 2 * var(--e-margen), var(--ancho-dialogo));
   max-inline-size: none;
   max-block-size: calc(100dvh - 2 * var(--e-margen));
-  padding: var(--e-5);
+  padding: 0;                 /* el relleno va en el formulario: así pulsar la caja nunca cuenta como pulsar fuera */
   border: var(--borde-fino);
   border-radius: var(--r-tarjeta);
-  background: linear-gradient(160deg, var(--c-nebulosa), var(--c-espacio) 70%);
+  background: var(--fondo-dialogo);
   color: var(--c-texto);
   overflow: auto;
   opacity: 0;
@@ -395,6 +394,7 @@ a.tarjeta:active { scale: 0.98; }
   .dialogo[open] { opacity: 0; scale: var(--tiron); }
   .dialogo[open]::backdrop { opacity: 0; }
 }
+.dialogo > .formulario { padding: var(--e-5); }
 html:has(.dialogo[open]) { overflow: hidden; }
 
 /* ── Agujero negro ────────────────────────────────────────────
