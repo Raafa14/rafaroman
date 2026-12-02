@@ -7,6 +7,7 @@ import { iniciarMovimiento } from "./movimiento.js";
 import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js";
 import { iniciarIdioma } from "./idioma.js";
 import { iniciarEfectos, agitarAlApuntar } from "./efectos.js";
+import { iniciarEstela } from "./estela.js";
 
 function iniciarMaqueta() {
   const escena = document.getElementById("maqueta");
@@ -47,3 +48,4 @@ iniciarMovimiento();
 document.querySelectorAll(".agujero:not(.portada .agujero)").forEach((el) => crearAgujero(el));
 iniciarMaqueta();
 iniciarEfectos();
+iniciarEstela();

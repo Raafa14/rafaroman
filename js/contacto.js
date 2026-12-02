@@ -2,10 +2,19 @@
  * Formulario de contacto (diálogo #contacto).
  * Mejora progresiva: sin JS, o sin clave de Web3Forms, «Contacto» abre el correo.
  * Con JS, abre el diálogo y envía el formulario a Web3Forms sin salir de la página.
+ * Al abrir, la caja sale del botón «Contacto»: empieza con su tamaño y posición y crece
+ * hasta su sitio con el halo lila. Al cerrar hace el camino de vuelta y se mete en él.
+ * Pulsar en cualquier punto de la caja lanza la onda gravitatoria del efecto «Órbita».
  * El aspecto vive en css/componentes.css (.dialogo, .formulario, .campo).
  */
 
 import { textos } from "./idioma.js";
+import { movimientoActivo } from "./movimiento.js";
+import { subirEstela } from "./estela.js";
+
+function token(nombre) {
+  return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
+}
 
 const CLAVE_PENDIENTE = "PON-AQUI-LA-CLAVE-DE-WEB3FORMS";
 
@@ -31,26 +40,160 @@ export function iniciarContacto(enlace, dialogo) {
       estado.textContent = "";
       return;
     }
-    const idioma = textos[document.documentElement.lang] ? document.documentElement.lang : "es";
     estado.dataset.i18n = clave;
-    estado.textContent = textos[idioma][clave];
+    estado.textContent = textos[idiomaActual()][clave];
+  }
+
+  const telefono = formulario.elements.namedItem("telefono");
+  let animacion = null;
+
+  function idiomaActual() {
+    return textos[document.documentElement.lang] ? document.documentElement.lang : "es";
+  }
+
+  /* Transformación que pone la caja encima del botón, con su tamaño */
+  function desdeElBoton() {
+    const boton = enlace.getBoundingClientRect();
+    const caja = dialogo.getBoundingClientRect();
+    const dx = boton.left + boton.width / 2 - (caja.left + caja.width / 2);
+    const dy = boton.top + boton.height / 2 - (caja.top + caja.height / 2);
+    const sx = boton.width / caja.width;
+    const sy = boton.height / caja.height;
+    return `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+  }
+
+  function opciones() {
+    return { duration: parseFloat(token("--m-abrir")) || 650, easing: token("--ease-abrir") };
+  }
+
+  function abrir() {
+    animacion?.cancel();
+    dialogo.classList.remove("dialogo--cerrando");
+    dialogo.showModal();
+    subirEstela();   /* la estela del ratón, por encima del formulario */
+    if (!movimientoActivo()) return;
+    const halo = token("--halo");
+    animacion = dialogo.animate(
+      [
+        { transform: desdeElBoton(), opacity: 0.3, filter: halo },
+        { opacity: 1, offset: 0.35 },
+        { transform: "none", opacity: 1, filter: "none" },
+      ],
+      opciones(),
+    );
+    /* El contenido aparece cuando la caja ya ha crecido: así no se ve aplastado */
+    formulario.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], opciones());
+  }
+
+  function cerrar() {
+    if (!dialogo.open || dialogo.classList.contains("dialogo--cerrando")) return;
+    if (!movimientoActivo()) { dialogo.close(); return; }
+    dialogo.classList.add("dialogo--cerrando");
+    animacion?.cancel();
+    const { duration } = opciones();
+    formulario.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration * 0.35, fill: "forwards" });
+    animacion = dialogo.animate(
+      [
+        { transform: "none", opacity: 1, filter: "none" },
+        { transform: desdeElBoton(), opacity: 0, filter: token("--halo") },
+      ],
+      { duration: duration * 0.75, easing: token("--ease-gravedad"), fill: "forwards" },
+    );
+    const esta = animacion;
+    esta.finished.then(() => dialogo.close(), () => {}).finally(() => {
+      if (animacion !== esta) return;   /* se volvió a abrir mientras se cerraba: no tocar la nueva */
+      dialogo.classList.remove("dialogo--cerrando");
+      formulario.getAnimations().forEach((a) => a.cancel());
+      esta.cancel();
+      animacion = null;
+    });
   }
 
   enlace.setAttribute("aria-haspopup", "dialog");
   enlace.addEventListener("click", (e) => {
     e.preventDefault();
     if (estado.dataset.estado !== "enviando") ponerEstado(null);
-    dialogo.showModal();
+    abrir();
   });
 
-  dialogo.querySelector("[data-cerrar]").addEventListener("click", () => dialogo.close());
+  /* Pulsar en cualquier punto de la caja lanza una onda desde ahí. Viaja por debajo
+     de los campos y, al pasar, los enciende uno a uno; al llegar al final enciende el borde.
+     Los botones ya tienen su propia onda. */
+  formulario.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest(".boton") || !movimientoActivo()) return;
+    if (animacion?.playState === "running") return;   /* mientras la caja crece, sus medidas aún no son las finales */
+    lanzarOndaCaja(e.clientX, e.clientY);
+  });
+
+  function lanzarOndaCaja(cx, cy) {
+    const caja = formulario.getBoundingClientRect();
+    const x = cx - caja.left;
+    const y = cy - caja.top;
+    /* hasta la esquina más lejana, y un poco más para que salga del todo */
+    const radio = Math.hypot(Math.max(x, caja.width - x), Math.max(y, caja.height - y)) * 1.05;
+    const duracion = parseFloat(token("--m-onda-caja")) || 1400;
+    /* La onda va a velocidad constante: llega a una distancia d en duracion · d / radio */
+    const llegada = (d) => duracion * Math.min(1, d / radio);
+    const distancia = (r) => Math.hypot(
+      Math.max(r.left - cx, 0, cx - r.right),
+      Math.max(r.top - cy, 0, cy - r.bottom),
+    );
+
+    const onda = document.createElement("span");
+    onda.className = "onda-caja";
+    onda.setAttribute("aria-hidden", "true");
+    onda.style.setProperty("--onda-x", `${x}px`);
+    onda.style.setProperty("--onda-y", `${y}px`);
+    formulario.prepend(onda);
+    /* el tamaño lo pone el CSS; aquí solo se calcula cuánto crecer para llegar al final */
+    const escala = (radio * 2) / (onda.offsetWidth || 1);
+    onda.animate(
+      [
+        { transform: "scale(0)", opacity: 0 },
+        { opacity: 1, offset: 0.12 },
+        { opacity: 0.8, offset: 0.7 },
+        { transform: `scale(${escala})`, opacity: 0 },
+      ],
+      { duration: duracion, easing: "linear" },
+    ).finished.then(() => onda.remove(), () => onda.remove());
+
+    /* Cada campo se enciende cuando la onda lo toca */
+    formulario.querySelectorAll(".campo :is(input, textarea)").forEach((campo) => {
+      campo.animate(
+        [{ filter: "none" }, { filter: token("--brillo-campo"), offset: 0.3 }, { filter: "none" }],
+        { duration: duracion * 0.45, delay: llegada(distancia(campo.getBoundingClientRect())), easing: token("--ease-salida") },
+      );
+    });
+
+    /* El borde de la caja brilla cuando la onda llega al final */
+    const borde = dialogo.getBoundingClientRect();
+    const lejos = Math.hypot(Math.max(cx - borde.left, borde.right - cx), Math.max(cy - borde.top, borde.bottom - cy));
+    const cerca = Math.min(cx - borde.left, borde.right - cx, cy - borde.top, borde.bottom - cy);
+    dialogo.animate(
+      [{ filter: "none" }, { filter: token("--halo"), offset: 0.6 }, { filter: "none" }],
+      { duration: llegada(lejos) - llegada(cerca) + duracion * 0.4, delay: llegada(cerca), easing: token("--ease-salida") },
+    );
+  }
+
+  /* Esc también hace la animación de vuelta */
+  dialogo.addEventListener("cancel", (e) => { e.preventDefault(); cerrar(); });
+  dialogo.querySelector("[data-cerrar]").addEventListener("click", cerrar);
+
+  /* Teléfono: el aviso del navegador es genérico; este explica qué falta */
+  telefono?.addEventListener("input", () => telefono.setCustomValidity(""));
+  /* antes de cada envío se vuelve a comprobar, por si ha cambiado el idioma */
+  enviar.addEventListener("click", () => telefono?.setCustomValidity(""));
+  telefono?.addEventListener("invalid", () => {
+    if (telefono.validity.patternMismatch) telefono.setCustomValidity(textos[idiomaActual()].telefonoNoValido);
+  });
+
   /* Pulsar fuera de la caja (en el fondo oscuro) también cierra. La caja no tiene relleno
      propio, así que solo el fondo es el propio <dialog>. Se mira también dónde empezó
      la pulsación, para no cerrar al terminar fuera una selección de texto. */
   let empezoFuera = false;
   dialogo.addEventListener("pointerdown", (e) => { empezoFuera = e.target === dialogo; });
   dialogo.addEventListener("click", (e) => {
-    if (empezoFuera && e.target === dialogo) dialogo.close();
+    if (empezoFuera && e.target === dialogo) cerrar();
     empezoFuera = false;
   });
 

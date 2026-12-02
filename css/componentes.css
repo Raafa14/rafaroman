@@ -338,7 +338,13 @@ a.tarjeta:active { scale: 0.98; }
 .formulario__cabecera { display: grid; gap: var(--e-2); justify-items: start; padding-block-end: var(--e-2); }
 .formulario__titulo { margin: 0; font: 600 var(--t-titulo) / var(--interlineado-titulo) var(--f-display); text-wrap: balance; }
 .formulario__cabecera p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
-.campo { display: grid; gap: var(--e-2); }
+.formulario__nota { font-size: var(--t-etiqueta); font-family: var(--f-mono); color: var(--c-texto-suave); }
+.formulario__fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ancho-campo-min)), 1fr));
+  gap: var(--e-4);
+}
+.campo { display: grid; gap: var(--e-2); align-content: start; }
 .campo label {
   font: 500 var(--t-etiqueta) / 1.4 var(--f-mono);
   letter-spacing: var(--tracking-etiqueta);
@@ -369,8 +375,9 @@ a.tarjeta:active { scale: 0.98; }
 
 /* ── Diálogo ──────────────────────────────────────────────────
  * <dialog> nativo abierto con showModal(): atrapa el foco, Esc cierra y el
- * foco vuelve al botón que lo abrió. Emerge desde dentro, como del horizonte:
- * empieza encogido (--tiron) y transparente. Con la animación apagada aparece sin más.
+ * foco vuelve al botón que lo abrió. La caja sale del botón que la abre y vuelve
+ * a él al cerrar (js/contacto.js, con la Web Animations API). Con la animación
+ * apagada aparece y desaparece sin más. El velo de detrás es suave (--c-velo).
  */
 .dialogo {
   inline-size: min(100% - 2 * var(--e-margen), var(--ancho-dialogo));
@@ -382,30 +389,85 @@ a.tarjeta:active { scale: 0.98; }
   background: var(--fondo-dialogo);
   color: var(--c-texto);
   overflow: auto;
-  opacity: 0;
-  scale: var(--tiron);
-  transition:
-    opacity var(--m-medio) var(--ease-emerger),
-    scale var(--m-medio) var(--ease-emerger),
-    display var(--m-medio) allow-discrete,
-    overlay var(--m-medio) allow-discrete;
 }
-.dialogo[open] { opacity: 1; scale: 1; }
 .dialogo::backdrop {
   background: var(--c-velo);
   opacity: 0;
   transition:
-    opacity var(--m-medio) var(--ease-salida),
-    display var(--m-medio) allow-discrete,
-    overlay var(--m-medio) allow-discrete;
+    opacity var(--m-abrir) var(--ease-salida),
+    display var(--m-abrir) allow-discrete,
+    overlay var(--m-abrir) allow-discrete;
 }
 .dialogo[open]::backdrop { opacity: 1; }
+.dialogo--cerrando::backdrop { opacity: 0; }
 @starting-style {
-  .dialogo[open] { opacity: 0; scale: var(--tiron); }
   .dialogo[open]::backdrop { opacity: 0; }
 }
-.dialogo > .formulario { padding: var(--e-5); }
+.dialogo > .formulario {
+  position: relative;   /* la onda de la caja sale desde aquí y no se sale del borde */
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--e-5);
+}
+/* Onda del formulario: un aro fino con una estela tenue, por debajo de los campos.
+   Es grande desde el principio y crece con scale desde 0: así el aro no engorda. */
+.onda-caja {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: var(--onda-y, 50%);
+  inset-inline-start: var(--onda-x, 50%);
+  inline-size: 300%;       /* de sobra; el JS la escala para que llegue justo al final */
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 96%, var(--luz-onda) 98.5%, transparent 100%),
+    radial-gradient(closest-side, transparent 55%, var(--luz-onda-estela) 96%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+}
 html:has(.dialogo[open]) { overflow: hidden; }
+
+/* ── Texto que brilla bajo el ratón ───────────────────────────
+ * Con ratón, el texto que tienes debajo se alumbra un poco en lila. Solo filter.
+ */
+@media (hover: hover) and (pointer: fine) {
+  :is(h1, h2, h3, h4, p, label, li, .etiqueta, .insignia) {
+    transition: filter var(--m-medio) var(--ease-salida);
+  }
+  :is(h1, h2, h3, h4, p, label, li, .etiqueta, .insignia):hover { filter: var(--brillo-texto); }
+}
+
+/* ── Estela del ratón ─────────────────────────────────────────
+ * Capa a pantalla completa en la capa superior (popover manual, js/estela.js),
+ * transparente y sin eventos. Cada punto se coloca con --estela-x/y y se apaga solo.
+ */
+.estela {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+}
+.estela__punto {
+  position: absolute;
+  inset-block-start: var(--estela-y, -1rem);
+  inset-inline-start: var(--estela-x, -1rem);
+  inline-size: var(--estela-tamano);
+  aspect-ratio: 1;
+  margin: calc(var(--estela-tamano) / -2);
+  border-radius: 50%;
+  background: var(--c-estela);
+  filter: var(--halo-suave);
+  opacity: 0;
+}
 
 /* ── Agujero negro ────────────────────────────────────────────
  * Se dibuja en un <canvas> desde js/agujero-negro.js (clase AgujeroNegro):
