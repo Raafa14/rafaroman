@@ -35,11 +35,12 @@ export function iniciarLuzTexto() {
   const CADUCA = 400;          /* ms: las animaciones (viaje, formulario) mueven cosas, así que se vuelve a medir de vez en cuando */
 
   /* Textos que pueden alumbrarse. Con un diálogo abierto, solo los de dentro:
-     lo de detrás está tapado por el velo. */
+     lo de detrás está tapado por el velo. data-luz admite un texto con trozos
+     dentro (como la frase con palabras destacadas): se alumbra entero. */
   function candidatos() {
     const abierto = document.querySelector("dialog[open]");
     return [...(abierto || document).querySelectorAll(TEXTOS)].filter(
-      (el) => el.childElementCount === 0 && !el.closest("a, button, .tarjeta"),
+      (el) => (el.childElementCount === 0 || el.hasAttribute("data-luz")) && !el.closest("a, button, .tarjeta"),
     );
   }
 

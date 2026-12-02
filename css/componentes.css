@@ -443,6 +443,8 @@ html:has(.dialogo[open]) { overflow: hidden; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* Las palabras destacadas conservan su lila cuando el texto que las rodea se alumbra. */
+.luz-texto .destacado { -webkit-text-fill-color: currentColor; }
 
 /* ── Estela del ratón ─────────────────────────────────────────
  * Capa a pantalla completa en la capa superior (popover manual, js/estela.js),
@@ -529,6 +531,8 @@ html:has(.dialogo[open]) { overflow: hidden; }
 .portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: -0.02em; }
 .portada h1.resalte { color: var(--c-lila); }
 .portada__frase { color: var(--c-texto-suave); font-size: var(--t-subtitulo); max-inline-size: 30ch; line-height: 1.4; }
+/* Palabra destacada dentro de un texto (p. ej. «Diseño» y «gravedad» en la frase): el acento lila. */
+.destacado { color: var(--c-lila); font-weight: 700; }
 .portada__acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); }
 .portada .agujero { justify-self: center; inline-size: min(100%, 24rem); }
 
