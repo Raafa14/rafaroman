@@ -5,44 +5,7 @@
 
 import { iniciarMovimiento } from "./movimiento.js";
 import { Estrellas, crearViaje } from "./agujero-negro.js";
-
-const textos = {
-  es: {
-    rol: "Desarrollador web",
-    saludo: "Hola, soy",
-    frase: "Hago webs para negocios reales y automatizo procesos con IA.",
-    proyectos: "Proyectos",
-    contacto: "Contacto",
-    otroLado: "Al otro lado del horizonte",
-    volver: "Volver a la portada",
-    animacion: "Animación",
-  },
-  en: {
-    rol: "Web developer",
-    saludo: "Hi, I'm",
-    frase: "I build websites for real businesses and automate processes with AI.",
-    proyectos: "Projects",
-    contacto: "Contact",
-    otroLado: "Beyond the event horizon",
-    volver: "Back to the start",
-    animacion: "Animation",
-  },
-};
-
-function iniciarIdioma(raiz) {
-  const botones = raiz.querySelectorAll("[data-idioma]");
-  botones.forEach((boton) => {
-    boton.addEventListener("click", () => {
-      const idioma = boton.dataset.idioma;
-      botones.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
-      raiz.querySelectorAll("[data-i18n]").forEach((el) => {
-        const texto = textos[idioma][el.dataset.i18n];
-        if (texto) el.textContent = texto;
-      });
-      raiz.lang = idioma;
-    });
-  });
-}
+import { iniciarIdioma } from "./idioma.js";
 
 function iniciarMaqueta() {
   const escena = document.getElementById("maqueta");

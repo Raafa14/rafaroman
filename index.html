@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rafa Roman · Portafolio</title>
+  <meta name="description" content="Rafa Roman, desarrollador web. Hago webs para negocios reales y automatizo procesos con IA.">
+  <meta name="theme-color" content="#0e0c2b">
+  <meta property="og:title" content="Rafa Roman · Portafolio">
+  <meta property="og:description" content="Hago webs para negocios reales y automatizo procesos con IA.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <script type="module" src="js/portada.js"></script>
+</head>
+<body>
+
+<div class="escena" id="escena">
+  <canvas class="escena__estrellas" aria-hidden="true"></canvas>
+
+  <div class="escena__marco">
+    <header class="escena__barra">
+      <span class="etiqueta">Portafolio · 2026</span>
+    </header>
+
+    <main class="portada" id="portada">
+      <div class="portada__texto">
+        <span class="etiqueta" data-cae data-i18n="rol">Desarrollador web</span>
+        <h1 data-cae><span data-i18n="saludo">Hola, soy</span> <span class="resalte">Rafa Roman.</span></h1>
+        <p class="portada__frase" data-cae data-i18n="frase">Hago webs para negocios reales y automatizo procesos con IA.</p>
+        <div class="portada__acciones" data-cae>
+          <a class="boton boton--primario" href="#proyectos" id="ir-proyectos" data-i18n="proyectos">Proyectos</a>
+          <a class="boton boton--borde" href="mailto:churre9834@gmail.com" data-i18n="contacto">Contacto</a>
+        </div>
+      </div>
+      <div class="agujero" aria-hidden="true">
+        <div class="agujero__halo"></div>
+        <div class="agujero__disco"></div>
+        <div class="agujero__horizonte"></div>
+        <div class="agujero__disco agujero__disco--delante"></div>
+      </div>
+    </main>
+
+    <section class="vista-proyectos" id="proyectos" aria-labelledby="t-proyectos">
+      <div class="vista-proyectos__cabecera">
+        <span class="etiqueta" data-i18n="otroLado">Al otro lado del horizonte</span>
+        <h2 id="t-proyectos" data-i18n="proyectos">Proyectos</h2>
+      </div>
+      <div class="rejilla-proyectos">
+        <article class="tarjeta">
+          <span class="etiqueta">2026</span>
+          <h3><span data-i18n="ejemplo">Proyecto de ejemplo</span> 1</h3>
+          <p data-i18n="ejemploTexto">Una línea sobre qué problema resuelve y para quién.</p>
+          <ul class="tarjeta__pila"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+        </article>
+        <article class="tarjeta">
+          <span class="etiqueta">2026</span>
+          <h3><span data-i18n="ejemplo">Proyecto de ejemplo</span> 2</h3>
+          <p data-i18n="ejemploTexto">Una línea sobre qué problema resuelve y para quién.</p>
+          <ul class="tarjeta__pila"><li>IA</li><li>Automatización</li></ul>
+        </article>
+        <article class="tarjeta">
+          <span class="etiqueta">2026</span>
+          <h3><span data-i18n="ejemplo">Proyecto de ejemplo</span> 3</h3>
+          <p data-i18n="ejemploTexto">Una línea sobre qué problema resuelve y para quién.</p>
+          <ul class="tarjeta__pila"><li>Diseño</li><li>Responsive</li></ul>
+        </article>
+      </div>
+      <div><a class="boton boton--borde" href="#portada" id="volver" data-i18n="volver">Volver a la portada</a></div>
+    </section>
+
+    <footer class="escena__barra">
+      <div class="idioma" role="group" aria-label="Idioma" data-i18n-etiqueta="idioma">
+        <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
+        <span data-i18n="animacion">Animación</span>
+        <span class="interruptor__pista" aria-hidden="true"></span>
+      </button>
+    </footer>
+  </div>
+</div>
+
+</body>
+</html>

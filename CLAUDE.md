@@ -32,13 +32,17 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 ## Estructura
 
 ```
-index.html            portada (por construir)
+index.html            portada: saludo, agujero negro y proyectos
+favicon.svg           icono del sitio
 guia/index.html       guía de estilos viva, con la maqueta de la portada
 css/tokens.css        tokens de diseño: ÚNICA fuente de color, tipo, espacio y movimiento
 css/componentes.css   base y componentes reutilizables
+css/portada.css       estilos solo de la portada
 css/guia.css          estilos solo de la guía
 js/movimiento.js      preferencia de animación (sistema + interruptor)
 js/agujero-negro.js   estrellas y transición «Cruzar el horizonte»
+js/idioma.js          textos ES/EN y selector de idioma
+js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
 ```
 
@@ -90,7 +94,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 ## Idiomas
 
 - Español por defecto, inglés con el selector ES/EN. Los textos traducibles llevan
-  `data-i18n="clave"` y las traducciones viven en JS, no repartidas por el HTML.
+  `data-i18n="clave"` y las traducciones viven en `js/idioma.js`, no repartidas por el HTML.
 
 ## Cómo comprobar un cambio antes de entregarlo
 
