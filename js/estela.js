@@ -13,6 +13,10 @@ import { movimientoActivo } from "./movimiento.js";
 
 let capa = null;
 
+const MAX_PUNTOS = 90;     /* tope de puntos vivos: con ratones muy rápidos se descartan los más viejos */
+const SEPARACION = 3;      /* px mínimos entre dos puntos seguidos */
+const SALTO = 300;         /* px: si el ratón aparece más lejos que esto, empieza una estela nueva */
+
 function token(nombre) {
   return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 }
@@ -101,11 +105,19 @@ export function iniciarEstela() {
     if (e.pointerType !== "mouse" || !movimientoActivo()) return;
     const eventos = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : [];
     const ahora = performance.now();
-    for (const ev of eventos.length ? eventos : [e]) puntos.push({ x: ev.clientX, y: ev.clientY, t: ahora });
+    for (const ev of eventos.length ? eventos : [e]) {
+      const ultimo = puntos[puntos.length - 1];
+      const d = ultimo ? Math.hypot(ev.clientX - ultimo.x, ev.clientY - ultimo.y) : Infinity;
+      if (ultimo && d > SALTO) puntos = [];          /* salto (salió de la ventana, alt-tab…): sin raya larga */
+      else if (ultimo && d < SEPARACION) continue;
+      puntos.push({ x: ev.clientX, y: ev.clientY, t: ahora });
+    }
+    if (puntos.length > MAX_PUNTOS) puntos = puntos.slice(-MAX_PUNTOS);
     if (!dibujando) {
       dibujando = true;
       leerTokens();
       requestAnimationFrame(dibujar);
     }
   }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => { puntos = []; });
 }

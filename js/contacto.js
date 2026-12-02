@@ -46,6 +46,7 @@ export function iniciarContacto(enlace, dialogo) {
 
   const telefono = formulario.elements.namedItem("telefono");
   let animacion = null;
+  let trago = 0;   /* temporizador del latido final al absorber */
 
   function idiomaActual() {
     return textos[document.documentElement.lang] ? document.documentElement.lang : "es";
@@ -76,6 +77,7 @@ export function iniciarContacto(enlace, dialogo) {
   /* Abrir: Contacto escupe el formulario. Sale como una gota estirada que vuela hacia
      su sitio, choca, se aplasta, rebota un par de veces y se queda quieta. */
   function abrir() {
+    clearTimeout(trago);
     animacion?.cancel();
     dialogo.classList.remove("dialogo--cerrando");
     dialogo.showModal();
@@ -126,7 +128,7 @@ export function iniciarContacto(enlace, dialogo) {
       ],
       { duration: duracion, easing: "linear", fill: "forwards" },
     );
-    setTimeout(() => latido(1.14), duracion * 0.8);
+    trago = setTimeout(() => latido(1.14), duracion * 0.8);
     const esta = animacion;
     esta.finished.then(() => dialogo.close(), () => {}).finally(() => {
       if (animacion !== esta) return;   /* se volvió a abrir mientras se cerraba: no tocar la nueva */

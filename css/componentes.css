@@ -434,7 +434,7 @@ html:has(.dialogo[open]) { overflow: hidden; }
  * texto conserva su color (currentColor). Sin la clase, el texto es el de siempre.
  */
 .luz-texto {
-  background: radial-gradient(circle var(--luz-radio) at var(--luz-x, -100%) var(--luz-y, -100%), var(--c-luz-texto), currentColor);
+  background-image: radial-gradient(circle var(--luz-radio) at var(--luz-x, -100%) var(--luz-y, -100%), var(--c-luz-texto), currentColor);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

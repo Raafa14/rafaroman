@@ -6,7 +6,8 @@
  * JS solo pone la clase .luz-texto y la posición del foco (--luz-x, --luz-y); el aspecto
  * (color de la luz, radio del foco) vive en css/componentes.css y en los tokens.
  * El foco persigue al puntero con un pequeño retraso; con la animación apagada va pegado.
- * Se salta los textos que tienen enlaces o controles dentro, para no cambiarles el color.
+ * Se salta los textos que tienen enlaces, controles u otros elementos dentro (para no
+ * cambiarles el color) y los de las tarjetas, que ya tienen su propia lente de luz.
  */
 
 import { movimientoActivo } from "./movimiento.js";
@@ -51,7 +52,7 @@ export function iniciarLuzTexto() {
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     const el = e.target instanceof Element ? e.target.closest(TEXTOS) : null;
-    const valido = el && !el.querySelector("a, button, input, select, textarea") && !el.closest("a, button");
+    const valido = el && el.childElementCount === 0 && !el.closest("a, button, .tarjeta");
     if (!valido) { apagar(); return; }
 
     const caja = el.getBoundingClientRect();
@@ -68,5 +69,8 @@ export function iniciarLuzTexto() {
     if (!pendiente) { pendiente = true; requestAnimationFrame(seguir); }
   }, { passive: true });
 
-  document.addEventListener("pointerleave", apagar);
+  /* Al hacer scroll o salir de la ventana, el texto de debajo ya es otro: se apaga */
+  window.addEventListener("scroll", apagar, { passive: true });
+  window.addEventListener("blur", apagar);
+  document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) apagar(); });
 }

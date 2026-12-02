@@ -89,7 +89,7 @@
   --halo-suave: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 35%, transparent)); /* controles pequeños */
   --luz-onda: color-mix(in oklab, var(--c-lila-claro) 45%, transparent); /* aro fino de la onda del formulario */
   --luz-onda-estela: color-mix(in oklab, var(--c-lila) 7%, transparent); /* brillo tenue que deja detrás */
-  --c-estela: color-mix(in oklab, var(--c-lila-claro) 80%, transparent); /* puntos de la estela del ratón */
+  --c-estela: color-mix(in oklab, var(--c-lila-claro) 80%, transparent); /* color de la línea de la estela del ratón */
   --estela-tamano: 0.1875rem;  /* 3px: grosor de la estela en la punta; se afina hacia la cola */
   --brillo-campo: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 45%, transparent)) brightness(1.35); /* campo que toca la onda */
   --c-luz-texto: #ffffff;     /* color de las letras justo bajo el foco de luz del ratón */
