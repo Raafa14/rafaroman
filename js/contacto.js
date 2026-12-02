@@ -2,8 +2,8 @@
  * Formulario de contacto (diálogo #contacto).
  * Mejora progresiva: sin JS, o sin clave de Web3Forms, «Contacto» abre el correo.
  * Con JS, abre el diálogo y envía el formulario a Web3Forms sin salir de la página.
- * Al abrir, la caja sale del botón «Contacto»: empieza con su tamaño y posición y crece
- * hasta su sitio con el halo lila. Al cerrar hace el camino de vuelta y se mete en él.
+ * Al abrir, el botón «Contacto» escupe la caja: sale como una gota estirada, choca con su
+ * sitio y rebota como gelatina. Al cerrar, el botón la absorbe: se estira hacia él y desaparece.
  * Pulsar en cualquier punto de la caja lanza la onda gravitatoria del efecto «Órbita».
  * El aspecto vive en css/componentes.css (.dialogo, .formulario, .campo).
  */
@@ -46,59 +46,89 @@ export function iniciarContacto(enlace, dialogo) {
 
   const telefono = formulario.elements.namedItem("telefono");
   let animacion = null;
+  let trago = 0;   /* temporizador del latido final al absorber */
 
   function idiomaActual() {
     return textos[document.documentElement.lang] ? document.documentElement.lang : "es";
   }
 
-  /* Transformación que pone la caja encima del botón, con su tamaño */
-  function desdeElBoton() {
+  /* Camino entre la caja y el botón. La deformación se hace a lo largo de ese camino:
+     rotate(θ) scale(a lo largo, a lo ancho) rotate(-θ) estira la caja en la dirección en
+     que viaja, como una gota de gelatina. */
+  function camino() {
     const boton = enlace.getBoundingClientRect();
     const caja = dialogo.getBoundingClientRect();
     const dx = boton.left + boton.width / 2 - (caja.left + caja.width / 2);
     const dy = boton.top + boton.height / 2 - (caja.top + caja.height / 2);
-    const sx = boton.width / caja.width;
-    const sy = boton.height / caja.height;
-    return `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    const angulo = (Math.atan2(dy, dx) * 180) / Math.PI;
+    /* f: 1 = en el botón, 0 = en su sitio · largo/ancho: escala a lo largo y a lo ancho del camino */
+    return (f, largo, ancho) =>
+      `translate(${(dx * f).toFixed(1)}px, ${(dy * f).toFixed(1)}px) rotate(${angulo}deg) scale(${largo}, ${ancho}) rotate(${-angulo}deg)`;
   }
 
-  function opciones() {
-    return { duration: parseFloat(token("--m-abrir")) || 650, easing: token("--ease-abrir") };
+  /* El botón se encoge para coger aire y da un tirón al escupir (o al tragar) */
+  function latido(escala) {
+    enlace.animate(
+      [{ transform: "scale(1)" }, { transform: `scale(${escala})`, offset: 0.35 }, { transform: "scale(1.08)", offset: 0.7 }, { transform: "scale(1)" }],
+      { duration: parseFloat(token("--m-lento")) || 700, easing: token("--ease-salida") },
+    );
   }
 
+  /* Abrir: Contacto escupe el formulario. Sale como una gota estirada que vuela hacia
+     su sitio, choca, se aplasta, rebota un par de veces y se queda quieta. */
   function abrir() {
+    clearTimeout(trago);
     animacion?.cancel();
     dialogo.classList.remove("dialogo--cerrando");
     dialogo.showModal();
     subirEstela();   /* la estela del ratón, por encima del formulario */
     if (!movimientoActivo()) return;
+    const t = camino();
     const halo = token("--halo");
+    const gota = token("--desenfoque-gota");
+    const gotaSuave = token("--desenfoque-gota-suave");
+    const suave = token("--ease-salida");
+    const duracion = parseFloat(token("--m-escupir")) || 900;
+    latido(0.86);
     animacion = dialogo.animate(
       [
-        { transform: desdeElBoton(), opacity: 0.3, filter: halo },
-        { opacity: 1, offset: 0.35 },
-        { transform: "none", opacity: 1, filter: "none" },
+        { transform: t(1, 0.04, 0.04), opacity: 0, filter: `${gota} ${halo}`, easing: suave },
+        { transform: t(0.92, 0.18, 0.08), opacity: 1, filter: `${gotaSuave} ${halo}`, offset: 0.12, easing: token("--ease-gravedad") },
+        { transform: t(0.3, 0.7, 0.32), opacity: 1, filter: `${gotaSuave} ${halo}`, offset: 0.4, easing: suave },
+        { transform: t(0, 0.86, 1.1), filter: halo, offset: 0.58, easing: suave },
+        { transform: t(0, 1.06, 0.95), offset: 0.74, easing: suave },
+        { transform: t(0, 0.98, 1.02), offset: 0.88, easing: suave },
+        { transform: t(0, 1, 1), opacity: 1, filter: "none" },
       ],
-      opciones(),
+      { duration: duracion, easing: "linear" },
     );
-    /* El contenido aparece cuando la caja ya ha crecido: así no se ve aplastado */
-    formulario.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], opciones());
+    /* El contenido aparece cuando la caja ya ha llegado: así no se ve aplastado */
+    formulario.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: duracion, easing: suave });
   }
 
+  /* Cerrar: Contacto lo absorbe. La caja se resiste un poco, se estira hacia el botón
+     como si la succionara y desaparece dentro con un brillo. */
   function cerrar() {
     if (!dialogo.open || dialogo.classList.contains("dialogo--cerrando")) return;
     if (!movimientoActivo()) { dialogo.close(); return; }
     dialogo.classList.add("dialogo--cerrando");
     animacion?.cancel();
-    const { duration } = opciones();
-    formulario.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration * 0.35, fill: "forwards" });
+    const t = camino();
+    const halo = token("--halo");
+    const gota = token("--desenfoque-gota");
+    const gotaSuave = token("--desenfoque-gota-suave");
+    const duracion = parseFloat(token("--m-absorber")) || 700;
+    formulario.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duracion * 0.3, fill: "forwards" });
     animacion = dialogo.animate(
       [
-        { transform: "none", opacity: 1, filter: "none" },
-        { transform: desdeElBoton(), opacity: 0, filter: token("--halo") },
+        { transform: t(0, 1, 1), opacity: 1, filter: "none", easing: token("--ease-salida") },
+        { transform: t(-0.03, 0.94, 1.05), offset: 0.2, easing: token("--ease-gravedad") },
+        { transform: t(0.55, 0.62, 0.2), opacity: 1, filter: `${gotaSuave} ${halo}`, offset: 0.7, easing: token("--ease-gravedad") },
+        { transform: t(1, 0.04, 0.02), opacity: 0, filter: `${gota} ${halo}` },
       ],
-      { duration: duration * 0.75, easing: token("--ease-gravedad"), fill: "forwards" },
+      { duration: duracion, easing: "linear", fill: "forwards" },
     );
+    trago = setTimeout(() => latido(1.14), duracion * 0.8);
     const esta = animacion;
     esta.finished.then(() => dialogo.close(), () => {}).finally(() => {
       if (animacion !== esta) return;   /* se volvió a abrir mientras se cerraba: no tocar la nueva */
