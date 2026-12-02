@@ -22,7 +22,11 @@ function desactivado(el) {
   return el.matches(":disabled, [aria-disabled='true']");
 }
 
-function lanzarOnda(el, x, y) {
+/**
+ * Lanza un aro desde (x, y), en píxeles dentro de el, que crece hasta su borde más lejano.
+ * @param {{ duracion?: string, curva?: string }} [tokens]  tokens de duración y curva (cajas grandes van más despacio)
+ */
+export function lanzarOnda(el, x, y, { duracion: tDuracion = "--m-onda", curva = "--ease-emerger" } = {}) {
   if (!movimientoActivo() || desactivado(el)) return;
   const caja = el.getBoundingClientRect();
   const onda = document.createElement("span");
@@ -35,13 +39,13 @@ function lanzarOnda(el, x, y) {
   /* el aro crece hasta tocar la esquina más lejana, y un poco más */
   const alcance = Math.hypot(Math.max(x, caja.width - x), Math.max(y, caja.height - y)) * 2.2;
   const escala = alcance / (onda.offsetWidth || 16);
-  const duracion = parseFloat(token("--m-onda")) || 700;
+  const duracion = parseFloat(token(tDuracion)) || 700;
   onda.animate(
     [
       { transform: "scale(0)", opacity: 0.9 },
       { transform: `scale(${escala})`, opacity: 0 },
     ],
-    { duration: duracion, easing: token("--ease-emerger") },
+    { duration: duracion, easing: token(curva) },
   ).finished.then(() => onda.remove(), () => onda.remove());
 }
 

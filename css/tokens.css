@@ -19,7 +19,7 @@
   --c-borde: #3a3180;        /* divisores decorativos (no para controles) */
   --c-borde-control: color-mix(in oklab, var(--c-lila) 70%, var(--c-espacio)); /* borde de campos de formulario (≥ 3,9:1) */
   --fondo-dialogo: linear-gradient(160deg, var(--c-nebulosa), var(--c-espacio) 70%); /* caja de un diálogo */
-  --c-velo: color-mix(in oklab, var(--c-vacio) 82%, transparent); /* fondo oscuro detrás de un diálogo */
+  --c-velo: color-mix(in oklab, var(--c-vacio) 40%, transparent); /* velo suave detrás de un diálogo: la portada se sigue viendo */
   --c-lila: #b49cff;         /* acento principal: botón primario, "Rafa Roman" */
   --c-lila-claro: #d9ccff;   /* hover, brillos, anillo de foco */
   --c-texto: #efeaff;        /* texto principal (16:1 sobre espacio) */
@@ -99,6 +99,8 @@
   --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */
   --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
   --m-orbita: 2.6s;     /* una vuelta del anillo de luz de botones y tarjetas */
+  --m-abrir: 650ms;    /* el formulario sale del botón Contacto (y vuelve a él al cerrar) */
+  --m-onda-caja: 1200ms; /* onda que cruza el formulario entero, más lenta para que se vea viajar */
   --m-onda: 700ms;
   --m-onda-expansiva: 2.4s; /* aros que se abren por el fondo al colapsar el agujero */
   --m-latido: 2.4s;     /* punto que late en la insignia de estudios */      /* onda gravitatoria al pulsar */
@@ -106,4 +108,6 @@
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
   --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */
   --ease-emerger: cubic-bezier(0.16, 1, 0.3, 1);     /* salir del otro lado */
+  --ease-onda-caja: cubic-bezier(0.3, 0.5, 0.4, 1); /* onda que viaja casi a ritmo constante y frena al llegar al borde */
+  --ease-abrir: cubic-bezier(0.6, 0, 0.15, 1);       /* el formulario despega despacio del botón y se posa suave */
 }

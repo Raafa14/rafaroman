@@ -338,7 +338,13 @@ a.tarjeta:active { scale: 0.98; }
 .formulario__cabecera { display: grid; gap: var(--e-2); justify-items: start; padding-block-end: var(--e-2); }
 .formulario__titulo { margin: 0; font: 600 var(--t-titulo) / var(--interlineado-titulo) var(--f-display); text-wrap: balance; }
 .formulario__cabecera p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
-.campo { display: grid; gap: var(--e-2); }
+.formulario__nota { font-size: var(--t-etiqueta); font-family: var(--f-mono); color: var(--c-texto-suave); }
+.formulario__fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--e-4);
+}
+.campo { display: grid; gap: var(--e-2); align-content: start; }
 .campo label {
   font: 500 var(--t-etiqueta) / 1.4 var(--f-mono);
   letter-spacing: var(--tracking-etiqueta);
@@ -369,8 +375,9 @@ a.tarjeta:active { scale: 0.98; }
 
 /* ── Diálogo ──────────────────────────────────────────────────
  * <dialog> nativo abierto con showModal(): atrapa el foco, Esc cierra y el
- * foco vuelve al botón que lo abrió. Emerge desde dentro, como del horizonte:
- * empieza encogido (--tiron) y transparente. Con la animación apagada aparece sin más.
+ * foco vuelve al botón que lo abrió. La caja sale del botón que la abre y vuelve
+ * a él al cerrar (js/contacto.js, con la Web Animations API). Con la animación
+ * apagada aparece y desaparece sin más. El velo de detrás es suave (--c-velo).
  */
 .dialogo {
   inline-size: min(100% - 2 * var(--e-margen), var(--ancho-dialogo));
@@ -382,29 +389,27 @@ a.tarjeta:active { scale: 0.98; }
   background: var(--fondo-dialogo);
   color: var(--c-texto);
   overflow: auto;
-  opacity: 0;
-  scale: var(--tiron);
-  transition:
-    opacity var(--m-medio) var(--ease-emerger),
-    scale var(--m-medio) var(--ease-emerger),
-    display var(--m-medio) allow-discrete,
-    overlay var(--m-medio) allow-discrete;
 }
-.dialogo[open] { opacity: 1; scale: 1; }
 .dialogo::backdrop {
   background: var(--c-velo);
   opacity: 0;
   transition:
-    opacity var(--m-medio) var(--ease-salida),
-    display var(--m-medio) allow-discrete,
-    overlay var(--m-medio) allow-discrete;
+    opacity var(--m-abrir) var(--ease-salida),
+    display var(--m-abrir) allow-discrete,
+    overlay var(--m-abrir) allow-discrete;
 }
 .dialogo[open]::backdrop { opacity: 1; }
+.dialogo--cerrando::backdrop { opacity: 0; }
 @starting-style {
-  .dialogo[open] { opacity: 0; scale: var(--tiron); }
   .dialogo[open]::backdrop { opacity: 0; }
 }
-.dialogo > .formulario { padding: var(--e-5); }
+.dialogo > .formulario {
+  position: relative;   /* la onda de la caja sale desde aquí y no se sale del borde */
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--e-5);
+}
+.formulario > .onda { z-index: -1; }
 html:has(.dialogo[open]) { overflow: hidden; }
 
 /* ── Agujero negro ────────────────────────────────────────────
