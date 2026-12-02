@@ -4,7 +4,7 @@
  */
 
 import { iniciarMovimiento } from "./movimiento.js";
-import { Estrellas, AgujeroNegro, crearViaje } from "./agujero-negro.js";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js";
 import { iniciarIdioma } from "./idioma.js";
 
 function iniciarMaqueta() {
@@ -15,7 +15,7 @@ function iniciarMaqueta() {
   const viaje = crearViaje({
     escena,
     agujero: escena.querySelector(".portada .agujero"),
-    salida: new AgujeroNegro(escena.querySelector(".agujero--salida")),
+    salida: crearAgujero(escena.querySelector(".agujero--salida")),
     portada: document.getElementById("maqueta-portada"),
     destino: document.getElementById("maqueta-proyectos"),
     caen: [...escena.querySelectorAll("[data-cae]")],
@@ -38,5 +38,5 @@ function iniciarMaqueta() {
 document.querySelectorAll("#componentes a[href='#componentes']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
 iniciarMovimiento();
-document.querySelectorAll(".agujero:not(.agujero--salida)").forEach((el) => new AgujeroNegro(el));
+document.querySelectorAll(".agujero:not(.agujero--salida)").forEach((el) => crearAgujero(el));
 iniciarMaqueta();

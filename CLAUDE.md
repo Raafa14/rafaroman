@@ -7,7 +7,7 @@ Habla siempre en español con Rafa.
 
 Portafolio personal de Rafa Roman. Web estática publicada en GitHub Pages.
 Diseño elegido: «08 · Dos columnas con agujero negro». Fondo de espacio profundo,
-el nombre «Rafa Roman» a la izquierda, agujero negro (dibujado en canvas) a la derecha y el
+el nombre «Rafa Roman» a la izquierda, agujero negro (WebGL, con dibujo 2D de respaldo) a la derecha y el
 efecto «Cruzar el horizonte» al pulsar **Proyectos**.
 
 ## Tecnología
@@ -40,7 +40,8 @@ css/componentes.css   base y componentes reutilizables
 css/portada.css       estilos solo de la portada
 css/guia.css          estilos solo de la guía
 js/movimiento.js      preferencia de animación (sistema + interruptor)
-js/agujero-negro.js   estrellas y transición «Cruzar el horizonte»
+js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar el horizonte»
+js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
 js/idioma.js          textos ES/EN y selector de idioma
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía

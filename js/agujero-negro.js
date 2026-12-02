@@ -14,6 +14,7 @@
  */
 
 import { movimientoActivo } from "./movimiento.js";
+import { AgujeroWebGL } from "./agujero-webgl.js";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 const ms = (nombre, porDefecto) => parseFloat(leerToken(nombre)) || porDefecto;
@@ -450,6 +451,11 @@ export class AgujeroNegro {
     this.ctx.globalAlpha = Math.min(1, alfa);
     this.ctx.drawImage(this.sprites[p.sprite], x - tam / 2, y - tam / 2, tam, tam);
   }
+}
+
+/* El agujero se dibuja con WebGL; si el navegador no puede, con el dibujo 2D */
+export function crearAgujero(elemento) {
+  return AgujeroWebGL.crear(elemento) || new AgujeroNegro(elemento);
 }
 
 /* ── Transición ───────────────────────────────────────────────── */
