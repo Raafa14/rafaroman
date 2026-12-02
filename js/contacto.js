@@ -10,7 +10,7 @@
 
 import { textos } from "./idioma.js";
 import { movimientoActivo } from "./movimiento.js";
-import { lanzarOnda } from "./efectos.js";
+import { subirEstela } from "./estela.js";
 
 function token(nombre) {
   return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
@@ -70,6 +70,7 @@ export function iniciarContacto(enlace, dialogo) {
     animacion?.cancel();
     dialogo.classList.remove("dialogo--cerrando");
     dialogo.showModal();
+    subirEstela();   /* la estela del ratón, por encima del formulario */
     if (!movimientoActivo()) return;
     const halo = token("--halo");
     animacion = dialogo.animate(
@@ -115,13 +116,63 @@ export function iniciarContacto(enlace, dialogo) {
     abrir();
   });
 
-  /* Pulsar en cualquier punto de la caja lanza una onda desde ahí hasta el borde más lejano.
-     Los botones ya tienen la suya. */
+  /* Pulsar en cualquier punto de la caja lanza una onda desde ahí. Viaja por debajo
+     de los campos y, al pasar, los enciende uno a uno; al llegar al final enciende el borde.
+     Los botones ya tienen su propia onda. */
   formulario.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 || e.target.closest(".boton")) return;
-    const caja = formulario.getBoundingClientRect();
-    lanzarOnda(formulario, e.clientX - caja.left, e.clientY - caja.top, { duracion: "--m-onda-caja", curva: "--ease-onda-caja" });
+    if (e.button !== 0 || e.target.closest(".boton") || !movimientoActivo()) return;
+    lanzarOndaCaja(e.clientX, e.clientY);
   });
+
+  function lanzarOndaCaja(cx, cy) {
+    const caja = formulario.getBoundingClientRect();
+    const x = cx - caja.left;
+    const y = cy - caja.top;
+    /* hasta la esquina más lejana, y un poco más para que salga del todo */
+    const radio = Math.hypot(Math.max(x, caja.width - x), Math.max(y, caja.height - y)) * 1.05;
+    const duracion = parseFloat(token("--m-onda-caja")) || 1400;
+    const halo = token("--halo-suave");
+    /* La onda va a velocidad constante: llega a una distancia d en duracion · d / radio */
+    const llegada = (d) => duracion * Math.min(1, d / radio);
+    const distancia = (r) => Math.hypot(
+      Math.max(r.left - cx, 0, cx - r.right),
+      Math.max(r.top - cy, 0, cy - r.bottom),
+    );
+
+    const onda = document.createElement("span");
+    onda.className = "onda-caja";
+    onda.setAttribute("aria-hidden", "true");
+    onda.style.setProperty("--onda-x", `${x}px`);
+    onda.style.setProperty("--onda-y", `${y}px`);
+    onda.style.setProperty("--onda-d", `${radio * 2}px`);
+    formulario.prepend(onda);
+    onda.animate(
+      [
+        { transform: "scale(0)", opacity: 0 },
+        { opacity: 1, offset: 0.12 },
+        { opacity: 0.8, offset: 0.7 },
+        { transform: "scale(1)", opacity: 0 },
+      ],
+      { duration: duracion, easing: "linear" },
+    ).finished.then(() => onda.remove(), () => onda.remove());
+
+    /* Cada campo se enciende cuando la onda lo toca */
+    formulario.querySelectorAll(".campo :is(input, textarea)").forEach((campo) => {
+      campo.animate(
+        [{ filter: "none" }, { filter: `${halo} brightness(1.35)`, offset: 0.3 }, { filter: "none" }],
+        { duration: duracion * 0.45, delay: llegada(distancia(campo.getBoundingClientRect())), easing: token("--ease-salida") },
+      );
+    });
+
+    /* El borde de la caja brilla cuando la onda llega al final */
+    const borde = dialogo.getBoundingClientRect();
+    const lejos = Math.hypot(Math.max(cx - borde.left, borde.right - cx), Math.max(cy - borde.top, borde.bottom - cy));
+    const cerca = Math.min(cx - borde.left, borde.right - cx, cy - borde.top, borde.bottom - cy);
+    dialogo.animate(
+      [{ filter: "none" }, { filter: token("--halo"), offset: 0.6 }, { filter: "none" }],
+      { duration: llegada(lejos) - llegada(cerca) + duracion * 0.4, delay: llegada(cerca), easing: token("--ease-salida") },
+    );
+  }
 
   /* Esc también hace la animación de vuelta */
   dialogo.addEventListener("cancel", (e) => { e.preventDefault(); cerrar(); });

@@ -203,7 +203,8 @@
             <li><b>Onda gravitatoria:</b> un aro sale desde donde pulsas (con teclado, desde el centro).</li>
             <li><b>Lente:</b> las tarjetas se inclinan hacia el puntero y una luz lo sigue.</li>
             <li>En la portada, al apuntar a <b>Proyectos</b> el agujero negro gira más deprisa.</li>
-            <li>Con la animación apagada se quedan el halo y el anillo quieto; no hay onda ni inclinación.</li>
+            <li><b>Estela:</b> al mover el ratón quedan unos puntos de luz lila que se apagan en 0,6 s (solo con ratón, no en el móvil).</li>
+            <li>Con la animación apagada se quedan el halo y el anillo quieto; no hay onda, inclinación ni estela.</li>
           </ul>
         </div>
         <div class="componente__demo">
@@ -268,7 +269,7 @@
           <p>En la portada, «Contacto» abre este formulario en un <code>&lt;dialog&gt;</code> que sale del propio botón: la caja crece desde él con el halo lila y, al cerrar, vuelve a meterse en él. Nombre, apellidos, teléfono, correo y mensaje son obligatorios. Lo recibe Web3Forms y llega al correo. Sin JS, el botón abre el correo directamente.</p>
           <ul class="reglas">
             <li><b>Campos:</b> de dos en dos cuando caben (nombre y apellidos, teléfono y correo) y uno debajo de otro en el móvil; etiqueta mono encima, borde <code>--c-borde-control</code>, 44 px de alto como mínimo y texto de 16 px para que el móvil no amplíe.</li>
-            <li><b>Órbita:</b> los campos brillan con el halo al pasar o con el foco; los botones son <code>.boton</code> y lo heredan todo. Pulsar en cualquier punto de la caja lanza una onda desde ahí hasta el borde más lejano (<code>--m-onda-caja</code>).</li>
+            <li><b>Órbita:</b> los campos brillan con el halo al pasar o con el foco; los botones son <code>.boton</code> y lo heredan todo. Pulsar en cualquier punto de la caja lanza una onda fina (<code>.onda-caja</code>) que viaja por debajo de los campos, los enciende al pasar y al final hace brillar el borde.</li>
             <li>Dentro del diálogo, «Enviar» es el único botón relleno: el resto de la página queda detrás del velo.</li>
             <li>El velo de detrás es suave (<code>--c-velo</code>): la portada se sigue viendo.</li>
             <li>El estado («Enviando…», «¡Mensaje recibido!») se anuncia con <code>role="status"</code>.</li>

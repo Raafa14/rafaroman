@@ -409,8 +409,55 @@ a.tarjeta:active { scale: 0.98; }
   overflow: hidden;
   padding: var(--e-5);
 }
-.formulario > .onda { z-index: -1; }
+/* Onda del formulario: un aro fino con una estela tenue, por debajo de los campos.
+   Nace con el tamaño final (--onda-d, del JS) y crece con scale: así el aro no engorda. */
+.onda-caja {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: var(--onda-y, 50%);
+  inset-inline-start: var(--onda-x, 50%);
+  inline-size: var(--onda-d, 100%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 96%, var(--luz-onda) 98.5%, transparent 100%),
+    radial-gradient(closest-side, transparent 55%, var(--luz-onda-estela) 96%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+}
 html:has(.dialogo[open]) { overflow: hidden; }
+
+/* ── Estela del ratón ─────────────────────────────────────────
+ * Capa a pantalla completa en la capa superior (popover manual, js/estela.js),
+ * transparente y sin eventos. Cada punto se coloca con --estela-x/y y se apaga solo.
+ */
+.estela {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+}
+.estela__punto {
+  position: absolute;
+  inset-block-start: var(--estela-y, -1rem);
+  inset-inline-start: var(--estela-x, -1rem);
+  inline-size: var(--estela-tamano);
+  aspect-ratio: 1;
+  margin: calc(var(--estela-tamano) / -2);
+  border-radius: 50%;
+  background: var(--c-estela);
+  filter: var(--halo-suave);
+  opacity: 0;
+}
 
 /* ── Agujero negro ────────────────────────────────────────────
  * Se dibuja en un <canvas> desde js/agujero-negro.js (clase AgujeroNegro):
