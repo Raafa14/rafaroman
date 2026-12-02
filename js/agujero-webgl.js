@@ -183,7 +183,7 @@ class Render {
 const LIENZO_ANCHO = 1.8;
 /* ms por fotograma a partir de los cuales el WebGL se considera demasiado lento (~14 fps) */
 const LIMITE_FOTOGRAMA = 70;
-const LIMITE_ATASCO = 250;   /* dos fotogramas así y se cambia al 2D sin esperar */
+const LIMITE_ATASCO = 250;   /* tres fotogramas así y se cambia al 2D sin esperar */
 const LIENZO_ALTO = 1.2;
 
 export class AgujeroWebGL {
@@ -247,10 +247,10 @@ export class AgujeroWebGL {
     if (this.muestras === null) return;
     this.muestras.push(ms);
     /* muy lento (casi un segundo por fotograma): no se espera más, cada fotograma bloquea */
-    const atascos = this.muestras.slice(1).filter((m) => m > LIMITE_ATASCO).length;
-    if (atascos >= 2) { this.muestras = null; this.alIrLento?.(); return; }
-    if (this.muestras.length < 8) return;
-    const tipicos = this.muestras.slice(2).sort((a, b) => a - b);   /* los dos primeros incluyen el arranque */
+    const atascos = this.muestras.slice(3).filter((m) => m > LIMITE_ATASCO).length;   /* el arranque de la página no cuenta */
+    if (atascos >= 3) { this.muestras = null; this.alIrLento?.(); return; }
+    if (this.muestras.length < 12) return;
+    const tipicos = this.muestras.slice(4).sort((a, b) => a - b);   /* los dos primeros incluyen el arranque */
     const mediana = tipicos[Math.floor(tipicos.length / 2)];
     this.muestras = null;
     if (mediana > LIMITE_FOTOGRAMA) this.alIrLento?.();
