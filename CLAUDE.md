@@ -7,7 +7,7 @@ Habla siempre en español con Rafa.
 
 Portafolio personal de Rafa Roman. Web estática publicada en GitHub Pages.
 Diseño elegido: «08 · Dos columnas con agujero negro». Fondo de espacio profundo,
-saludo «Hola, soy Rafa Roman.» a la izquierda, agujero negro a la derecha y el
+el nombre «Rafa Roman» a la izquierda, agujero negro (dibujado en canvas) a la derecha y el
 efecto «Cruzar el horizonte» al pulsar **Proyectos**.
 
 ## Tecnología

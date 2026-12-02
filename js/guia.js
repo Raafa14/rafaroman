@@ -4,7 +4,7 @@
  */
 
 import { iniciarMovimiento } from "./movimiento.js";
-import { Estrellas, crearViaje } from "./agujero-negro.js";
+import { Estrellas, AgujeroNegro, crearViaje } from "./agujero-negro.js";
 import { iniciarIdioma } from "./idioma.js";
 
 function iniciarMaqueta() {
@@ -37,4 +37,5 @@ function iniciarMaqueta() {
 document.querySelectorAll("#componentes a[href='#componentes']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
 iniciarMovimiento();
+document.querySelectorAll(".agujero").forEach((el) => new AgujeroNegro(el));
 iniciarMaqueta();

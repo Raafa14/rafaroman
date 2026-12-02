@@ -6,7 +6,7 @@
  */
 
 import { iniciarMovimiento } from "./movimiento.js";
-import { Estrellas, crearViaje } from "./agujero-negro.js";
+import { Estrellas, AgujeroNegro, crearViaje } from "./agujero-negro.js";
 import { iniciarIdioma } from "./idioma.js";
 
 const escena = document.getElementById("escena");
@@ -21,6 +21,8 @@ document.documentElement.classList.add("con-js");
 
 iniciarMovimiento();
 iniciarIdioma(document.documentElement, true);
+
+new AgujeroNegro(portada.querySelector(".agujero"));
 
 const viaje = crearViaje({
   escena,

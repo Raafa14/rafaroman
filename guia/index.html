@@ -53,7 +53,7 @@
           <div class="portada" id="maqueta-portada">
             <div class="portada__texto">
               <span class="etiqueta" data-cae data-i18n="rol">Desarrollador web</span>
-              <h1 data-cae><span data-i18n="saludo">Hola, soy</span> <span class="resalte">Rafa Roman.</span></h1>
+              <h1 class="resalte" data-cae>Rafa Roman</h1>
               <p class="portada__frase" data-cae data-i18n="frase">Hago webs para negocios reales y automatizo procesos con IA.</p>
               <div class="portada__acciones" data-cae>
                 <a class="boton boton--primario" href="#proyectos" id="ir-proyectos" data-i18n="proyectos">Proyectos</a>
@@ -61,10 +61,8 @@
               </div>
             </div>
             <div class="agujero" aria-hidden="true">
-              <div class="agujero__halo"></div>
-              <div class="agujero__disco"></div>
+              <canvas class="agujero__lienzo"></canvas>
               <div class="agujero__horizonte"></div>
-              <div class="agujero__disco agujero__disco--delante"></div>
             </div>
           </div>
 
@@ -112,7 +110,7 @@
 
     <div class="guia-ancho">
       <ol class="guia-fases">
-        <li><span class="etiqueta">0 – 0,9 s · Atracción</span><p>El disco acelera, las estrellas caen en espiral dejando estela y el saludo, la frase y los botones se estiran y caen al centro, uno detrás de otro.</p></li>
+        <li><span class="etiqueta">0 – 0,9 s · Atracción</span><p>El disco acelera, las estrellas caen en espiral dejando estela y el nombre, la frase y los botones se estiran y caen al centro, uno detrás de otro.</p></li>
         <li><span class="etiqueta">0,35 – 1,4 s · Horizonte</span><p>El agujero crece hasta que el negro llena la pantalla. Es el momento en que «entras».</p></li>
         <li><span class="etiqueta">1,4 – 2,2 s · Al otro lado</span><p>Destello lila, las estrellas renacen desde el centro y los proyectos emergen desenfocados hasta enfocarse. El foco del teclado pasa al título «Proyectos».</p></li>
       </ol>
@@ -234,13 +232,11 @@
       </div>
 
       <div class="componente">
-        <div class="componente__info"><h3>Agujero negro</h3><p>Cuatro capas de CSS: halo, disco trasero, horizonte y mitad delantera del disco. El disco gira una vuelta cada 14 s y se para con el movimiento desactivado.</p></div>
+        <div class="componente__info"><h3>Agujero negro</h3><p>Se dibuja en un lienzo: un disco de acreción de miles de partículas que giran más rápido cuanto más cerca del centro, la imagen del disco trasero curvada por la gravedad por encima y por debajo de la sombra, y el anillo de fotones. El lado izquierdo del disco brilla más porque viene hacia ti. Con el movimiento desactivado se queda quieto.</p></div>
         <div class="componente__demo componente__demo--centro">
           <div class="agujero agujero--muestra" aria-hidden="true">
-            <div class="agujero__halo"></div>
-            <div class="agujero__disco"></div>
+            <canvas class="agujero__lienzo"></canvas>
             <div class="agujero__horizonte"></div>
-            <div class="agujero__disco agujero__disco--delante"></div>
           </div>
         </div>
       </div>

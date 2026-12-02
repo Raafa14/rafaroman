@@ -31,7 +31,7 @@
     <main class="portada" id="portada">
       <div class="portada__texto">
         <span class="etiqueta" data-cae data-i18n="rol">Desarrollador web</span>
-        <h1 data-cae><span data-i18n="saludo">Hola, soy</span> <span class="resalte">Rafa Roman.</span></h1>
+        <h1 class="resalte" data-cae>Rafa Roman</h1>
         <p class="portada__frase" data-cae data-i18n="frase">Hago webs para negocios reales y automatizo procesos con IA.</p>
         <div class="portada__acciones" data-cae>
           <a class="boton boton--primario" href="#proyectos" id="ir-proyectos" data-i18n="proyectos">Proyectos</a>
@@ -39,10 +39,8 @@
         </div>
       </div>
       <div class="agujero" aria-hidden="true">
-        <div class="agujero__halo"></div>
-        <div class="agujero__disco"></div>
+        <canvas class="agujero__lienzo"></canvas>
         <div class="agujero__horizonte"></div>
-        <div class="agujero__disco agujero__disco--delante"></div>
       </div>
     </main>
 

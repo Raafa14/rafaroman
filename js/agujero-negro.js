@@ -144,6 +144,268 @@ export class Estrellas {
   }
 }
 
+/* ── Agujero negro (lienzo) ───────────────────────────────────
+ * Capas, de atrás hacia delante:
+ *   1. resplandor de fondo
+ *   2. mitad trasera del disco de acreción
+ *   3. imagen del disco trasero curvada por la lente gravitatoria (arco superior)
+ *      y una imagen secundaria fina bajo la sombra
+ *   4. anillo de fotones
+ *   5. sombra (negro puro)
+ *   6. mitad delantera del disco, que pasa por delante de la sombra
+ * El lado del disco que se acerca brilla más (efecto Doppler).
+ * Escucha el evento "acelerar" (detail = factor de velocidad) en su elemento.
+ */
+const RADIO_SOMBRA = 0.11;          /* fracción del ancho; igual que .agujero__horizonte (22 % de diámetro) */
+const INCLINACION = 0.13;           /* aplastamiento vertical del disco: coseno del ángulo de visión */
+const GIRO_PANTALLA = -0.2;         /* rad: el disco no está perfectamente horizontal */
+const PARTICULAS = 4200;
+const DISCO_DENTRO = 1.45;           /* radio interior del disco, en radios de sombra */
+const DISCO_FUERA = 4.3;
+
+const aRgb = (hex) => {
+  const h = hex.replace("#", "");
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+const mezclar = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+
+export class AgujeroNegro {
+  constructor(elemento) {
+    this.el = elemento;
+    this.lienzo = elemento.querySelector(".agujero__lienzo");
+    this.ctx = this.lienzo.getContext("2d");
+    this.fase = 0;
+    this.velocidad = 1;
+    this.objetivo = 1;
+    this.visible = true;
+    this.bucle = null;
+
+    this.prepararColores();
+    elemento.addEventListener("acelerar", (e) => { this.objetivo = e.detail; this.arrancar(); });
+    document.addEventListener("movimiento", () => this.arrancar());
+    new ResizeObserver(() => this.medir()).observe(elemento);
+    new IntersectionObserver(([entrada]) => {
+      this.visible = entrada.isIntersecting;
+      this.arrancar();
+    }).observe(elemento);
+    this.medir();
+  }
+
+  prepararColores() {
+    const disco = aRgb(leerToken("--c-disco") || "#ffd9b8");
+    const lila = aRgb(leerToken("--c-lila") || "#b49cff");
+    const claro = aRgb(leerToken("--c-lila-claro") || "#d9ccff");
+    const blanco = [255, 248, 240];
+    this.rgb = { disco, lila, claro };
+    /* 12 sprites de brillo: del núcleo casi blanco al lila del borde exterior */
+    this.sprites = Array.from({ length: 12 }, (_, i) => {
+      const t = i / 11;
+      const color = t < 0.35 ? mezclar(blanco, disco, t / 0.35)
+        : t < 0.65 ? mezclar(disco, claro, (t - 0.35) / 0.3)
+        : mezclar(claro, lila, (t - 0.65) / 0.35);
+      const c = document.createElement("canvas");
+      c.width = c.height = 32;
+      const g = c.getContext("2d");
+      const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, `rgba(255,255,255,1)`);
+      gr.addColorStop(0.18, `rgba(${color},0.9)`);
+      gr.addColorStop(0.5, `rgba(${color},0.25)`);
+      gr.addColorStop(1, `rgba(${color},0)`);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 32, 32);
+      return c;
+    });
+  }
+
+  medir() {
+    const r = this.el.getBoundingClientRect();
+    const escala = r.width / (this.el.offsetWidth || r.width) || 1;   /* ignora la escala de la transición */
+    const ancho = (this.el.offsetWidth || r.width);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!ancho || escala > 1.5) return;
+    this.W = Math.round(ancho * dpr);
+    this.lienzo.width = this.lienzo.height = this.W;
+    this.R = this.W * RADIO_SOMBRA;
+    this.texturas();
+    this.generar();
+    this.dibujar();
+    this.arrancar();
+  }
+
+  generar() {
+    const { R, W } = this;
+    const rin = DISCO_DENTRO * R, rout = DISCO_FUERA * R;
+    this.rin = rin;
+    this.particulas = Array.from({ length: PARTICULAS }, () => {
+      const k = Math.pow(Math.random(), 1.7);            /* más densidad cerca del borde interior */
+      const r = rin + (rout - rin) * k;
+      return {
+        r, k,
+        a0: Math.random() * Math.PI * 2,
+        tam: W * (0.005 + Math.random() * 0.012) * (1 - 0.3 * k),
+        brillo: (0.06 + 0.2 * Math.pow(1 - k, 1.3)) * (0.4 + Math.random()),
+        sprite: Math.min(11, Math.max(0, Math.round(k * 11 + (Math.random() - 0.5) * 2))),
+      };
+    });
+  }
+
+  /* Capas lisas del disco, precalculadas: anillo con caída radial de temperatura
+     y máscara Doppler (el lado izquierdo se acerca y brilla más). */
+  anillo(rDentro, rFuera, intensidad) {
+    const { W } = this;
+    const c = W / 2;
+    const lienzo = document.createElement("canvas");
+    lienzo.width = lienzo.height = W;
+    const g = lienzo.getContext("2d");
+    const { disco, claro, lila } = this.rgb;
+    const blanco = "255,250,244";
+    const gr = g.createRadialGradient(c, c, 0, c, c, rFuera);
+    const parada = (r, color, a) => gr.addColorStop(Math.max(0, Math.min(1, r / rFuera)), `rgba(${color},${a * intensidad})`);
+    parada(rDentro * 0.98, blanco, 0);
+    parada(rDentro + (rFuera - rDentro) * 0.04, blanco, 1);
+    parada(rDentro + (rFuera - rDentro) * 0.14, disco.join(","), 0.9);
+    parada(rDentro + (rFuera - rDentro) * 0.32, claro.join(","), 0.55);
+    parada(rDentro + (rFuera - rDentro) * 0.55, lila.join(","), 0.22);
+    parada(rDentro + (rFuera - rDentro) * 0.8, lila.join(","), 0.06);
+    parada(rFuera, lila.join(","), 0);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, W, W);
+    if (g.createConicGradient) {
+      const mascara = g.createConicGradient(0, c, c);
+      for (let i = 0; i <= 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const luz = 0.45 + 0.55 * Math.pow((1 - Math.cos(a)) / 2, 1.4);
+        mascara.addColorStop(i / 24, `rgba(0,0,0,${luz})`);
+      }
+      g.globalCompositeOperation = "destination-in";
+      g.fillStyle = mascara;
+      g.fillRect(0, 0, W, W);
+    }
+    return lienzo;
+  }
+
+  texturas() {
+    const { R } = this;
+    this.texDisco = this.anillo(DISCO_DENTRO * R, DISCO_FUERA * R, 0.9);
+    this.texLente = this.anillo(1.06 * R, 1.45 * R, 1.5);
+    this.texLenteSuave = this.anillo(1.06 * R, 2.3 * R, 0.55);
+    this.texSecundaria = this.anillo(1.03 * R, 1.4 * R, 0.9);
+  }
+
+  /* Dibuja una textura centrada, solo la mitad superior (arriba) o inferior, con aplastamiento vertical */
+  capa(tex, mitad, escalaY, alfa) {
+    const { ctx, W } = this;
+    ctx.save();
+    ctx.beginPath();
+    if (mitad === "arriba") ctx.rect(-W, -W, 2 * W, W); else ctx.rect(-W, 0, 2 * W, W);
+    ctx.clip();
+    ctx.scale(1, escalaY);
+    ctx.globalAlpha = alfa;
+    ctx.drawImage(tex, -W / 2, -W / 2);
+    ctx.restore();
+  }
+
+  arrancar() {
+    if (this.bucle) return;
+    if (!movimientoActivo() || !this.visible) { this.dibujar(); return; }
+    let anterior = performance.now();
+    const paso = (t) => {
+      const dt = Math.min((t - anterior) / 1000, 0.05);
+      anterior = t;
+      this.velocidad += (this.objetivo - this.velocidad) * Math.min(1, dt * 4);
+      this.fase += dt * this.velocidad;
+      this.dibujar();
+      if (movimientoActivo() && this.visible) this.bucle = requestAnimationFrame(paso);
+      else this.bucle = null;
+    };
+    this.bucle = requestAnimationFrame(paso);
+  }
+
+  punto(ctx, p, x, y, alfa, tam) {
+    ctx.globalAlpha = Math.min(1, alfa);
+    ctx.drawImage(this.sprites[p.sprite], x - tam / 2, y - tam / 2, tam, tam);
+  }
+
+  dibujar() {
+    const { ctx, W, R, rin } = this;
+    if (!W) return;
+    const c = W / 2;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, W);
+
+    /* 1 · resplandor */
+    const lila = this.rgb.lila.join(",");
+    const fondo = ctx.createRadialGradient(c, c, R, c, c, W / 2);
+    fondo.addColorStop(0, `rgba(${lila},0.1)`);
+    fondo.addColorStop(0.45, `rgba(${lila},0.03)`);
+    fondo.addColorStop(1, `rgba(${lila},0)`);
+    ctx.fillStyle = fondo;
+    ctx.fillRect(0, 0, W, W);
+
+    ctx.translate(c, c);
+    ctx.rotate(GIRO_PANTALLA);
+
+    const delante = [];
+    ctx.globalCompositeOperation = "lighter";
+    /* 2 y 3 · disco trasero y su imagen curvada, capas lisas */
+    this.capa(this.texDisco, "arriba", INCLINACION, 1);
+    this.capa(this.texLenteSuave, "arriba", 0.95, 1);
+    this.capa(this.texLente, "arriba", 0.95, 1);
+    this.capa(this.texSecundaria, "abajo", 0.9, 0.7);
+    for (const p of this.particulas) {
+      const ang = p.a0 + this.fase * 0.9 * Math.pow(rin / p.r, 1.5);
+      const x = p.r * Math.cos(ang);
+      const prof = p.r * Math.sin(ang);                     /* > 0: delante de la sombra */
+      const doppler = Math.pow(1 - 0.45 * Math.cos(ang), 2) * 0.6 + 0.2;   /* el lado izquierdo se acerca */
+      const brillo = p.brillo * doppler;
+      if (prof >= 0) { delante.push([p, x, prof * INCLINACION, brillo]); }
+      else {
+        /* 2 · disco trasero */
+        this.punto(ctx, p, x, prof * INCLINACION, brillo, p.tam);
+        /* 3 · su imagen curvada por la lente, por encima de la sombra */
+        const psi = Math.atan2(-prof, x);
+        const rho = R * (1.1 + 0.9 * p.k);
+        this.punto(ctx, p, rho * Math.cos(psi), -rho * Math.sin(psi), brillo * 0.5, p.tam * 0.7);
+      }
+      if (prof > 0 && p.k < 0.5) {
+        /* imagen secundaria, fina, por debajo de la sombra */
+        const psi = Math.atan2(prof, x);
+        const rho = R * (1.04 + 0.16 * p.k);
+        this.punto(ctx, p, rho * Math.cos(psi), rho * Math.sin(psi), brillo * 0.3, p.tam * 0.45);
+      }
+    }
+
+    /* 4 · anillo de fotones */
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = `rgba(${this.rgb.claro.join(",")},0.18)`;
+    ctx.lineWidth = W * 0.022;
+    ctx.beginPath(); ctx.arc(0, 0, R * 1.05, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = `rgba(${mezclar(this.rgb.disco, [255, 255, 255], 0.5).join(",")},0.95)`;
+    ctx.lineWidth = Math.max(1, W * 0.0025);
+    ctx.beginPath(); ctx.arc(0, 0, R * 1.03, 0, Math.PI * 2); ctx.stroke();
+
+    /* 5 · sombra */
+    ctx.globalCompositeOperation = "source-over";
+    const sombra = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.02);
+    sombra.addColorStop(0, "rgba(0,0,0,1)");
+    sombra.addColorStop(0.93, "rgba(0,0,0,1)");
+    sombra.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = sombra;
+    ctx.beginPath(); ctx.arc(0, 0, R * 1.02, 0, Math.PI * 2); ctx.fill();
+
+    /* 6 · disco delantero */
+    ctx.globalCompositeOperation = "lighter";
+    this.capa(this.texDisco, "abajo", INCLINACION, 1);
+    this.capa(this.texDisco, "abajo", INCLINACION, 0.6);
+    for (const [p, x, y, brillo] of delante) this.punto(ctx, p, x, y, brillo, p.tam);
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+  }
+}
+
 /* ── Transición ───────────────────────────────────────────────── */
 const centro = (el) => {
   const r = el.getBoundingClientRect();
@@ -202,7 +464,7 @@ export function crearViaje({ escena, agujero, portada, destino, caen, estrellas 
       const caja = escena.getBoundingClientRect();
 
       /* 1 · Atracción */
-      agujero.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(9));
+      agujero.dispatchEvent(new CustomEvent("acelerar", { detail: 9 }));
       estrellas?.atraer(c.x - caja.left, c.y - caja.top);
 
       const caidas = caen.map((el, i) => {
@@ -234,7 +496,7 @@ export function crearViaje({ escena, agujero, portada, destino, caen, estrellas 
       portada.hidden = true;
       crecer.cancel();
       caidas.forEach((a) => a.cancel());
-      agujero.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(1));
+      agujero.dispatchEvent(new CustomEvent("acelerar", { detail: 1 }));
       destino.hidden = false;
       enfocarDestino();
 
