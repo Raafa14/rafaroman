@@ -249,8 +249,18 @@ a:hover { color: var(--c-lila-claro); }
 
 /* Velo negro que sostiene el momento de cruzar el horizonte */
 .velo { position: absolute; inset: 0; z-index: 0; background: var(--c-horizonte); opacity: 0; pointer-events: none; }
-.escena__marco { position: relative; z-index: 1; }
-.destello { z-index: 2; }
+.escena__marco { position: relative; z-index: 2; }
+.destello { z-index: 3; }
+
+/* Agujero del otro lado: de él salen los proyectos */
+.escena > .agujero--salida {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: auto;
+  inline-size: min(80cqi, 34rem);
+  pointer-events: none;
+}
 
 /* Destello que aparece al cruzar el horizonte */
 .destello {

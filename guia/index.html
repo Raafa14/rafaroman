@@ -45,6 +45,10 @@
     <div class="guia-ancho">
       <div class="escena maqueta" id="maqueta">
         <canvas class="escena__estrellas" aria-hidden="true"></canvas>
+        <div class="agujero agujero--salida" hidden aria-hidden="true">
+          <canvas class="agujero__lienzo"></canvas>
+          <div class="agujero__horizonte"></div>
+        </div>
         <div class="escena__marco">
           <div class="escena__barra">
             <span class="etiqueta">Portafolio · 2026</span>
@@ -72,19 +76,19 @@
               <h2 id="t-proyectos" data-i18n="proyectos">Proyectos</h2>
             </div>
             <div class="rejilla-proyectos">
-              <a class="tarjeta" href="#portada">
+              <a class="tarjeta" href="#portada" data-sale>
                 <span class="etiqueta">Ejemplo · 2026</span>
                 <h3>Proyecto de ejemplo 1</h3>
                 <p>Una línea sobre qué problema resuelve y para quién.</p>
                 <ul class="tarjeta__pila"><li>HTML</li><li>CSS</li><li>JS</li></ul>
               </a>
-              <a class="tarjeta" href="#portada">
+              <a class="tarjeta" href="#portada" data-sale>
                 <span class="etiqueta">Ejemplo · 2025</span>
                 <h3>Proyecto de ejemplo 2</h3>
                 <p>Una línea sobre qué problema resuelve y para quién.</p>
                 <ul class="tarjeta__pila"><li>Accesibilidad</li><li>Rendimiento</li></ul>
               </a>
-              <a class="tarjeta" href="#portada">
+              <a class="tarjeta" href="#portada" data-sale>
                 <span class="etiqueta">Ejemplo · 2025</span>
                 <h3>Proyecto de ejemplo 3</h3>
                 <p>Una línea sobre qué problema resuelve y para quién.</p>
@@ -110,9 +114,9 @@
 
     <div class="guia-ancho">
       <ol class="guia-fases">
-        <li><span class="etiqueta">0 – 0,9 s · Atracción</span><p>El disco acelera, las estrellas caen en espiral dejando estela y el nombre, la frase y los botones se estiran y caen al centro, uno detrás de otro.</p></li>
-        <li><span class="etiqueta">0,35 – 1,4 s · Horizonte</span><p>El agujero crece hasta que el negro llena la pantalla. Es el momento en que «entras».</p></li>
-        <li><span class="etiqueta">1,4 – 2,2 s · Al otro lado</span><p>Destello lila, las estrellas renacen desde el centro y los proyectos emergen desenfocados hasta enfocarse. El foco del teclado pasa al título «Proyectos».</p></li>
+        <li><span class="etiqueta">0 – 1,4 s · Absorción</span><p>Las estrellas caen en espiral, cada vez más rápido, se calientan al acercarse y desaparecen en el horizonte. El nombre, la frase y los botones se estiran hacia el agujero y se los traga.</p></li>
+        <li><span class="etiqueta">0,9 – 1,9 s · Horizonte</span><p>El disco gira a toda velocidad y el agujero crece hasta que el negro llena la pantalla. Es el momento en que «entras».</p></li>
+        <li><span class="etiqueta">1,9 – 4 s · Al otro lado</span><p>Nos alejamos de otro agujero en el centro, las estrellas salen disparadas y los proyectos salen girando del agujero hasta su sitio. Al final el agujero colapsa con un destello. El botón Atrás hace el camino inverso.</p></li>
       </ol>
     </div>
   </section>

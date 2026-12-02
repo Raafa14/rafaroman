@@ -27,6 +27,7 @@ new AgujeroNegro(portada.querySelector(".agujero"));
 const viaje = crearViaje({
   escena,
   agujero: portada.querySelector(".agujero"),
+  salida: new AgujeroNegro(escena.querySelector(".agujero--salida")),
   portada,
   destino: proyectos,
   caen: [...portada.querySelectorAll("[data-cae]")],
@@ -59,6 +60,7 @@ document.getElementById("volver").addEventListener("click", (e) => {
 
 window.addEventListener("popstate", () => {
   const quiereProyectos = location.hash === "#proyectos";
-  if (quiereProyectos && proyectos.hidden) viaje.ir();
-  if (!quiereProyectos && !proyectos.hidden) volverAPortada();
+  /* el viaje sabe dónde está: si ya está en camino, encola la vuelta */
+  if (quiereProyectos) viaje.ir();
+  else volverAPortada();
 });
