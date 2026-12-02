@@ -14,7 +14,7 @@
  */
 
 import { movimientoActivo } from "./movimiento.js";
-import { AgujeroWebGL } from "./agujero-webgl.js";
+import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 const ms = (nombre, porDefecto) => parseFloat(leerToken(nombre)) || porDefecto;
@@ -455,7 +455,9 @@ export class AgujeroNegro {
 
 /* El agujero se dibuja con WebGL; si el navegador no puede, con el dibujo 2D */
 export function crearAgujero(elemento) {
-  return AgujeroWebGL.crear(elemento) || new AgujeroNegro(elemento);
+  const gl = AgujeroWebGL.crear(elemento);
+  if (gl) { gl.lienzo.classList.add("agujero__lienzo--amplio"); return gl; }
+  return new AgujeroNegro(elemento);
 }
 
 /* ── Transición ───────────────────────────────────────────────── */
@@ -482,19 +484,22 @@ function escalaParaCubrir(caja, c, radio) {
   return (Math.max(...esquinas.map(([x, y]) => Math.hypot(x - c.x, y - c.y))) / radio) * 1.12;
 }
 
+const entrar = (t) => t * t * t;                 /* acelera: caemos */
+const salir = (t) => 1 - Math.pow(1 - t, 3);     /* frena: nos alejamos */
+
 /**
  * Crea la transición entre portada y proyectos.
  * @param {object} o
  * @param {HTMLElement} o.escena     contenedor con overflow: clip
  * @param {HTMLElement} o.agujero    el .agujero de la portada
- * @param {AgujeroNegro} o.salida    agujero del otro lado (.agujero--salida), del que salen los proyectos
+ * @param {object} [o.motor]         lo que dibuja ese agujero (crearAgujero); da continuidad al giro del disco
  * @param {HTMLElement} o.portada    lo que se oculta
  * @param {HTMLElement} o.destino    lo que aparece (empieza con hidden)
  * @param {HTMLElement[]} o.caen     elementos de la portada que se traga el agujero, en orden
  * @param {Estrellas} [o.estrellas]
  * Dentro de destino, los elementos con [data-sale] salen del agujero; el resto aparece con un fundido.
  */
-export function crearViaje({ escena, agujero, salida, portada, destino, caen, estrellas }) {
+export function crearViaje({ escena, agujero, motor, portada, destino, caen, estrellas }) {
   const horizonte = agujero.querySelector(".agujero__horizonte");
   let ocupado = false;
   let pendiente = null;   /* si piden ir o volver a mitad de un viaje, se hace al terminar */
@@ -505,16 +510,22 @@ export function crearViaje({ escena, agujero, salida, portada, destino, caen, es
   const destello = document.createElement("div");
   destello.className = "destello";
   destello.setAttribute("aria-hidden", "true");
-  escena.append(velo, destello);
+  const lienzo = document.createElement("canvas");
+  lienzo.className = "escena__viaje";
+  lienzo.setAttribute("aria-hidden", "true");
+  lienzo.hidden = true;
+  escena.append(lienzo, velo, destello);
+  const camara = ViajeWebGL.crear(lienzo);   /* null sin WebGL: entonces el paso es un fundido */
 
-  const acelerar = (el, f) => el.dispatchEvent(new CustomEvent("acelerar", { detail: f }));
-  const radioSalida = () => salida.el.offsetWidth * RADIO_SOMBRA;
+  const acelerar = (f) => agujero.dispatchEvent(new CustomEvent("acelerar", { detail: f }));
   const enfocar = (el) => { if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); } };
   const deDestino = () => {
     const salen = [...destino.querySelectorAll("[data-sale]")];
     const resto = [...destino.children].filter((el) => !el.matches("[data-sale]") && !el.querySelector("[data-sale]"));
     return { salen, resto };
   };
+  const centroEscena = () => centro(escena);
+  const escalaEscena = () => { const r = escena.getBoundingClientRect(); return Math.min(r.width, r.height) * 0.5; };
 
   async function fundido(salir, entrar) {
     await salir.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" }).finished;
@@ -526,21 +537,22 @@ export function crearViaje({ escena, agujero, salida, portada, destino, caen, es
 
   function fijarVelo(alfa) {
     velo.getAnimations().forEach((a) => a.cancel());
-    velo.style.opacity = String(alfa);
+    velo.classList.toggle("velo--activo", alfa === 1);
   }
 
-  async function colapsarSalida() {
-    await salida.el.animate([
-      { transform: "scale(1)", opacity: 1 },
-      { transform: "scale(0)", opacity: 0 },
-    ], { duration: 520, easing: "cubic-bezier(0.6, 0, 0.9, 0.4)", fill: "forwards" }).finished;
+  function destellar() {
     destello.animate([
       { transform: "scale(0.05)", opacity: 0 },
       { transform: "scale(0.3)", opacity: 1, offset: 0.2 },
       { transform: "scale(2.5)", opacity: 0 },
     ], { duration: 900, easing: leerToken("--ease-emerger") });
-    salida.el.hidden = true;
-    salida.el.getAnimations().forEach((a) => a.cancel());
+  }
+
+  function terminar() {
+    ocupado = false;
+    const siguiente = pendiente;
+    pendiente = null;
+    siguiente?.();
   }
 
   async function ir() {
@@ -553,53 +565,59 @@ export function crearViaje({ escena, agujero, salida, portada, destino, caen, es
         enfocar(destino.querySelector("h2, h1"));
         return;
       }
-
       const viaje = ms("--m-viaje", 1600);
       const gravedad = leerToken("--ease-gravedad");
       const emerger = leerToken("--ease-emerger");
       const c = centro(horizonte);
       const caja = escena.getBoundingClientRect();
 
-      /* 1 · Absorción */
-      acelerar(agujero, 5);
+      /* 1 · Absorción: las estrellas y los textos caen al agujero */
+      acelerar(5);
       estrellas?.atraer(c.x - caja.left, c.y - caja.top, c.w / 2);
       const caidas = caen.map((el, i) => {
         const p = centro(el);
         return caer(el, c.x - p.x, c.y - p.y, viaje * 0.75, 150 + i * 110, gravedad);
       });
+      await espera(viaje * 0.6);
 
-      /* 2 · Horizonte: entramos */
-      await espera(viaje * 0.55);
-      acelerar(agujero, 14);
-      const crecer = agujero.animate([
-        { transform: "scale(1)" },
-        { transform: "scale(1.15)", offset: 0.3 },
-        { transform: `scale(${escalaParaCubrir(caja, c, c.w / 2)})` },
-      ], { duration: viaje * 0.6, easing: "cubic-bezier(0.7, 0, 0.84, 0)", fill: "forwards" });
-      await crecer.finished;
+      if (!camara) {
+        await Promise.all(caidas.map((a) => a.finished));
+        portada.hidden = true;
+        caidas.forEach((a) => a.cancel());
+        acelerar(1);
+        destino.hidden = false;
+        await destino.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }).finished;
+        enfocar(destino.querySelector("h2, h1"));
+        return;
+      }
+
+      /* 2 · Entramos: la cámara cae hacia el agujero a pantalla completa */
+      lienzo.hidden = false;
+      camara.preparar();
+      agujero.classList.add("agujero--oculto");
+      const reloj = await camara.recorrido({
+        centro: c, escala: agujero.offsetWidth / 2, desde: 15, hasta: 1.55,
+        duracion: viaje * 0.8, tiempo: motor?.tiempo ?? 0, giro: 7, curva: entrar,
+      });
       await Promise.all(caidas.map((a) => a.finished));
 
-      /* 3 · Al otro lado: salimos de otro agujero y de él salen los proyectos */
+      /* 3 · Al otro lado: nos alejamos de un agujero y de él salen los proyectos */
       fijarVelo(1);
       portada.hidden = true;
-      crecer.cancel();
       caidas.forEach((a) => a.cancel());
-      acelerar(agujero, 1);
-
+      agujero.classList.remove("agujero--oculto");
+      acelerar(1);
       destino.hidden = false;
-      salida.el.hidden = false;
-      salida.medir();
-      acelerar(salida.el, 8);
-      const ce = centro(salida.el);
-      const cubrir = escalaParaCubrir(caja, ce, radioSalida());
+
+      const ce = centroEscena();
+      const escala = escalaEscena();
       const { salen, resto } = deDestino();
       const posiciones = salen.map((el) => centro(el));
-      const alejarse = salida.el.animate([
-        { transform: `scale(${cubrir})` },
-        { transform: "scale(1)" },
-      ], { duration: viaje * 0.7, easing: emerger, fill: "forwards" });
       fijarVelo(0);
       estrellas?.nacer(viaje * 0.9, ce.x - caja.left, ce.y - caja.top);
+
+      const alejarse = camara.recorrido({ centro: ce, escala, desde: 1.55, hasta: 15, duracion: viaje * 0.9, tiempo: reloj, giro: 5, curva: salir })
+        .then((t) => camara.recorrido({ centro: ce, escala, desde: 15, hasta: 90, duracion: viaje * 0.6, tiempo: t, giro: 2, curva: entrar }));
 
       const llegadas = salen.map((el, i) => {
         const p = posiciones[i];
@@ -609,25 +627,25 @@ export function crearViaje({ escena, agujero, salida, portada, destino, caen, es
           { transform: `translate(${dx}px, ${dy}px) rotate(${lado * 160}deg) scale(0.02)`, opacity: 0, filter: "blur(10px)" },
           { transform: `translate(${dx * 0.55}px, ${dy * 0.55}px) rotate(${lado * 50}deg) scale(0.45)`, opacity: 1, filter: "blur(3px)", offset: 0.4 },
           { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, filter: "blur(0px)" },
-        ], { duration: viaje * 0.65, delay: viaje * 0.2 + i * 130, easing: emerger, fill: "backwards" });
+        ], { duration: viaje * 0.65, delay: viaje * 0.3 + i * 130, easing: emerger, fill: "backwards" });
       });
       const fundidos = resto.map((el, i) => el.animate(
         [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0px)" }],
-        { duration: viaje * 0.4, delay: viaje * 0.5 + salen.length * 130 + i * 80, easing: emerger, fill: "backwards" },
+        { duration: viaje * 0.4, delay: viaje * 0.6 + salen.length * 130 + i * 80, easing: emerger, fill: "backwards" },
       ));
 
-      await alejarse.finished;
-      acelerar(salida.el, 1.5);
       await Promise.all(llegadas.map((a) => a.finished));
       enfocar(destino.querySelector("h2, h1"));
-      await colapsarSalida();
-      alejarse.cancel();
+      await alejarse;
+      await lienzo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).finished;
+      lienzo.hidden = true;
+      destellar();
       await Promise.all(fundidos.map((a) => a.finished));
     } finally {
-      ocupado = false;
-      const siguiente = pendiente;
-      pendiente = null;
-      siguiente?.();
+      lienzo.hidden = true;
+      agujero.classList.remove("agujero--oculto");
+      fijarVelo(0);
+      terminar();
     }
   }
 
@@ -636,7 +654,7 @@ export function crearViaje({ escena, agujero, salida, portada, destino, caen, es
     if (destino.hidden) return;
     ocupado = true;
     try {
-      if (!movimientoActivo()) {
+      if (!movimientoActivo() || !camara) {
         await fundido(destino, portada);
         return;
       }
@@ -644,52 +662,49 @@ export function crearViaje({ escena, agujero, salida, portada, destino, caen, es
       const gravedad = leerToken("--ease-gravedad");
       const emerger = leerToken("--ease-emerger");
       const caja = escena.getBoundingClientRect();
+      const ce = centroEscena();
+      const escala = escalaEscena();
 
-      /* el agujero reaparece en el centro y se traga los proyectos */
-      salida.el.hidden = false;
-      salida.medir();
-      acelerar(salida.el, 6);
-      const ce = centro(salida.el);
-      await salida.el.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], { duration: 450, easing: emerger }).finished;
-      estrellas?.atraer(ce.x - caja.left, ce.y - caja.top, radioSalida());
+      /* el agujero aparece a lo lejos, en el centro, y se traga los proyectos */
+      lienzo.hidden = false;
+      camara.preparar();
+      let reloj = await camara.recorrido({ centro: ce, escala, desde: 90, hasta: 15, duracion: viaje * 0.4, giro: 4, curva: salir });
+      const radio = escala * 0.22 * 0.5;
+      estrellas?.atraer(ce.x - caja.left, ce.y - caja.top, radio);
       const { salen, resto } = deDestino();
       const caidas = [...salen, ...resto].map((el, i) => {
         const p = centro(el);
         return caer(el, ce.x - p.x, ce.y - p.y, viaje * 0.6, i * 70, gravedad);
       });
-      await Promise.all(caidas.map((a) => a.finished));
-      const crecer = salida.el.animate([{ transform: "scale(1)" }, { transform: `scale(${escalaParaCubrir(caja, ce, radioSalida())})` }],
-        { duration: viaje * 0.4, easing: "cubic-bezier(0.7, 0, 0.84, 0)", fill: "forwards" });
-      await crecer.finished;
+      reloj = await camara.recorrido({ centro: ce, escala, desde: 15, hasta: 11, duracion: viaje * 0.6 + caidas.length * 70, tiempo: reloj, giro: 7 });
+      reloj = await camara.recorrido({ centro: ce, escala, desde: 11, hasta: 1.55, duracion: viaje * 0.55, tiempo: reloj, giro: 9, curva: entrar });
 
-      /* de vuelta en la portada */
+      /* de vuelta en la portada: salimos del agujero de la portada */
       fijarVelo(1);
       destino.hidden = true;
       caidas.forEach((a) => a.cancel());
-      salida.el.hidden = true;
-      crecer.cancel();
       portada.hidden = false;
-      const fuera = velo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: "ease-out" });
-      velo.style.opacity = "0";
-      estrellas?.nacer(viaje * 0.6);
-
+      agujero.classList.add("agujero--oculto");
       const c = centro(horizonte);
-      acelerar(agujero, 4);
-      agujero.animate([{ transform: "scale(0.2)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: viaje * 0.5, easing: emerger });
-      const salidas = caen.map((el, i) => {
+      fijarVelo(0);
+      estrellas?.nacer(viaje * 0.7);
+      const emergen = caen.map((el, i) => {
         const p = centro(el);
         return el.animate([
           { transform: `translate(${c.x - p.x}px, ${c.y - p.y}px) scale(0.1)`, opacity: 0, filter: "blur(6px)" },
           { transform: "translate(0px, 0px) scale(1)", opacity: 1, filter: "blur(0px)" },
-        ], { duration: viaje * 0.5, delay: 150 + i * 60, easing: emerger, fill: "backwards" });
+        ], { duration: viaje * 0.55, delay: viaje * 0.3 + i * 70, easing: emerger, fill: "backwards" });
       });
-      await Promise.all([fuera.finished, ...salidas.map((a) => a.finished)]);
-      acelerar(agujero, 1);
+      reloj = await camara.recorrido({ centro: c, escala: agujero.offsetWidth / 2, desde: 1.55, hasta: 15, duracion: viaje * 0.8, tiempo: reloj, giro: 5, curva: salir });
+      if (motor) motor.tiempo = reloj;
+      agujero.classList.remove("agujero--oculto");
+      lienzo.hidden = true;
+      await Promise.all(emergen.map((a) => a.finished));
     } finally {
-      ocupado = false;
-      const siguiente = pendiente;
-      pendiente = null;
-      siguiente?.();
+      lienzo.hidden = true;
+      agujero.classList.remove("agujero--oculto");
+      fijarVelo(0);
+      terminar();
     }
   }
 

@@ -190,7 +190,10 @@ a:hover { color: var(--c-lila-claro); }
   aspect-ratio: 1;
   max-inline-size: 100%;
 }
-.agujero__lienzo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.agujero__lienzo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+/* Con WebGL el lienzo es más ancho que la caja (1,8 × 1,2) para que el disco no se corte */
+.agujero__lienzo--amplio { inset: -10% -40%; inline-size: 180%; block-size: 120%; max-inline-size: none; }
+.agujero--oculto { visibility: hidden; }
 .agujero__horizonte {
   position: absolute;
   inset: 0;
@@ -252,15 +255,9 @@ a:hover { color: var(--c-lila-claro); }
 .escena__marco { position: relative; z-index: 2; }
 .destello { z-index: 3; }
 
-/* Agujero del otro lado: de él salen los proyectos */
-.escena > .agujero--salida {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  margin: auto;
-  inline-size: min(80cqi, 34rem);
-  pointer-events: none;
-}
+/* Lienzo del viaje a pantalla completa: la cámara entra y sale del agujero */
+.escena__viaje { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; pointer-events: none; }
+.velo--activo { opacity: 1; }
 
 /* Destello que aparece al cruzar el horizonte */
 .destello {

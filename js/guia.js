@@ -15,7 +15,7 @@ function iniciarMaqueta() {
   const viaje = crearViaje({
     escena,
     agujero: escena.querySelector(".portada .agujero"),
-    salida: crearAgujero(escena.querySelector(".agujero--salida")),
+    motor: crearAgujero(escena.querySelector(".portada .agujero")),
     portada: document.getElementById("maqueta-portada"),
     destino: document.getElementById("maqueta-proyectos"),
     caen: [...escena.querySelectorAll("[data-cae]")],
@@ -38,5 +38,5 @@ function iniciarMaqueta() {
 document.querySelectorAll("#componentes a[href='#componentes']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
 iniciarMovimiento();
-document.querySelectorAll(".agujero:not(.agujero--salida)").forEach((el) => crearAgujero(el));
+document.querySelectorAll(".agujero:not(.portada .agujero)").forEach((el) => crearAgujero(el));
 iniciarMaqueta();

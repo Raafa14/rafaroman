@@ -27,16 +27,17 @@ void main() { gl_Position = vec4(posicion, 0.0, 1.0); }
 
 const FRAGMENTOS = `
 precision highp float;
-uniform vec2 uRes;
+uniform vec2 uCentro;   // centro del agujero en el lienzo, en píxeles
+uniform float uEscala;  // píxeles que equivalen a uv = 1 (medio ancho de .agujero)
+uniform float uDist;    // distancia de la cámara: 15 en reposo; menos, entramos
 uniform float uTiempo;
 uniform vec3 uBlanco;
 uniform vec3 uDisco;
 uniform vec3 uClaro;
 uniform vec3 uLila;
 
-const float DIST = 15.0;      // distancia de la cámara
 const float ELEV = 0.12;      // rad sobre el plano del disco: lo vemos casi de canto
-const float ZOOM = 0.80;      // con esto la sombra mide el 22 % del lienzo
+const float ZOOM = 0.80;      // con uDist = 15, la sombra mide el 22 % del ancho de .agujero
 const float GIRO = 0.16;      // inclinación en pantalla
 const float RIN = 2.6;        // borde interior del disco
 const float ROUT = 9.5;       // borde exterior
@@ -60,11 +61,11 @@ vec3 paleta(float x) {
 }
 
 void main() {
-  vec2 uv = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
+  vec2 uv = (gl_FragCoord.xy - uCentro) / uEscala;
   float c = cos(GIRO), s = sin(GIRO);
   uv = mat2(c, s, -s, c) * uv;
 
-  vec3 cam = vec3(0.0, DIST * sin(ELEV), DIST * cos(ELEV));
+  vec3 cam = vec3(0.0, uDist * sin(ELEV), uDist * cos(ELEV));
   vec3 frente = normalize(-cam);
   vec3 derecha = normalize(cross(frente, vec3(0.0, 1.0, 0.0)));
   vec3 arriba = cross(derecha, frente);
@@ -80,7 +81,7 @@ void main() {
 
   for (int i = 0; i < 220; i++) {
     float r = length(pos);
-    float dt = clamp(0.07 * (r - 0.6), 0.015, 0.7);
+    float dt = clamp(0.07 * (r - 0.6), 0.015, 2.0);
     vec3 antes = pos;
     vel += -1.5 * h2 * pos / pow(r, 5.0) * dt;
     pos += vel * dt;
@@ -97,7 +98,7 @@ void main() {
         vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a)) * cruce.xz;
         float n = fbm(vec2(rd * 2.6, 0.0) + q * 0.9);
         float vetas = 0.65 + 0.7 * fbm(vec2(rd * 7.0, atan(q.y, q.x) * 1.5));
-        float intensidad = pow(RIN / rd, 2.0) * smoothstep(0.0, 0.04, x) * (1.0 - smoothstep(0.65, 1.0, x));
+        float intensidad = pow(RIN / rd, 2.0) * smoothstep(0.0, 0.04, x) * (1.0 - smoothstep(0.45, 1.0, x));
 
         vec3 tangente = normalize(vec3(-cruce.z, 0.0, cruce.x));
         float v = 0.5 * sqrt(RIN / rd);
@@ -112,7 +113,7 @@ void main() {
     }
 
     if (r < 1.0) { dentro = true; break; }
-    if (r > DIST * 1.4 && dot(pos, vel) > 0.0) break;
+    if (r > max(uDist, 12.0) * 1.4 && dot(pos, vel) > 0.0) break;
     if (paso < 0.02) break;
   }
 
@@ -133,6 +134,55 @@ function compilar(gl, tipo, fuente) {
   return sh;
 }
 
+/* Programa WebGL sobre un lienzo: compila el shader y dibuja con unos parámetros */
+class Render {
+  constructor(lienzo) {
+    const gl = lienzo.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
+    if (!gl) throw new Error("sin webgl");
+    this.gl = gl;
+    this.lienzo = lienzo;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compilar(gl, gl.VERTEX_SHADER, VERTICES));
+    gl.attachShader(prog, compilar(gl, gl.FRAGMENT_SHADER, FRAGMENTOS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("programa");
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "posicion");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    this.u = Object.fromEntries(["uCentro", "uEscala", "uDist", "uTiempo", "uBlanco", "uDisco", "uClaro", "uLila"]
+      .map((n) => [n, gl.getUniformLocation(prog, n)]));
+    gl.uniform3fv(this.u.uBlanco, [1, 0.98, 0.95]);
+    gl.uniform3fv(this.u.uDisco, aVec(leerToken("--c-disco") || "#ffd9b8"));
+    gl.uniform3fv(this.u.uClaro, aVec(leerToken("--c-lila-claro") || "#d9ccff"));
+    gl.uniform3fv(this.u.uLila, aVec(leerToken("--c-lila") || "#b49cff"));
+  }
+
+  tamano(ancho, alto) {
+    this.lienzo.width = ancho;
+    this.lienzo.height = alto;
+    this.gl.viewport(0, 0, ancho, alto);
+  }
+
+  /* cx, cy en píxeles del lienzo con y hacia abajo; escala en píxeles */
+  dibujar({ cx, cy, escala, dist, tiempo }) {
+    const { gl, u } = this;
+    gl.uniform2f(u.uCentro, cx, this.lienzo.height - cy);
+    gl.uniform1f(u.uEscala, escala);
+    gl.uniform1f(u.uDist, dist);
+    gl.uniform1f(u.uTiempo, tiempo);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+}
+
+/* Proporción del lienzo respecto a la caja de .agujero (ver .agujero__lienzo en CSS):
+   más ancho que la caja para que el disco no se corte por los lados. */
+const LIENZO_ANCHO = 1.8;
+const LIENZO_ALTO = 1.2;
+
 export class AgujeroWebGL {
   /* Devuelve null si el navegador no tiene WebGL o el shader no compila */
   static crear(elemento) {
@@ -142,30 +192,7 @@ export class AgujeroWebGL {
   constructor(elemento) {
     this.el = elemento;
     this.lienzo = elemento.querySelector(".agujero__lienzo");
-    const gl = this.lienzo.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
-    if (!gl) throw new Error("sin webgl");
-    this.gl = gl;
-
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compilar(gl, gl.VERTEX_SHADER, VERTICES));
-    gl.attachShader(prog, compilar(gl, gl.FRAGMENT_SHADER, FRAGMENTOS));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("programa");
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "posicion");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-    this.u = Object.fromEntries(["uRes", "uTiempo", "uBlanco", "uDisco", "uClaro", "uLila"].map((n) => [n, gl.getUniformLocation(prog, n)]));
-    gl.uniform3fv(this.u.uBlanco, [1, 0.98, 0.95]);
-    gl.uniform3fv(this.u.uDisco, aVec(leerToken("--c-disco") || "#ffd9b8"));
-    gl.uniform3fv(this.u.uClaro, aVec(leerToken("--c-lila-claro") || "#d9ccff"));
-    gl.uniform3fv(this.u.uLila, aVec(leerToken("--c-lila") || "#b49cff"));
-
+    this.render = new Render(this.lienzo);
     this.tiempo = 0;
     this.velocidad = 1;
     this.objetivo = 1;
@@ -185,22 +212,19 @@ export class AgujeroWebGL {
   medir() {
     const ancho = this.el.offsetWidth;
     if (!ancho) return;
-    /* resolución interna limitada: el rayo es caro y el disco ya es suave */
-    const W = Math.min(Math.round(ancho * Math.min(window.devicePixelRatio || 1, 1.5)), 760);
+    /* resolución interna limitada: cada rayo es caro y el disco ya es suave */
+    const f = Math.min(window.devicePixelRatio || 1, 1.5, 900 / (ancho * LIENZO_ANCHO));
+    const W = Math.round(ancho * f);
     if (W === this.W) return;
     this.W = W;
-    this.lienzo.width = this.lienzo.height = W;
-    this.gl.viewport(0, 0, W, W);
-    this.gl.uniform2f(this.u.uRes, W, W);
+    this.render.tamano(Math.round(W * LIENZO_ANCHO), Math.round(W * LIENZO_ALTO));
     this.dibujar();
     this.arrancar();
   }
 
   dibujar() {
     if (!this.W) return;
-    const { gl } = this;
-    gl.uniform1f(this.u.uTiempo, this.tiempo);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    this.render.dibujar({ cx: this.W * LIENZO_ANCHO / 2, cy: this.W * LIENZO_ALTO / 2, escala: this.W / 2, dist: 15, tiempo: this.tiempo });
   }
 
   arrancar() {
@@ -217,5 +241,54 @@ export class AgujeroWebGL {
       else this.bucle = null;
     };
     this.bucle = requestAnimationFrame(paso);
+  }
+}
+
+/*
+ * Viaje a pantalla completa: un lienzo que cubre la escena y en el que la cámara
+ * se acerca o se aleja del agujero. Así el agujero crece con su perspectiva real
+ * (la luz se curva cada vez más) en lugar de estirar una imagen pixelada.
+ */
+export class ViajeWebGL {
+  static crear(lienzo) {
+    try { return new ViajeWebGL(lienzo); } catch { return null; }
+  }
+
+  constructor(lienzo) {
+    this.lienzo = lienzo;
+    this.render = new Render(lienzo);
+  }
+
+  preparar() {
+    const r = this.lienzo.getBoundingClientRect();
+    /* presupuesto de píxeles: ~0,6 megapíxeles como mucho */
+    this.f = Math.min(window.devicePixelRatio || 1, Math.sqrt(600000 / Math.max(r.width * r.height, 1)));
+    this.render.tamano(Math.round(r.width * this.f), Math.round(r.height * this.f));
+    this.caja = r;
+  }
+
+  /*
+   * Mueve la cámara de `desde` a `hasta` (distancias) en `duracion` ms.
+   * centro: {x, y} en px de pantalla; escala: medio ancho de .agujero en px.
+   * La distancia cambia de forma exponencial: el zoom se siente constante.
+   */
+  recorrido({ centro, escala, desde, hasta, duracion, tiempo = 0, giro = 6, curva = (t) => t }) {
+    const { caja, f } = this;
+    const cx = (centro.x - caja.left) * f, cy = (centro.y - caja.top) * f;
+    return new Promise((listo) => {
+      const inicio = performance.now();
+      let anterior = inicio;
+      let reloj = tiempo;
+      const paso = (t) => {
+        const p = Math.min((t - inicio) / duracion, 1);
+        reloj += ((t - anterior) / 1000) * giro;
+        anterior = t;
+        const dist = desde * Math.pow(hasta / desde, curva(p));
+        this.render.dibujar({ cx, cy, escala: escala * f, dist, tiempo: reloj });
+        if (p < 1) requestAnimationFrame(paso);
+        else listo(reloj);
+      };
+      requestAnimationFrame(paso);
+    });
   }
 }

@@ -22,12 +22,12 @@ document.documentElement.classList.add("con-js");
 iniciarMovimiento();
 iniciarIdioma(document.documentElement, true);
 
-crearAgujero(portada.querySelector(".agujero"));
+const motor = crearAgujero(portada.querySelector(".agujero"));
 
 const viaje = crearViaje({
   escena,
   agujero: portada.querySelector(".agujero"),
-  salida: crearAgujero(escena.querySelector(".agujero--salida")),
+  motor,
   portada,
   destino: proyectos,
   caen: [...portada.querySelectorAll("[data-cae]")],
