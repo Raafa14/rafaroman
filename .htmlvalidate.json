@@ -1,0 +1,11 @@
+{
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "no-inline-style": "error",
+    "no-trailing-whitespace": "off",
+    "long-title": "off",
+    "doctype-style": "off"
+  }
+}
