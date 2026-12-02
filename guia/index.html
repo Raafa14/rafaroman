@@ -52,7 +52,10 @@
 
           <div class="portada" id="maqueta-portada">
             <div class="portada__texto">
-              <span class="etiqueta" data-cae data-i18n="rol">Desarrollador web</span>
+              <div class="portada__rol" data-cae>
+                <span class="etiqueta" data-i18n="rol">Desarrollador web</span>
+                <span class="insignia" data-i18n="estudios">Cursando 2º DAW</span>
+              </div>
               <h1 class="resalte" data-cae>Rafa Roman</h1>
               <p class="portada__frase" data-cae data-i18n="frase">Hago webs para negocios reales y automatizo procesos con IA.</p>
               <div class="portada__acciones" data-cae>
@@ -187,6 +190,26 @@
       <h2 id="t-componentes">Componentes</h2>
 
       <div class="componente">
+        <div class="componente__info">
+          <h3>Efecto «Órbita»</h3>
+          <p>El mismo lenguaje para todo lo que se pulsa, sacado del agujero negro. Pasa el ratón, usa Tab o pulsa los ejemplos de esta sección.</p>
+          <ul class="reglas">
+            <li><b>Halo:</b> al pasar por encima o con el foco, brilla en lila.</li>
+            <li><b>Anillo de acreción:</b> en botones y tarjetas, dos estelas de luz giran por el borde.</li>
+            <li><b>Tirón:</b> al pulsar se encoge un poco, como atraído hacia dentro.</li>
+            <li><b>Onda gravitatoria:</b> un aro sale desde donde pulsas (con teclado, desde el centro).</li>
+            <li><b>Lente:</b> las tarjetas se inclinan hacia el puntero y una luz lo sigue.</li>
+            <li>En la portada, al apuntar a <b>Proyectos</b> el agujero negro gira más deprisa.</li>
+            <li>Con la animación apagada se quedan el halo y el anillo quieto; no hay onda ni inclinación.</li>
+          </ul>
+        </div>
+        <div class="componente__demo">
+          <a class="boton boton--primario" href="#componentes">Proyectos</a>
+          <a class="boton boton--borde" href="#componentes">Contacto</a>
+        </div>
+      </div>
+
+      <div class="componente">
         <div class="componente__info"><h3>Botones</h3><p>Uno relleno por pantalla para la acción principal; el resto con borde. Altura mínima de 44 px para el dedo.</p></div>
         <div class="componente__demo">
           <a class="boton boton--primario" href="#componentes">Proyectos</a>
@@ -198,6 +221,11 @@
       <div class="componente">
         <div class="componente__info"><h3>Etiqueta</h3><p>Texto mono en mayúsculas para contexto: año, rol, tecnologías.</p></div>
         <div class="componente__demo"><span class="etiqueta">Portafolio · 2026</span><span class="etiqueta">Desarrollador web</span></div>
+      </div>
+
+      <div class="componente">
+        <div class="componente__info"><h3>Insignia</h3><p>Pastilla con borde lila para un dato que destaca junto al rol, como los estudios. El punto late despacio; con la animación apagada se queda quieto.</p></div>
+        <div class="componente__demo"><span class="insignia">Cursando 2º DAW</span></div>
       </div>
 
       <div class="componente">
@@ -220,7 +248,7 @@
       </div>
 
       <div class="componente">
-        <div class="componente__info"><h3>Tarjeta de proyecto</h3><p>Toda la tarjeta es un enlace. Al pasar por encima sube 3 px y el borde se vuelve lila. La rejilla usa <code>repeat(auto-fill, minmax(min(100%, 17rem), 1fr))</code>, sin breakpoints.</p></div>
+        <div class="componente__info"><h3>Tarjeta de proyecto</h3><p>Toda la tarjeta es un enlace. Al pasar por encima sube 3 px, brilla, el anillo gira por el borde y se inclina hacia el puntero. La rejilla usa <code>repeat(auto-fill, minmax(min(100%, 17rem), 1fr))</code>, sin breakpoints.</p></div>
         <div class="componente__demo componente__demo--ancho">
           <a class="tarjeta" href="#componentes">
             <span class="etiqueta">Ejemplo · 2026</span>
@@ -256,6 +284,9 @@
             <tr><td><code>--m-medio</code></td><td>300 ms</td><td>Aparición de elementos</td></tr>
             <tr><td><code>--m-lento</code></td><td>700 ms</td><td>Volver desde proyectos</td></tr>
             <tr><td><code>--m-viaje</code></td><td>1600 ms</td><td>Viaje completo al agujero negro</td></tr>
+            <tr><td><code>--m-onda</code></td><td>700 ms</td><td>Onda gravitatoria al pulsar</td></tr>
+            <tr><td><code>--m-orbita</code></td><td>2,6 s</td><td>Una vuelta del anillo de botones y tarjetas</td></tr>
+            <tr><td><code>--m-latido</code></td><td>2,4 s</td><td>Punto de la insignia</td></tr>
             <tr><td><code>--ease-salida</code></td><td>cubic-bezier(.2,.8,.2,1)</td><td>General: rápido al empezar, suave al acabar</td></tr>
             <tr><td><code>--ease-gravedad</code></td><td>cubic-bezier(.55,0,.9,.3)</td><td>Caída: lento al empezar, acelera hacia el centro</td></tr>
             <tr><td><code>--ease-emerger</code></td><td>cubic-bezier(.16,1,.3,1)</td><td>Salir al otro lado</td></tr>
@@ -266,6 +297,7 @@
         <li>Si el sistema pide menos movimiento, la web arranca con la animación apagada.</li>
         <li>El interruptor manda sobre el sistema y se recuerda entre visitas.</li>
         <li>Con la animación apagada: el disco y las estrellas quietos, y el paso a proyectos es un fundido de 0,2 s.</li>
+        <li>Efecto «Órbita» con la animación apagada: halo y anillo quieto; sin onda, sin inclinación y el punto de la insignia no late.</li>
         <li>Solo se animan <code>transform</code>, <code>opacity</code> y <code>filter</code>.</li>
       </ul>
     </div>

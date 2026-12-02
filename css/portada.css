@@ -6,8 +6,5 @@
    Con JS, portada.js añade .con-js a <html> y controla el atributo hidden. */
 html:not(.con-js) #proyectos:not(:target) { display: none; }
 
-/* Las tarjetas de ejemplo no son enlaces: sin efecto al pasar por encima */
-article.tarjeta:hover { transform: none; border-color: var(--c-borde); }
-
 /* La barra inferior respeta la zona segura de los móviles sin botón */
 .escena__barra:last-child { padding-block-end: env(safe-area-inset-bottom, 0px); }

@@ -55,6 +55,31 @@ a:hover { color: var(--c-lila-claro); }
   color: var(--c-texto-suave);
 }
 
+/* ── Insignia (pastilla con borde: "Cursando 2º DAW") ────── */
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-1) var(--e-3);
+  border: 1px solid color-mix(in oklab, var(--c-lila) 55%, transparent);
+  border-radius: var(--r-pastilla);
+  background: color-mix(in oklab, var(--c-lila) 10%, transparent);
+  font: 500 var(--t-etiqueta) / 1.4 var(--f-mono);
+  letter-spacing: var(--tracking-etiqueta);
+  text-transform: uppercase;
+  color: var(--c-lila-claro);
+}
+/* Punto que late, como una señal en el espacio */
+.insignia::before {
+  content: "";
+  inline-size: 0.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c-lila);
+  animation: latir var(--m-latido) var(--ease-salida) infinite;
+}
+@keyframes latir { 50% { opacity: 0.35; scale: 0.7; } }
+
 /* ── Botones ──────────────────────────────────────────────── */
 .boton {
   display: inline-flex;
@@ -63,24 +88,30 @@ a:hover { color: var(--c-lila-claro); }
   min-block-size: 2.75rem;           /* objetivo táctil de 44px */
   padding-inline: var(--e-5);
   border-radius: var(--r-boton);
-  border: 1px solid var(--c-lila);
+  border: 0;                          /* el borde lo pinta el efecto «Órbita» */
   font: 600 var(--t-pequeno) / 1 var(--f-texto);
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color var(--m-rapido) var(--ease-salida),
-    color var(--m-rapido) var(--ease-salida),
-    transform var(--m-rapido) var(--ease-salida);
 }
-.boton:active { transform: translateY(1px); }
 
-.boton--primario { background: var(--c-lila); color: var(--c-sobre-lila); }
-.boton--primario:hover { background: var(--c-lila-claro); border-color: var(--c-lila-claro); color: var(--c-sobre-lila); }
+.boton--primario {
+  --orbita-borde: var(--c-lila);
+  --orbita-relleno: var(--c-lila);
+  --orbita-relleno-hover: var(--c-lila-claro);
+  --onda-color: var(--c-sobre-lila);
+  color: var(--c-sobre-lila);
+}
+.boton--primario:hover { color: var(--c-sobre-lila); }
 
-.boton--borde { background: transparent; color: var(--c-texto); }
-.boton--borde:hover { background: color-mix(in oklab, var(--c-lila) 14%, transparent); color: var(--c-texto); }
+.boton--borde {
+  --orbita-borde: var(--c-lila);
+  --orbita-relleno: var(--c-espacio);
+  --orbita-relleno-hover: color-mix(in oklab, var(--c-lila) 14%, var(--c-espacio));
+  color: var(--c-texto);
+}
+.boton--borde:hover { color: var(--c-texto); }
 
-.boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
 /* ── Selector de idioma ES / EN ───────────────────────────── */
 .idioma {
@@ -100,7 +131,11 @@ a:hover { color: var(--c-lila-claro); }
   font: 600 var(--t-etiqueta) / 1 var(--f-mono);
   letter-spacing: var(--tracking-etiqueta);
   cursor: pointer;
-  transition: background-color var(--m-rapido) var(--ease-salida), color var(--m-rapido) var(--ease-salida);
+  transition:
+    background-color var(--m-rapido) var(--ease-salida),
+    color var(--m-rapido) var(--ease-salida),
+    filter var(--m-medio) var(--ease-salida),
+    scale var(--m-rapido) var(--ease-salida);
 }
 .idioma button[aria-pressed="true"] { background: var(--c-lila); color: var(--c-sobre-lila); }
 .idioma button:hover:not([aria-pressed="true"]) { color: var(--c-texto); }
@@ -126,7 +161,11 @@ a:hover { color: var(--c-lila-claro); }
   block-size: 1.375rem;
   border-radius: var(--r-pastilla);
   border: 1px solid var(--c-texto-suave);
-  transition: background-color var(--m-rapido) var(--ease-salida), border-color var(--m-rapido) var(--ease-salida);
+  transition:
+    background-color var(--m-rapido) var(--ease-salida),
+    border-color var(--m-rapido) var(--ease-salida),
+    filter var(--m-medio) var(--ease-salida),
+    scale var(--m-rapido) var(--ease-salida);
 }
 .interruptor__pista::after {
   content: "";
@@ -151,22 +190,22 @@ a:hover { color: var(--c-lila-claro); }
   gap: var(--e-4);
 }
 .tarjeta {
+  --orbita-borde: var(--c-borde);
+  --orbita-relleno: linear-gradient(160deg, var(--c-nebulosa-alta), var(--c-nebulosa) 60%);
+  --orbita-relleno-hover: var(--orbita-relleno);
   container-type: inline-size;
   display: grid;
   gap: var(--e-3);
   align-content: start;
   padding: var(--e-5);
   border-radius: var(--r-tarjeta);
-  border: var(--borde-fino);
-  background: linear-gradient(160deg, var(--c-nebulosa-alta), var(--c-nebulosa) 60%);
   color: var(--c-texto);
   text-decoration: none;
-  transition: border-color var(--m-rapido) var(--ease-salida), transform var(--m-medio) var(--ease-salida);
 }
-.tarjeta:hover { border-color: var(--c-lila); transform: translateY(-3px); color: var(--c-texto); }
+.tarjeta:hover { color: var(--c-texto); }
 .tarjeta h3 { font-size: var(--t-subtitulo); }
 .tarjeta p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
-.tarjeta__pila { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.tarjeta__pila { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; }
 .tarjeta__pila li {
   list-style: none;
   padding: var(--e-1) var(--e-2);
@@ -175,7 +214,110 @@ a:hover { color: var(--c-lila-claro); }
   font: 500 var(--t-etiqueta) / 1.4 var(--f-mono);
   color: var(--c-lila-claro);
 }
-.tarjeta__pila { margin: 0; padding: 0; }
+
+/* ── Efecto «Órbita» ──────────────────────────────────────────
+ * El mismo lenguaje para todo lo que se pulsa:
+ * · Halo: al pasar por encima o con el foco, el elemento brilla en lila.
+ * · Anillo de acreción (botones y tarjetas): una luz gira por el borde.
+ *   El fondo del elemento hace de borde (--orbita-borde), ::after es el relleno
+ *   (--orbita-relleno) y ::before es el anillo, que asoma por el hueco (--orbita-grosor).
+ * · Tirón: al pulsar, el elemento se encoge un poco, como atraído hacia dentro.
+ * · Onda gravitatoria: un aro sale desde el punto pulsado (.onda, la crea js/efectos.js).
+ * · Lente (tarjetas): se inclinan hacia el puntero y una luz lo sigue (.lente).
+ * Con el movimiento apagado no gira el anillo, no hay onda ni inclinación; el halo se queda.
+ */
+.boton, .tarjeta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--orbita-borde);
+  transition:
+    filter var(--m-medio) var(--ease-salida),
+    scale var(--m-rapido) var(--ease-salida),
+    translate var(--m-medio) var(--ease-salida),
+    transform var(--m-medio) var(--ease-salida);
+}
+.boton::before, .tarjeta::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: max(250%, 30rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--anillo-acrecion);
+  opacity: 0;
+  transition: opacity var(--m-medio) var(--ease-salida);
+  animation: orbitar var(--m-orbita) linear infinite paused;
+}
+.boton::after, .tarjeta::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: var(--orbita-grosor);
+  border-radius: inherit;
+  background: var(--orbita-relleno);
+}
+.boton:is(:hover, :focus-visible)::after { background: var(--orbita-relleno-hover); }
+
+:is(.boton, .tarjeta):is(:hover, :focus-visible) {
+  /* el borde se apaga para que destaquen las dos estelas del anillo */
+  background: color-mix(in oklab, var(--orbita-borde) 30%, var(--c-espacio));
+  filter: var(--halo);
+}
+:is(.boton, .tarjeta):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
+.boton:active { scale: var(--tiron); }
+.tarjeta:is(:hover, :focus-visible) { translate: 0 -3px; }
+a.tarjeta:active { scale: 0.98; }
+
+.boton:is(:disabled, [aria-disabled="true"]) { filter: none; scale: 1; }
+.boton:is(:disabled, [aria-disabled="true"])::before { display: none; }
+
+@keyframes orbitar { to { rotate: 1turn; } }
+
+/* Lente: inclinación hacia el puntero (las variables las pone js/efectos.js) */
+.tarjeta {
+  transform: perspective(50rem) rotateX(var(--inclinar-x, 0deg)) rotateY(var(--inclinar-y, 0deg));
+}
+.lente {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 18rem;
+  aspect-ratio: 1;
+  margin: -9rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--luz-lente), transparent);
+  translate: var(--luz-x, 50%) var(--luz-y, 0px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--m-medio) var(--ease-salida);
+}
+.tarjeta:hover .lente { opacity: 1; }
+
+/* Onda gravitatoria: aro que se expande desde el punto pulsado */
+.onda {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--onda-y, 50%);
+  inset-inline-start: var(--onda-x, 50%);
+  inline-size: 1rem;
+  aspect-ratio: 1;
+  margin: -0.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--onda-color, var(--c-lila-claro));
+  box-shadow: 0 0 0.5rem color-mix(in oklab, var(--onda-color, var(--c-lila-claro)) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.boton .onda, .tarjeta .onda { z-index: -1; }
+
+/* Controles pequeños: halo, tirón y onda, sin anillo */
+.idioma button, .interruptor { position: relative; }
+.idioma button:is(:hover, :focus-visible), .interruptor:is(:hover, :focus-visible) .interruptor__pista { filter: var(--halo-suave); }
+.idioma button:active, .interruptor:active .interruptor__pista { scale: var(--tiron); }
 
 /* ── Agujero negro ────────────────────────────────────────────
  * Se dibuja en un <canvas> desde js/agujero-negro.js (clase AgujeroNegro):
@@ -233,6 +375,7 @@ a:hover { color: var(--c-lila-claro); }
   align-items: center;
   justify-items: start;
 }
+.portada__rol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
 .portada__texto { display: grid; gap: var(--e-5); justify-items: start; }
 .portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: -0.02em; }
 .portada h1.resalte { color: var(--c-lila); }

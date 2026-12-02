@@ -67,12 +67,35 @@
   --borde-fino: 1px solid var(--c-borde);
   --anillo-foco: 0 0 0 2px var(--c-espacio), 0 0 0 4px var(--c-lila-claro);
 
+  /* ── Efecto «Órbita» (botones, tarjetas y controles) ───── */
+  /* Anillo de luz que gira por el borde: dos estelas opuestas, como un disco de acreción visto de canto */
+  --anillo-acrecion: conic-gradient(
+    transparent 0 12%,
+    color-mix(in oklab, var(--c-lila) 70%, transparent) 34%,
+    var(--c-lila-claro) 44%,
+    var(--c-texto) 48%,
+    transparent 50% 62%,
+    color-mix(in oklab, var(--c-lila) 70%, transparent) 84%,
+    var(--c-lila-claro) 94%,
+    var(--c-texto) 98%,
+    transparent 100%
+  );
+  --halo: drop-shadow(0 0 0.9rem color-mix(in oklab, var(--c-lila) 45%, transparent));  /* brillo al pasar por encima */
+  --halo-suave: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 35%, transparent)); /* controles pequeños */
+  --luz-lente: color-mix(in oklab, var(--c-lila) 22%, transparent);  /* luz que sigue al puntero en las tarjetas */
+  --orbita-grosor: 1.5px;      /* grosor del borde por donde asoma el anillo */
+  --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
+  --inclinacion-max: 7deg;     /* giro máximo de una tarjeta hacia el puntero */
+
   /* ── Movimiento ────────────────────────────────────────── */
   --m-rapido: 150ms;    /* hover, foco, interruptores */
   --m-medio: 300ms;     /* aparición de elementos */
   --m-lento: 700ms;     /* salida de la vista de proyectos */
   --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */
   --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
+  --m-orbita: 2.6s;     /* una vuelta del anillo de luz de botones y tarjetas */
+  --m-onda: 700ms;
+  --m-latido: 2.4s;     /* punto que late en la insignia de estudios */      /* onda gravitatoria al pulsar */
 
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
   --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */

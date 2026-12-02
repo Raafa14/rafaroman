@@ -6,6 +6,7 @@
 export const textos = {
   es: {
     rol: "Desarrollador web",
+    estudios: "Cursando 2º DAW",
     frase: "Hago webs para negocios reales y automatizo procesos con IA.",
     proyectos: "Proyectos",
     contacto: "Contacto",
@@ -18,6 +19,7 @@ export const textos = {
   },
   en: {
     rol: "Web developer",
+    estudios: "Studying Web App Dev · 2nd year",
     frase: "I build websites for real businesses and automate processes with AI.",
     proyectos: "Projects",
     contacto: "Contact",
