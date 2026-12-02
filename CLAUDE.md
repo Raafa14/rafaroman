@@ -145,9 +145,10 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 - Trabaja en una rama, nunca directamente en `main`.
 - Commits pequeños, en español, con prefijo: `feat:`, `fix:`, `estilo:`, `docs:`, `refactor:`.
 - **Pregunta siempre a Rafa antes de hacer push o abrir un pull request.**
-- Después de cada actualización, pregunta a Rafa con una pregunta de sí o no:
-  «¿Lo subo a GitHub?». Si dice que sí, haz push y abre (o actualiza) el pull request
-  contra `main`. Si dice que no, el cambio se queda en local, en la rama.
+- Después de cada actualización, pregunta a Rafa «¿Lo subo a GitHub?» **con una tarjeta de
+  decisión con botones Sí y No**, nunca solo en texto. Si dice que sí, haz push y abre
+  (o actualiza) el pull request contra `main`. Si dice que no, el cambio se queda en local, en la rama.
+- Lo mismo para fusionar un pull request: pregunta «¿Lo fusiono?» con una tarjeta de Sí y No.
 - No subas archivos con secretos ni datos personales que Rafa no haya pedido publicar.
 
 ## Publicación
