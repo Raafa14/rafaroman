@@ -39,7 +39,7 @@
         <p class="portada__frase" data-cae data-i18n="frase">Hago webs para negocios reales y automatizo procesos con IA.</p>
         <div class="portada__acciones" data-cae>
           <a class="boton boton--primario" href="#proyectos" id="ir-proyectos" data-i18n="proyectos">Proyectos</a>
-          <a class="boton boton--borde" href="mailto:churre9834@gmail.com" data-i18n="contacto">Contacto</a>
+          <a class="boton boton--borde" href="mailto:churre9834@gmail.com" data-contacto data-i18n="contacto">Contacto</a>
         </div>
       </div>
       <div class="agujero" aria-hidden="true">
@@ -88,6 +88,41 @@
     </footer>
   </div>
 </div>
+
+<!-- Contacto: con JS, «Contacto» abre este diálogo; sin JS, el enlace abre el correo.
+     Web3Forms recibe el formulario y lo reenvía al correo de Rafa. La clave de acceso
+     es pública por diseño (solo sirve para enviar a ese correo). -->
+<dialog class="dialogo" id="contacto" aria-labelledby="t-contacto">
+  <form class="formulario" action="https://api.web3forms.com/submit" method="post" data-formulario-contacto>
+    <div class="formulario__cabecera">
+      <span class="etiqueta" data-i18n="contactoEtiqueta">Señal entrante</span>
+      <h2 class="formulario__titulo" id="t-contacto" data-i18n="contactoTitulo">Escríbeme</h2>
+      <p data-i18n="contactoTexto">Cuéntame qué necesitas y te respondo en uno o dos días.</p>
+    </div>
+    <input type="hidden" name="access_key" value="3b2c62d8-f482-4f81-aee6-18c621c2276d">
+    <input type="hidden" name="subject" value="Nuevo mensaje desde rafaroman.com">
+    <input type="hidden" name="from_name" value="rafaroman.com">
+    <input type="checkbox" name="botcheck" tabindex="-1" hidden>
+    <div class="campo">
+      <label for="c-nombre" data-i18n="campoNombre">Nombre</label>
+      <input id="c-nombre" name="name" type="text" autocomplete="name" maxlength="100" required>
+    </div>
+    <div class="campo">
+      <label for="c-correo" data-i18n="campoCorreo">Correo</label>
+      <input id="c-correo" name="email" type="email" autocomplete="email" maxlength="200" required>
+    </div>
+    <div class="campo">
+      <label for="c-mensaje" data-i18n="campoMensaje">Mensaje</label>
+      <textarea id="c-mensaje" name="message" rows="5" maxlength="4000" required></textarea>
+    </div>
+    <p class="formulario__estado" role="status"></p>
+    <div class="formulario__acciones">
+      <button class="boton boton--borde" type="button" data-cerrar data-i18n="cerrar">Cerrar</button>
+      <button class="boton boton--primario" type="submit" data-i18n="enviar">Enviar</button>
+    </div>
+    <p class="formulario__alternativa"><span data-i18n="oEscribe">O escríbeme directamente a</span> <a href="mailto:churre9834@gmail.com">churre9834@gmail.com</a></p>
+  </form>
+</dialog>
 
 </body>
 </html>

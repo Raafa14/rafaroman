@@ -1,0 +1,60 @@
+# Comprobaciones automáticas en cada pull request contra main.
+# Si alguna falla, el PR sale en rojo y no se fusiona hasta arreglarlo.
+name: Calidad
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reglas:
+    name: Reglas del CLAUDE.md
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # Sin style=, <style>, onclick ni <script> con código en el HTML; colores solo en tokens.css;
+      # nunca 100vh; la misma versión ?v= en todas las páginas; CNAME intacto.
+      - run: bash .github/scripts/comprobar-reglas.sh
+
+  html:
+    name: Validar HTML
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Solo para comprobar: la web sigue sin npm ni paso de compilación.
+      - run: npx --yes html-validate@11.24.0 index.html guia/index.html
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Los servidores de GitHub no tienen tarjeta gráfica: el WebGL del agujero negro
+      # se simularía en la CPU a segundos por fotograma. Por eso Lighthouse mide con
+      # WebGL apagado (el agujero usa su dibujo 2D) y el rendimiento solo avisa, no bloquea.
+      # Accesibilidad, buenas prácticas, SEO, CLS y errores de consola sí bloquean.
+      - run: npx --yes @lhci/cli@0.16.1 autorun
+      - name: Guardar informes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-lighthouse
+          path: .lighthouseci/informes
+          retention-days: 14

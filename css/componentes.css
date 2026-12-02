@@ -329,6 +329,84 @@ a.tarjeta:active { scale: 0.98; }
 .idioma button:is(:hover, :focus-visible), .interruptor:is(:hover, :focus-visible) .interruptor__pista { filter: var(--halo-suave); }
 .idioma button:active, .interruptor:active .interruptor__pista { scale: var(--tiron); }
 
+/* ── Formulario ───────────────────────────────────────────────
+ * .campo: etiqueta mono encima y caja de texto debajo.
+ * Comparten el halo del efecto «Órbita»: al pasar por encima brillan en lila y,
+ * con el foco, se añade el anillo de foco. Altura mínima de 44 px.
+ */
+.formulario { display: grid; gap: var(--e-4); }
+.formulario__cabecera { display: grid; gap: var(--e-2); justify-items: start; padding-block-end: var(--e-2); }
+.formulario__titulo { margin: 0; font: 600 var(--t-titulo) / var(--interlineado-titulo) var(--f-display); text-wrap: balance; }
+.formulario__cabecera p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
+.campo { display: grid; gap: var(--e-2); }
+.campo label {
+  font: 500 var(--t-etiqueta) / 1.4 var(--f-mono);
+  letter-spacing: var(--tracking-etiqueta);
+  text-transform: uppercase;
+  color: var(--c-texto-suave);
+}
+.campo :is(input, textarea) {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--c-borde-control);
+  border-radius: var(--r-boton);
+  background: var(--c-vacio);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-texto);   /* 16 px o más: iOS no amplía la página al escribir */
+  transition: filter var(--m-rapido) var(--ease-salida);
+}
+.campo textarea { min-block-size: var(--alto-mensaje); resize: vertical; }
+.campo :is(input, textarea):hover { border-color: var(--c-lila); filter: var(--halo-suave); }
+.campo :is(input, textarea):focus-visible { border-color: var(--c-lila); filter: var(--halo-suave); }
+.campo :is(input, textarea):user-invalid { border-style: dashed; border-color: var(--c-lila-claro); }
+
+.formulario__estado { font-size: var(--t-pequeno); color: var(--c-texto-suave); }
+.formulario__estado[data-estado="enviado"] { color: var(--c-lila-claro); }
+.formulario__acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--e-3); }
+.formulario__alternativa { color: var(--c-texto-suave); font-size: var(--t-pequeno); overflow-wrap: anywhere; }
+
+/* ── Diálogo ──────────────────────────────────────────────────
+ * <dialog> nativo abierto con showModal(): atrapa el foco, Esc cierra y el
+ * foco vuelve al botón que lo abrió. Emerge desde dentro, como del horizonte:
+ * empieza encogido (--tiron) y transparente. Con la animación apagada aparece sin más.
+ */
+.dialogo {
+  inline-size: min(100% - 2 * var(--e-margen), var(--ancho-dialogo));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2 * var(--e-margen));
+  padding: 0;                 /* el relleno va en el formulario: así pulsar la caja nunca cuenta como pulsar fuera */
+  border: var(--borde-fino);
+  border-radius: var(--r-tarjeta);
+  background: var(--fondo-dialogo);
+  color: var(--c-texto);
+  overflow: auto;
+  opacity: 0;
+  scale: var(--tiron);
+  transition:
+    opacity var(--m-medio) var(--ease-emerger),
+    scale var(--m-medio) var(--ease-emerger),
+    display var(--m-medio) allow-discrete,
+    overlay var(--m-medio) allow-discrete;
+}
+.dialogo[open] { opacity: 1; scale: 1; }
+.dialogo::backdrop {
+  background: var(--c-velo);
+  opacity: 0;
+  transition:
+    opacity var(--m-medio) var(--ease-salida),
+    display var(--m-medio) allow-discrete,
+    overlay var(--m-medio) allow-discrete;
+}
+.dialogo[open]::backdrop { opacity: 1; }
+@starting-style {
+  .dialogo[open] { opacity: 0; scale: var(--tiron); }
+  .dialogo[open]::backdrop { opacity: 0; }
+}
+.dialogo > .formulario { padding: var(--e-5); }
+html:has(.dialogo[open]) { overflow: hidden; }
+
 /* ── Agujero negro ────────────────────────────────────────────
  * Se dibuja en un <canvas> desde js/agujero-negro.js (clase AgujeroNegro):
  * disco de acreción de partículas con efecto Doppler, la imagen del disco
@@ -440,7 +518,8 @@ a.tarjeta:active { scale: 0.98; }
  */
 [data-movimiento="off"] *,
 [data-movimiento="off"] *::before,
-[data-movimiento="off"] *::after {
+[data-movimiento="off"] *::after,
+[data-movimiento="off"] ::backdrop {
   animation-play-state: paused !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
@@ -448,7 +527,8 @@ a.tarjeta:active { scale: 0.98; }
 @media (prefers-reduced-motion: reduce) {
   html:not([data-movimiento]) *,
   html:not([data-movimiento]) *::before,
-  html:not([data-movimiento]) *::after {
+  html:not([data-movimiento]) *::after,
+  html:not([data-movimiento]) ::backdrop {
     animation-play-state: paused !important;
     transition-duration: 0.01ms !important;
   }

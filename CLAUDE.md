@@ -47,8 +47,13 @@ js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar e
 js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
 js/idioma.js          textos ES/EN y selector de idioma
 js/efectos.js         efecto «Órbita»: onda al pulsar, lente de las tarjetas, agujero que se agita
+js/contacto.js        diálogo del formulario de contacto y envío a Web3Forms
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
+.github/workflows/calidad.yml       comprobaciones automáticas en cada PR
+.github/scripts/comprobar-reglas.sh reglas de este archivo que se pueden comprobar con grep
+.htmlvalidate.json    configuración del validador de HTML
+.lighthouserc.json    páginas y umbrales de Lighthouse CI
 ```
 
 Cada página nueva tiene su propio `js/<pagina>.js` de arranque y, si necesita estilos
@@ -78,6 +83,14 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
    y para quién (`p`) y las tecnologías (`.tarjeta__pila`).
 3. Los textos traducibles llevan `data-i18n` y su traducción ES/EN va en `js/idioma.js`.
 4. Las imágenes, si las hay, en `img/` como WebP, con `alt`, `width` y `height`.
+
+## Formulario de contacto
+
+- «Contacto» es un `mailto:` que `js/contacto.js` convierte en un `<dialog>` con el formulario.
+  Sin JS, o mientras la clave siga siendo `PON-AQUI-LA-CLAVE-DE-WEB3FORMS`, se queda el `mailto:`.
+- Lo recibe Web3Forms (https://web3forms.com) y lo reenvía al correo de Rafa. La clave va en el
+  campo oculto `access_key` de `index.html`: es pública por diseño, solo permite enviar a ese correo.
+- El campo oculto `botcheck` es la trampa para bots: no lo quites.
 
 ## Responsive
 
@@ -130,6 +143,23 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
    - Nada de librerías nuevas sin el visto bueno de Rafa.
    - Siempre que se pueda, probar en un móvil real: el agujero negro gasta mucha GPU.
 8. Accesibilidad: foco visible en todo, objetivos de 44 px, contraste AA y `aria-hidden` en lo decorativo.
+
+Los puntos 6 y parte del 7 y 8 los repite GitHub Actions (`.github/workflows/calidad.yml`) en cada
+pull request: reglas con grep, validador de HTML (html-validate) y Lighthouse CI. Para lanzarlos en local:
+`bash .github/scripts/comprobar-reglas.sh`, `npx html-validate index.html guia/index.html` y
+`npx @lhci/cli autorun` (con `CHROME_PATH` apuntando a un Chrome). Lighthouse mide con WebGL apagado
+porque los servidores de GitHub no tienen tarjeta gráfica; el rendimiento solo avisa y lo demás bloquea.
+
+## Revisión de cada pull request
+
+Antes de pedir a Rafa que fusione un PR (y antes de fusionar uno pequeño por tu cuenta):
+
+1. Pasa `/code-review` sobre el diff de la rama y arregla lo que encuentre.
+2. Pasa `/security-review` y arregla lo que encuentre. Atención especial a formularios, `fetch`,
+   enlaces externos, claves y cualquier texto que venga de fuera y acabe en la página.
+3. Espera a que las comprobaciones de GitHub Actions salgan en verde.
+4. En la descripción del PR, apunta en una línea qué dijo cada revisión
+   (p. ej. «/code-review: sin hallazgos · /security-review: 1 arreglado»).
 
 ## Flujo de trabajo con Rafa
 
