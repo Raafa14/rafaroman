@@ -483,10 +483,35 @@ export class AgujeroNegro {
 }
 
 /* El agujero se dibuja con WebGL; si el navegador no puede, con el dibujo 2D */
+/* Si el WebGL va demasiado lento en este equipo, se recuerda para las próximas visitas
+   y se usa el dibujo 2D (también se salta la cámara del viaje). */
+const CLAVE_GPU = "rr-gpu-lenta";
+const DIAS_RECUERDO = 7;   /* pasado ese tiempo se vuelve a probar el WebGL (drivers, otro equipo...) */
+let gpuLenta = (() => {
+  try { return Date.now() - Number(localStorage.getItem(CLAVE_GPU) || 0) < DIAS_RECUERDO * 864e5; } catch { return false; }
+})();
+
 export function crearAgujero(elemento) {
-  const gl = AgujeroWebGL.crear(elemento);
-  if (gl) { gl.lienzo.classList.add("agujero__lienzo--amplio"); return gl; }
-  return new AgujeroNegro(elemento);
+  const gl = gpuLenta ? null : AgujeroWebGL.crear(elemento);
+  if (!gl) return new AgujeroNegro(elemento);
+  gl.lienzo.classList.add("agujero__lienzo--amplio");
+
+  /* el resto de la web habla con «motor», que apunta al dibujo que esté activo */
+  let actual = gl;
+  gl.alIrLento = () => {
+    gpuLenta = true;
+    try { localStorage.setItem(CLAVE_GPU, String(Date.now())); } catch { /* sin almacenamiento: solo esta visita */ }
+    gl.retirar();
+    /* un lienzo con contexto WebGL no admite 2D: se cambia por uno nuevo */
+    const nuevo = gl.lienzo.cloneNode(false);
+    nuevo.classList.remove("agujero__lienzo--amplio");
+    gl.lienzo.replaceWith(nuevo);
+    actual = new AgujeroNegro(elemento);
+  };
+  return new Proxy({}, {
+    get: (_, k) => { const v = actual[k]; return typeof v === "function" ? v.bind(actual) : v; },
+    set: (_, k, v) => { actual[k] = v; return true; },
+  });
 }
 
 /* ── Transición ───────────────────────────────────────────────── */
@@ -630,7 +655,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       });
       await espera(viaje * 0.6);
 
-      if (!camara) {
+      if (!camara || gpuLenta) {
         await Promise.all(caidas.map((a) => a.finished));
         portada.hidden = true;
         caidas.forEach((a) => a.cancel());
@@ -709,7 +734,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     if (destino.hidden) return;
     ocupado = true;
     try {
-      if (!movimientoActivo() || !camara) {
+      if (!movimientoActivo() || !camara || gpuLenta) {
         await fundido(destino, portada);
         return;
       }
