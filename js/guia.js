@@ -6,6 +6,7 @@
 import { iniciarMovimiento } from "./movimiento.js";
 import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js";
 import { iniciarIdioma } from "./idioma.js";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js";
 
 function iniciarMaqueta() {
   const escena = document.getElementById("maqueta");
@@ -21,6 +22,10 @@ function iniciarMaqueta() {
     caen: [...escena.querySelectorAll("[data-cae]")],
     estrellas,
   });
+
+  const portada = document.getElementById("maqueta-portada");
+  agitarAlApuntar(document.getElementById("ir-proyectos"), escena.querySelector(".portada .agujero"),
+    () => !portada.hidden && !portada.getAnimations({ subtree: true }).some((a) => a.constructor === Animation));
 
   document.getElementById("ir-proyectos").addEventListener("click", (e) => {
     e.preventDefault();
@@ -40,3 +45,4 @@ document.querySelectorAll("#componentes a[href='#componentes']").forEach((a) => 
 iniciarMovimiento();
 document.querySelectorAll(".agujero:not(.portada .agujero)").forEach((el) => crearAgujero(el));
 iniciarMaqueta();
+iniciarEfectos();

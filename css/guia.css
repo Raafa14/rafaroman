@@ -194,3 +194,4 @@ code {
 
 .reglas { display: grid; gap: var(--e-3); margin: 0; padding-inline-start: 1.2em; max-inline-size: var(--medida); }
 .reglas li::marker { color: var(--c-lila); }
+.componente__info .reglas { gap: var(--e-2); font-size: var(--t-pequeno); color: var(--c-texto-suave); }

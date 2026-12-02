@@ -28,6 +28,9 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
   `data-*` y la regla vive en el CSS.
 - JS solo cambia estado (clases, atributos, `hidden`, animaciones con la Web Animations API);
   el aspecto se decide en CSS.
+- Excepción: JS puede poner variables CSS con datos que solo se conocen al vuelo, como la
+  posición del puntero (`--luz-x`, `--inclinar-y`, `--onda-x`). Nunca colores, tamaños ni duraciones:
+  esos salen siempre de los tokens.
 
 ## Estructura
 
@@ -43,6 +46,7 @@ js/movimiento.js      preferencia de animación (sistema + interruptor)
 js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar el horizonte»
 js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
 js/idioma.js          textos ES/EN y selector de idioma
+js/efectos.js         efecto «Órbita»: onda al pulsar, lente de las tarjetas, agujero que se agita
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
 ```
@@ -60,6 +64,20 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 - Un botón relleno (primario) por pantalla como mucho.
 - Nombres de clases, variables y funciones en español, en minúsculas y con guiones
   (`.tarjeta__pila`, `--c-texto-suave`, `crearViaje`).
+- Todo lo que se pulsa usa el efecto «Órbita» (halo, anillo de acreción, tirón, onda y,
+  en tarjetas, lente). Un botón o tarjeta nueva usa `.boton` o `.tarjeta` y lo hereda;
+  no inventes otro efecto de hover. Ver la sección Componentes de la guía.
+- Referencia en Figma: https://www.figma.com/design/WoEi8JI9yecWgfGEWXn1A7. Si Figma y el
+  código no coinciden, mandan `css/tokens.css` y la guía; avisa a Rafa de la diferencia.
+
+## Añadir un proyecto real
+
+1. En `index.html`, copia un `<article class="tarjeta" data-sale>` dentro de `.rejilla-proyectos`.
+   Si tiene web o repositorio, usa `<a class="tarjeta" href="..." data-sale>`.
+2. Cada tarjeta lleva: año (`.etiqueta`), nombre (`h3`), una frase con el problema que resuelve
+   y para quién (`p`) y las tecnologías (`.tarjeta__pila`).
+3. Los textos traducibles llevan `data-i18n` y su traducción ES/EN va en `js/idioma.js`.
+4. Las imágenes, si las hay, en `img/` como WebP, con `alt`, `width` y `height`.
 
 ## Responsive
 
@@ -106,15 +124,35 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 5. Navegar con teclado (Tab) por toda la página.
 6. Comprobar que no hay `style=`, `<style>` ni `<script>` con código en el HTML:
    `grep -rnE 'style=|<style|onclick=|<script>' --include=*.html .` no debe devolver nada.
+7. Rendimiento:
+   - Imágenes en WebP y con `width`/`height` para que la página no salte al cargar.
+   - Como mucho un lienzo WebGL dibujando a la vez (el agujero de la portada o el del viaje).
+   - Nada de librerías nuevas sin el visto bueno de Rafa.
+   - Siempre que se pueda, probar en un móvil real: el agujero negro gasta mucha GPU.
+8. Accesibilidad: foco visible en todo, objetivos de 44 px, contraste AA y `aria-hidden` en lo decorativo.
+
+## Flujo de trabajo con Rafa
+
+1. Vista previa: publica la web y la guía como Artifact para que Rafa las vea sin desplegar.
+2. Rafa da el visto bueno.
+3. Push a la rama de trabajo y pull request contra `main` (siempre preguntando antes).
+4. Fusionar el PR. GitHub Pages tarda uno o dos minutos en publicar rafaroman.com.
+5. Si la web da 404, lo primero es comprobar que el PR está fusionado y que `main` tiene
+   `index.html` y `CNAME`.
 
 ## Git
 
 - Trabaja en una rama, nunca directamente en `main`.
 - Commits pequeños, en español, con prefijo: `feat:`, `fix:`, `estilo:`, `docs:`, `refactor:`.
 - **Pregunta siempre a Rafa antes de hacer push o abrir un pull request.**
+- Después de cada actualización, pregunta a Rafa con una pregunta de sí o no:
+  «¿Lo subo a GitHub?». Si dice que sí, haz push y abre (o actualiza) el pull request
+  contra `main`. Si dice que no, el cambio se queda en local, en la rama.
 - No subas archivos con secretos ni datos personales que Rafa no haya pedido publicar.
 
 ## Publicación
 
 GitHub Pages sirve la rama `main` desde la raíz. Todas las rutas son relativas
 (`css/...`, `../css/...`) para que funcionen en `https://<usuario>.github.io/rafaroman/`.
+El dominio propio es `rafaroman.com`, definido en el archivo `CNAME` de la raíz:
+no lo borres ni lo cambies.
