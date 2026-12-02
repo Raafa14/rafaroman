@@ -93,10 +93,9 @@
   --estela-tamano: 0.1875rem;  /* 3px: grosor de la estela en la punta; se afina hacia la cola */
   --brillo-campo: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 45%, transparent)) brightness(1.35); /* campo que toca la onda */
   --c-luz-texto: #ffffff;     /* color de las letras justo bajo el foco de luz del ratón */
-  --luz-radio: 1.6em;         /* radio del foco que alumbra el texto: una o dos letras */
+  --luz-holgura: 0.25em;      /* margen extra arriba y abajo del texto alumbrado para que no se corten las letras. Siempre en em */
+  --luz-radio: 1.6em;         /* radio del foco que alumbra el texto: una o dos letras. Siempre en em (js/luz-texto.js lo multiplica por el tamaño de cada texto) */
   --ancho-campo-min: 12rem;    /* ancho mínimo de un campo antes de bajar a la línea siguiente */
-  --desenfoque-gota: blur(6px);        /* el formulario recién escupido o casi absorbido: una gota borrosa */
-  --desenfoque-gota-suave: blur(2px);  /* la gota mientras vuela */
   --luz-lente: color-mix(in oklab, var(--c-lila) 22%, transparent);  /* luz que sigue al puntero en las tarjetas */
   --orbita-grosor: 1.5px;      /* grosor del borde por donde asoma el anillo */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
@@ -109,8 +108,9 @@
   --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */
   --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
   --m-orbita: 2.6s;     /* una vuelta del anillo de luz de botones y tarjetas */
-  --m-escupir: 900ms;  /* Contacto escupe el formulario: vuelo, choque y rebotes */
-  --m-absorber: 700ms; /* Contacto absorbe el formulario al cerrarlo */
+  --grosor-lengueta: 2px; /* lo fina que es la caja del formulario cuando asoma por el borde de Contacto */
+  --m-escupir: 950ms;  /* el formulario sale del borde de Contacto y se asienta con un muelle */
+  --m-absorber: 650ms; /* el formulario se pliega y vuelve a entrar en Contacto */
   --m-abrir: 650ms;    /* fundido del velo de detrás del formulario */
   --m-onda-caja: 1400ms; /* onda que cruza el formulario entero, más lenta para que se vea viajar */
   --m-estela: 450ms;   /* lo que tarda en apagarse la cola de la estela del ratón */
