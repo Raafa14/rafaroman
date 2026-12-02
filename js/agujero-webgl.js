@@ -272,9 +272,13 @@ export class ViajeWebGL {
    * centro: {x, y} en px de pantalla; escala: medio ancho de .agujero en px.
    * La distancia cambia de forma exponencial: el zoom se siente constante.
    */
-  recorrido({ centro, escala, desde, hasta, duracion, tiempo = 0, giro = 6, curva = (t) => t }) {
+  /* hacia (opcional): {centro, escala} a los que se desliza la cámara durante el recorrido,
+     para que el agujero no salte de sitio al cambiar de vista */
+  recorrido({ centro, escala, desde, hasta, duracion, tiempo = 0, giro = 6, curva = (t) => t, hacia = null }) {
     const { caja, f } = this;
-    const cx = (centro.x - caja.left) * f, cy = (centro.y - caja.top) * f;
+    const x0 = (centro.x - caja.left) * f, y0 = (centro.y - caja.top) * f;
+    const x1 = hacia ? (hacia.centro.x - caja.left) * f : x0, y1 = hacia ? (hacia.centro.y - caja.top) * f : y0;
+    const e0 = escala * f, e1 = hacia ? hacia.escala * f : e0;
     return new Promise((listo) => {
       const inicio = performance.now();
       let anterior = inicio;
@@ -283,8 +287,10 @@ export class ViajeWebGL {
         const p = Math.min((t - inicio) / duracion, 1);
         reloj += ((t - anterior) / 1000) * giro;
         anterior = t;
-        const dist = desde * Math.pow(hasta / desde, curva(p));
-        this.render.dibujar({ cx, cy, escala: escala * f, dist, tiempo: reloj });
+        const q = curva(p);
+        const dist = desde * Math.pow(hasta / desde, q);
+        const m = 1 - Math.pow(1 - p, 2);   /* el deslizamiento acaba antes que el zoom */
+        this.render.dibujar({ cx: x0 + (x1 - x0) * m, cy: y0 + (y1 - y0) * m, escala: e0 + (e1 - e0) * m, dist, tiempo: reloj });
         if (p < 1) requestAnimationFrame(paso);
         else listo(reloj);
       };
