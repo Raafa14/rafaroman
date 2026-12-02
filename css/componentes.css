@@ -56,13 +56,13 @@ a:hover { color: var(--c-lila-claro); }
 }
 
 /* Etiqueta con icono: «✳ AUTOMATIZACIÓN CON IA». El icono es el de Claude
-   en plano, de un solo color (lila), del mismo alto que el texto */
+   en plano, de un solo color (lila claro), del mismo alto que el texto */
 .etiqueta--icono { display: inline-flex; align-items: center; gap: var(--e-2); }
 .etiqueta__icono {
   inline-size: 1.4em;
   block-size: 1.4em;
   flex: none;
-  fill: var(--c-lila);
+  fill: var(--c-lila-claro);
 }
 
 /* ── Insignia (pastilla con borde: "Cursando 2º DAW") ────── */

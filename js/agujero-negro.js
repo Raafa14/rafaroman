@@ -661,6 +661,8 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
         caidas.forEach((a) => a.cancel());
         acelerar(1);
         destino.hidden = false;
+        const ce = centroEscena();
+        destellar(ce.x, ce.y);
         await destino.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }).finished;
         enfocar(destino.querySelector("h2, h1"));
         return;
@@ -736,6 +738,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     try {
       if (!movimientoActivo() || !camara || gpuLenta) {
         await fundido(destino, portada);
+        if (movimientoActivo()) { const c = centro(horizonte); destellar(c.x, c.y); }
         return;
       }
       const viaje = ms("--m-viaje", 1600);
@@ -796,6 +799,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       }
       agujero.classList.remove("agujero--oculto");
       lienzo.hidden = true;
+      destellar(c.x, c.y);
       await Promise.all(emergen.map((a) => a.finished));
     } finally {
       lienzo.hidden = true;
