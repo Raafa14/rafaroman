@@ -135,7 +135,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 
 1. Vista previa: publica la web y la guía como Artifact para que Rafa las vea sin desplegar.
 2. Rafa da el visto bueno.
-3. Push a la rama de trabajo y pull request contra `main` (siempre preguntando antes).
+3. Push a la rama de trabajo y pull request contra `main` (preguntando antes si no es un cambio pequeño; ver Git).
 4. Fusionar el PR. GitHub Pages tarda uno o dos minutos en publicar rafaroman.com.
 5. Si la web da 404, lo primero es comprobar que el PR está fusionado y que `main` tiene
    `index.html` y `CNAME`.
@@ -144,11 +144,18 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 
 - Trabaja en una rama, nunca directamente en `main`.
 - Commits pequeños, en español, con prefijo: `feat:`, `fix:`, `estilo:`, `docs:`, `refactor:`.
-- **Pregunta siempre a Rafa antes de hacer push o abrir un pull request.**
-- Después de cada actualización, pregunta a Rafa «¿Lo subo a GitHub?» **con una tarjeta de
-  decisión con botones Sí y No**, nunca solo en texto. Si dice que sí, haz push y abre
-  (o actualiza) el pull request contra `main`. Si dice que no, el cambio se queda en local, en la rama.
-- Lo mismo para fusionar un pull request: pregunta «¿Lo fusiono?» con una tarjeta de Sí y No.
+- **Cambios pequeños: se suben y se fusionan solos, sin preguntar.** Después, avisa a Rafa
+  en una línea de qué se ha publicado. Es pequeño si cumple todo esto:
+  - Arregla un fallo o ajusta algo que ya existe (un texto, un color de token, un margen, una línea de JS).
+  - No añade secciones, componentes, páginas, archivos ni librerías.
+  - No cambia el diseño elegido ni el comportamiento del viaje, solo lo corrige.
+  - Toca pocas líneas (orientativo: menos de unas 30) y pasa las comprobaciones de abajo.
+- **Cambios medianos o grandes** (funciones nuevas, efectos nuevos, rediseños, cambios de
+  estructura, CLAUDE.md salvo correcciones menores): pregunta antes «¿Lo subo a GitHub?» **con una
+  tarjeta de decisión con botones Sí y No**, nunca solo en texto. Si dice que sí, haz push y abre
+  (o actualiza) el pull request contra `main`. Si dice que no, se queda en local, en la rama.
+  Para fusionar, pregunta «¿Lo fusiono?» con otra tarjeta de Sí y No.
+- Si dudas entre pequeño y mediano, trátalo como mediano y pregunta.
 - No subas archivos con secretos ni datos personales que Rafa no haya pedido publicar.
 
 ## Publicación
