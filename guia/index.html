@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/tokens.css?v=20261202o">
-  <link rel="stylesheet" href="../css/componentes.css?v=20261202o">
-  <link rel="stylesheet" href="../css/guia.css?v=20261202o">
-  <script type="module" src="../js/guia.js?v=20261202o"></script>
+  <link rel="stylesheet" href="../css/tokens.css?v=20261202p">
+  <link rel="stylesheet" href="../css/componentes.css?v=20261202p">
+  <link rel="stylesheet" href="../css/guia.css?v=20261202p">
+  <script type="module" src="../js/guia.js?v=20261202p"></script>
 </head>
 <body>
 
@@ -204,7 +204,7 @@
             <li><b>Lente:</b> las tarjetas se inclinan hacia el puntero y una luz lo sigue.</li>
             <li>En la portada, al apuntar a <b>Proyectos</b> el agujero negro gira más deprisa.</li>
             <li><b>Estela:</b> al mover el ratón queda una línea de luz lila continua que se afina y se apaga en menos de medio segundo (solo con ratón, no en el móvil).</li>
-            <li><b>Luz en el texto:</b> un foco sigue al ratón y alumbra solo las letras que tiene debajo; al moverte se van encendiendo una a una.</li>
+            <li><b>Luz en el texto:</b> un foco sigue al ratón y alumbra solo las letras que tiene cerca, en cuanto te acercas a un texto; al moverte se van encendiendo una a una.</li>
             <li>Con la animación apagada se quedan el halo y el anillo quieto; no hay onda, inclinación ni estela.</li>
           </ul>
         </div>
@@ -267,7 +267,7 @@
       <div class="componente">
         <div class="componente__info">
           <h3>Formulario de contacto</h3>
-          <p>En la portada, «Contacto» abre este formulario en un <code>&lt;dialog&gt;</code> que sale del propio botón: la caja crece desde él con el halo lila y, al cerrar, vuelve a meterse en él. Nombre, apellidos, teléfono, correo y mensaje son obligatorios. Lo recibe Web3Forms y llega al correo. Sin JS, el botón abre el correo directamente.</p>
+          <p>En la portada, «Contacto» abre este formulario en un <code>&lt;dialog&gt;</code> que sale del borde derecho del botón: primero como una lengüeta a lo ancho y luego se despliega a lo alto, con un muelle que se pasa un poco y se asienta. Al cerrar se pliega y vuelve a entrar por ese borde. Nombre, apellidos, teléfono, correo y mensaje son obligatorios. Lo recibe Web3Forms y llega al correo. Sin JS, el botón abre el correo directamente.</p>
           <ul class="reglas">
             <li><b>Campos:</b> de dos en dos cuando caben (nombre y apellidos, teléfono y correo) y uno debajo de otro en el móvil; etiqueta mono encima, borde <code>--c-borde-control</code>, 44 px de alto como mínimo y texto de 16 px para que el móvil no amplíe.</li>
             <li><b>Órbita:</b> los campos brillan con el halo al pasar o con el foco; los botones son <code>.boton</code> y lo heredan todo. Pulsar en cualquier punto de la caja lanza una onda fina (<code>.onda-caja</code>) que viaja por debajo de los campos, los enciende al pasar y al final hace brillar el borde.</li>
