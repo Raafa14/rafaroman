@@ -19,6 +19,9 @@ const empezarEnProyectos = location.hash === "#proyectos";
 portada.hidden = empezarEnProyectos;
 proyectos.hidden = !empezarEnProyectos;
 document.documentElement.classList.add("con-js");
+/* El viaje decide la posición: si el navegador restaurase el scroll al volver,
+   el agujero se dibujaría donde la persona ya no está mirando */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 iniciarMovimiento();
 iniciarIdioma(document.documentElement, true);
