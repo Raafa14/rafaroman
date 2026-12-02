@@ -33,8 +33,9 @@ export function subirEstela() {
 }
 
 export function iniciarEstela() {
-  const raton = window.matchMedia("(hover: hover) and (pointer: fine)");
   if (capa) return;
+  const raton = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!raton.matches) return;   /* en pantallas táctiles no hay estela */
 
   capa = document.createElement("div");
   capa.className = "estela";

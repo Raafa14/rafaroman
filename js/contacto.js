@@ -99,12 +99,12 @@ export function iniciarContacto(enlace, dialogo) {
       ],
       { duration: duration * 0.75, easing: token("--ease-gravedad"), fill: "forwards" },
     );
-    animacion.finished.then(() => {
-      dialogo.close();
-    }, () => {}).finally(() => {
+    const esta = animacion;
+    esta.finished.then(() => dialogo.close(), () => {}).finally(() => {
+      if (animacion !== esta) return;   /* se volvió a abrir mientras se cerraba: no tocar la nueva */
       dialogo.classList.remove("dialogo--cerrando");
       formulario.getAnimations().forEach((a) => a.cancel());
-      animacion?.cancel();
+      esta.cancel();
       animacion = null;
     });
   }
@@ -121,6 +121,7 @@ export function iniciarContacto(enlace, dialogo) {
      Los botones ya tienen su propia onda. */
   formulario.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || e.target.closest(".boton") || !movimientoActivo()) return;
+    if (animacion?.playState === "running") return;   /* mientras la caja crece, sus medidas aún no son las finales */
     lanzarOndaCaja(e.clientX, e.clientY);
   });
 
@@ -131,7 +132,6 @@ export function iniciarContacto(enlace, dialogo) {
     /* hasta la esquina más lejana, y un poco más para que salga del todo */
     const radio = Math.hypot(Math.max(x, caja.width - x), Math.max(y, caja.height - y)) * 1.05;
     const duracion = parseFloat(token("--m-onda-caja")) || 1400;
-    const halo = token("--halo-suave");
     /* La onda va a velocidad constante: llega a una distancia d en duracion · d / radio */
     const llegada = (d) => duracion * Math.min(1, d / radio);
     const distancia = (r) => Math.hypot(
@@ -144,14 +144,15 @@ export function iniciarContacto(enlace, dialogo) {
     onda.setAttribute("aria-hidden", "true");
     onda.style.setProperty("--onda-x", `${x}px`);
     onda.style.setProperty("--onda-y", `${y}px`);
-    onda.style.setProperty("--onda-d", `${radio * 2}px`);
     formulario.prepend(onda);
+    /* el tamaño lo pone el CSS; aquí solo se calcula cuánto crecer para llegar al final */
+    const escala = (radio * 2) / (onda.offsetWidth || 1);
     onda.animate(
       [
         { transform: "scale(0)", opacity: 0 },
         { opacity: 1, offset: 0.12 },
         { opacity: 0.8, offset: 0.7 },
-        { transform: "scale(1)", opacity: 0 },
+        { transform: `scale(${escala})`, opacity: 0 },
       ],
       { duration: duracion, easing: "linear" },
     ).finished.then(() => onda.remove(), () => onda.remove());
@@ -159,7 +160,7 @@ export function iniciarContacto(enlace, dialogo) {
     /* Cada campo se enciende cuando la onda lo toca */
     formulario.querySelectorAll(".campo :is(input, textarea)").forEach((campo) => {
       campo.animate(
-        [{ filter: "none" }, { filter: `${halo} brightness(1.35)`, offset: 0.3 }, { filter: "none" }],
+        [{ filter: "none" }, { filter: token("--brillo-campo"), offset: 0.3 }, { filter: "none" }],
         { duration: duracion * 0.45, delay: llegada(distancia(campo.getBoundingClientRect())), easing: token("--ease-salida") },
       );
     });
@@ -180,6 +181,8 @@ export function iniciarContacto(enlace, dialogo) {
 
   /* Teléfono: el aviso del navegador es genérico; este explica qué falta */
   telefono?.addEventListener("input", () => telefono.setCustomValidity(""));
+  /* antes de cada envío se vuelve a comprobar, por si ha cambiado el idioma */
+  enviar.addEventListener("click", () => telefono?.setCustomValidity(""));
   telefono?.addEventListener("invalid", () => {
     if (telefono.validity.patternMismatch) telefono.setCustomValidity(textos[idiomaActual()].telefonoNoValido);
   });

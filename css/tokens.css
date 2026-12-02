@@ -91,6 +91,9 @@
   --luz-onda-estela: color-mix(in oklab, var(--c-lila) 7%, transparent); /* brillo tenue que deja detrás */
   --c-estela: color-mix(in oklab, var(--c-lila-claro) 80%, transparent); /* puntos de la estela del ratón */
   --estela-tamano: 0.375rem;   /* 6px: diámetro de cada punto de la estela */
+  --brillo-campo: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 45%, transparent)) brightness(1.35); /* campo que toca la onda */
+  --brillo-texto: drop-shadow(0 0 0.6rem color-mix(in oklab, var(--c-lila) 40%, transparent)) brightness(1.1);  /* texto bajo el ratón */
+  --ancho-campo-min: 12rem;    /* ancho mínimo de un campo antes de bajar a la línea siguiente */
   --luz-lente: color-mix(in oklab, var(--c-lila) 22%, transparent);  /* luz que sigue al puntero en las tarjetas */
   --orbita-grosor: 1.5px;      /* grosor del borde por donde asoma el anillo */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */

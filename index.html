@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=20261202m">
-  <link rel="stylesheet" href="css/componentes.css?v=20261202m">
-  <link rel="stylesheet" href="css/portada.css?v=20261202m">
-  <script type="module" src="js/portada.js?v=20261202m"></script>
+  <link rel="stylesheet" href="css/tokens.css?v=20261202n">
+  <link rel="stylesheet" href="css/componentes.css?v=20261202n">
+  <link rel="stylesheet" href="css/portada.css?v=20261202n">
+  <script type="module" src="js/portada.js?v=20261202n"></script>
 </head>
 <body>
 
@@ -117,7 +117,7 @@
     <div class="formulario__fila">
       <div class="campo">
         <label for="c-telefono" data-i18n="campoTelefono">Teléfono</label>
-        <input id="c-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" pattern="\+?[0-9 \(\)\-]{9,20}" required>
+        <input id="c-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" pattern="\+?(?:[ \(\)\-]*[0-9]){9,15}[ \(\)\-]*" required>
       </div>
       <div class="campo">
         <label for="c-correo" data-i18n="campoCorreo">Correo</label>
