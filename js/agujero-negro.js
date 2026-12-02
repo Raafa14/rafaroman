@@ -632,8 +632,9 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       lienzo.hidden = false;
       camara.preparar();
       agujero.classList.add("agujero--oculto");
+      const escalaAgujero = agujero.offsetWidth / 2;   /* se mide ya: luego la portada se oculta */
       const reloj = await camara.recorrido({
-        centro: c, escala: agujero.offsetWidth / 2, desde: 15, hasta: 1.55,
+        centro: c, escala: escalaAgujero, desde: 15, hasta: 1.55,
         duracion: viaje * 0.8, tiempo: motor?.tiempo ?? 0, giro: 7, curva: entrar,
       });
       await Promise.all(caidas.map((a) => a.finished));
@@ -646,6 +647,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       acelerar(1);
       destino.hidden = false;
 
+      camara.preparar();   /* la escena cambia de alto con los proyectos: el lienzo se vuelve a medir */
       const ce = centroEscena();
       const escala = escalaEscena();
       const { salen, resto } = deDestino();
@@ -653,7 +655,10 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       fijarVelo(0);
       estrellas?.nacer(viaje * 0.9, ce.x - caja.left, ce.y - caja.top);
 
-      const alejarse = camara.recorrido({ centro: ce, escala, desde: 1.55, hasta: 15, duracion: viaje * 0.9, tiempo: reloj, giro: 5, curva: salir })
+      const alejarse = camara.recorrido({
+        centro: c, escala: escalaAgujero, desde: 1.55, hasta: 15, duracion: viaje * 0.9, tiempo: reloj, giro: 5, curva: salir,
+        hacia: { centro: ce, escala },
+      })
         .then((t) => camara.recorrido({ centro: ce, escala, desde: 15, hasta: 90, duracion: viaje * 0.6, tiempo: t, giro: 2, curva: entrar }));
 
       const llegadas = salen.map((el, i) => {
@@ -722,6 +727,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       caidas.forEach((a) => a.cancel());
       portada.hidden = false;
       agujero.classList.add("agujero--oculto");
+      camara.preparar();   /* la escena cambia de alto al volver (en móvil, mucho): el lienzo se vuelve a medir */
       const c = centro(horizonte);
       fijarVelo(0);
       /* las estrellas salen del agujero de la portada (a la derecha en escritorio), no del centro */
@@ -733,7 +739,12 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
           { transform: "translate(0px, 0px) scale(1)", opacity: 1, filter: "blur(0px)" },
         ], { duration: viaje * 0.55, delay: viaje * 0.3 + i * 70, easing: emerger, fill: "backwards" });
       });
-      reloj = await camara.recorrido({ centro: c, escala: agujero.offsetWidth / 2, desde: 1.55, hasta: 15, duracion: viaje * 0.8, tiempo: reloj, giro: 5, curva: salir });
+      /* empezamos donde acabó la caída (centro de la vista) y nos deslizamos hasta el agujero
+         de la portada mientras nos alejamos: sin saltos de sitio ni de tamaño */
+      reloj = await camara.recorrido({
+        centro: ce, escala, desde: 1.55, hasta: 15, duracion: viaje * 0.8, tiempo: reloj, giro: 5, curva: salir,
+        hacia: { centro: c, escala: agujero.offsetWidth / 2 },
+      });
       if (motor) {
         /* el agujero de la portada sigue justo donde lo deja la cámara: mismo giro y
            misma velocidad (que luego frena sola), y dibujado antes de enseñarlo */
@@ -741,6 +752,9 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
         motor.velocidad = 5;
         motor.objetivo = 1;
         motor.dibujar?.();
+        /* sin esperar al aviso de que vuelve a verse: el giro sigue sin pararse ni un fotograma */
+        motor.visible = true;
+        motor.arrancar?.();
       }
       agujero.classList.remove("agujero--oculto");
       lienzo.hidden = true;
