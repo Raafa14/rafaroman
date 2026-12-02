@@ -1,0 +1,80 @@
+/*
+ * Rafa Roman · Portafolio
+ * Tokens de diseño: la única fuente de verdad para color, tipografía,
+ * espaciado, radios y movimiento. Ningún otro archivo escribe un color,
+ * tamaño de letra o duración literal: todo sale de aquí.
+ *
+ * Concepto: espacio profundo azul marino/morado, un único acento lila
+ * y un agujero negro como pieza central. Tema oscuro único, a propósito.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Color ─────────────────────────────────────────────── */
+  --c-vacio: #07061a;        /* lo más oscuro: viñetas, centro de la escena */
+  --c-espacio: #0e0c2b;      /* fondo base de la página */
+  --c-nebulosa: #1d1650;     /* superficies elevadas y degradados del fondo */
+  --c-nebulosa-alta: #2a2070;/* hover de superficies */
+  --c-borde: #3a3180;        /* divisores decorativos (no para controles) */
+  --c-lila: #b49cff;         /* acento principal: botón primario, "Rafa Roman" */
+  --c-lila-claro: #d9ccff;   /* hover, brillos, anillo de foco */
+  --c-texto: #efeaff;        /* texto principal (16:1 sobre espacio) */
+  --c-texto-suave: #aaa3d6;  /* texto secundario (8:1 sobre espacio) */
+  --c-sobre-lila: #160f3d;   /* texto encima del lila (7.8:1) */
+  --c-horizonte: #000000;    /* solo el horizonte de sucesos */
+  --c-disco: #ffd9b8;        /* núcleo caliente del disco de acreción, solo en el agujero negro */
+
+  --fondo-escena:
+    radial-gradient(120% 80% at 80% 40%, color-mix(in oklab, var(--c-nebulosa) 90%, var(--c-lila) 10%) 0%, transparent 60%),
+    radial-gradient(90% 70% at 10% 100%, var(--c-nebulosa) 0%, transparent 70%),
+    var(--c-espacio);
+
+  /* ── Tipografía ────────────────────────────────────────── */
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-texto: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Escala fluida, de 360px a 1280px de ancho */
+  --t-etiqueta: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);  /* 11 → 12px, mono, mayúsculas */
+  --t-pequeno: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);   /* 14 → 15px */
+  --t-texto: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);          /* 16 → 18px */
+  --t-subtitulo: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20 → 24px */
+  --t-titulo: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);         /* 28 → 40px */
+  --t-heroe: clamp(2.5rem, 1.5rem + 4.5vw, 5rem);             /* 40 → 80px */
+
+  --interlineado-titulo: 1.05;
+  --interlineado-texto: 1.6;
+  --tracking-etiqueta: 0.14em;
+  --medida: 62ch;            /* ancho máximo de un párrafo */
+
+  /* ── Espaciado (base 4px) ──────────────────────────────── */
+  --e-1: 0.25rem;  /*  4px */
+  --e-2: 0.5rem;   /*  8px */
+  --e-3: 0.75rem;  /* 12px */
+  --e-4: 1rem;     /* 16px */
+  --e-5: 1.5rem;   /* 24px */
+  --e-6: 2rem;     /* 32px */
+  --e-7: 3rem;     /* 48px */
+  --e-8: clamp(3rem, 2rem + 5vw, 6rem);   /* separación entre secciones */
+  --e-margen: clamp(1rem, 0.5rem + 3vw, 3rem); /* margen lateral de página (nunca < 16px) */
+  --ancho-max: 75rem;  /* 1200px */
+
+  /* ── Formas ────────────────────────────────────────────── */
+  --r-boton: 0.5rem;
+  --r-tarjeta: 1rem;
+  --r-pastilla: 999px;
+  --borde-fino: 1px solid var(--c-borde);
+  --anillo-foco: 0 0 0 2px var(--c-espacio), 0 0 0 4px var(--c-lila-claro);
+
+  /* ── Movimiento ────────────────────────────────────────── */
+  --m-rapido: 150ms;    /* hover, foco, interruptores */
+  --m-medio: 300ms;     /* aparición de elementos */
+  --m-lento: 700ms;     /* salida de la vista de proyectos */
+  --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */
+  --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
+
+  --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
+  --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */
+  --ease-emerger: cubic-bezier(0.16, 1, 0.3, 1);     /* salir del otro lado */
+}
