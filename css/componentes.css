@@ -55,6 +55,16 @@ a:hover { color: var(--c-lila-claro); }
   color: var(--c-texto-suave);
 }
 
+/* Etiqueta con icono: «✳ AUTOMATIZACIÓN CON IA». El icono es el de Claude
+   en plano, de un solo color (lila), del mismo alto que el texto */
+.etiqueta--icono { display: inline-flex; align-items: center; gap: var(--e-2); }
+.etiqueta__icono {
+  inline-size: 1.4em;
+  block-size: 1.4em;
+  flex: none;
+  fill: var(--c-lila);
+}
+
 /* ── Insignia (pastilla con borde: "Cursando 2º DAW") ────── */
 .insignia {
   display: inline-flex;
@@ -474,21 +484,30 @@ html:has(.dialogo[open]) { overflow: hidden; }
 /* Velo negro que sostiene el momento de cruzar el horizonte */
 .velo { position: absolute; inset: 0; z-index: 0; background: var(--c-horizonte); opacity: 0; pointer-events: none; }
 .escena__marco { position: relative; z-index: 2; }
-.destello { z-index: 3; }
 
 /* Lienzo del viaje a pantalla completa: la cámara entra y sale del agujero */
 .escena__viaje { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; pointer-events: none; }
 .velo--activo { opacity: 1; }
 
-/* Destello que aparece al cruzar el horizonte */
+/* Onda expansiva al colapsar el agujero: varios aros de luz muy suaves que se
+   expanden por el fondo, detrás del contenido (por encima solo de las estrellas).
+   Son anillos difusos y semitransparentes que aclaran lo que tienen detrás. */
 .destello {
   position: absolute;
-  inset: 0;
-  margin: auto;
-  inline-size: 20vmax; block-size: 20vmax;
+  z-index: 0;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 40vmax;
+  aspect-ratio: 1;
+  margin: -20vmax;
   border-radius: 50%;
-  border: 2px solid var(--c-lila-claro);
-  box-shadow: 0 0 60px 10px color-mix(in oklab, var(--c-lila) 50%, transparent), inset 0 0 60px 10px color-mix(in oklab, var(--c-lila) 40%, transparent);
+  background: radial-gradient(closest-side,
+    transparent 58%,
+    color-mix(in oklab, var(--c-lila) 8%, transparent) 72%,
+    color-mix(in oklab, var(--c-lila-claro) 26%, transparent) 86%,
+    color-mix(in oklab, var(--c-lila) 10%, transparent) 93%,
+    transparent 100%);
+  mix-blend-mode: screen;
   pointer-events: none;
   opacity: 0;
 }

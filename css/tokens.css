@@ -100,6 +100,7 @@
   --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
   --m-orbita: 2.6s;     /* una vuelta del anillo de luz de botones y tarjetas */
   --m-onda: 700ms;
+  --m-onda-expansiva: 2.4s; /* aros que se abren por el fondo al colapsar el agujero */
   --m-latido: 2.4s;     /* punto que late en la insignia de estudios */      /* onda gravitatoria al pulsar */
 
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */

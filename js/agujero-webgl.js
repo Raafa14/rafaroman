@@ -181,6 +181,9 @@ class Render {
 /* Proporción del lienzo respecto a la caja de .agujero (ver .agujero__lienzo en CSS):
    más ancho que la caja para que el disco no se corte por los lados. */
 const LIENZO_ANCHO = 1.8;
+/* ms por fotograma a partir de los cuales el WebGL se considera demasiado lento (~14 fps) */
+const LIMITE_FOTOGRAMA = 70;
+const LIMITE_ATASCO = 250;   /* dos fotogramas así y se cambia al 2D sin esperar */
 const LIENZO_ALTO = 1.2;
 
 export class AgujeroWebGL {
@@ -198,6 +201,9 @@ export class AgujeroWebGL {
     this.objetivo = 1;
     this.visible = true;
     this.bucle = null;
+    this.retirado = false;
+    this.muestras = [];   /* duración de los primeros fotogramas, para saber si la GPU puede */
+    this.alIrLento = null;
 
     elemento.addEventListener("acelerar", (e) => { this.objetivo = e.detail; this.arrancar(); });
     document.addEventListener("movimiento", () => this.arrancar());
@@ -210,6 +216,7 @@ export class AgujeroWebGL {
   }
 
   medir() {
+    if (this.retirado) return;
     const ancho = this.el.offsetWidth;
     if (!ancho) return;
     /* resolución interna limitada: cada rayo es caro y el disco ya es suave */
@@ -223,15 +230,39 @@ export class AgujeroWebGL {
   }
 
   dibujar() {
-    if (!this.W) return;
+    if (!this.W || this.retirado) return;
     this.render.dibujar({ cx: this.W * LIENZO_ANCHO / 2, cy: this.W * LIENZO_ALTO / 2, escala: this.W / 2, dist: 15, tiempo: this.tiempo });
   }
 
+  /* Deja de dibujar para siempre (crearAgujero lo cambia por el dibujo 2D) */
+  retirar() {
+    this.retirado = true;
+    if (this.bucle) cancelAnimationFrame(this.bucle);
+    this.bucle = null;
+  }
+
+  /* Sin tarjeta gráfica, cada fotograma puede tardar casi un segundo y la página se
+     queda bloqueada. Se miden los primeros fotogramas: si van lentos, se avisa. */
+  medirRitmo(ms) {
+    if (this.muestras === null) return;
+    this.muestras.push(ms);
+    /* muy lento (casi un segundo por fotograma): no se espera más, cada fotograma bloquea */
+    const atascos = this.muestras.slice(1).filter((m) => m > LIMITE_ATASCO).length;
+    if (atascos >= 2) { this.muestras = null; this.alIrLento?.(); return; }
+    if (this.muestras.length < 8) return;
+    const tipicos = this.muestras.slice(2).sort((a, b) => a - b);   /* los dos primeros incluyen el arranque */
+    const mediana = tipicos[Math.floor(tipicos.length / 2)];
+    this.muestras = null;
+    if (mediana > LIMITE_FOTOGRAMA) this.alIrLento?.();
+  }
+
   arrancar() {
-    if (this.bucle) return;
+    if (this.bucle || this.retirado) return;
     if (!movimientoActivo() || !this.visible) { this.dibujar(); return; }
     let anterior = performance.now();
     const paso = (t) => {
+      if (this.retirado) return;
+      this.medirRitmo(t - anterior);
       const dt = Math.min((t - anterior) / 1000, 0.05);
       anterior = t;
       this.velocidad += (this.objetivo - this.velocidad) * Math.min(1, dt * 3);

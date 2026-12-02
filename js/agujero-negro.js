@@ -483,10 +483,35 @@ export class AgujeroNegro {
 }
 
 /* El agujero se dibuja con WebGL; si el navegador no puede, con el dibujo 2D */
+/* Si el WebGL va demasiado lento en este equipo, se recuerda para las próximas visitas
+   y se usa el dibujo 2D (también se salta la cámara del viaje). */
+const CLAVE_GPU = "rr-gpu-lenta";
+const DIAS_RECUERDO = 7;   /* pasado ese tiempo se vuelve a probar el WebGL (drivers, otro equipo...) */
+let gpuLenta = (() => {
+  try { return Date.now() - Number(localStorage.getItem(CLAVE_GPU) || 0) < DIAS_RECUERDO * 864e5; } catch { return false; }
+})();
+
 export function crearAgujero(elemento) {
-  const gl = AgujeroWebGL.crear(elemento);
-  if (gl) { gl.lienzo.classList.add("agujero__lienzo--amplio"); return gl; }
-  return new AgujeroNegro(elemento);
+  const gl = gpuLenta ? null : AgujeroWebGL.crear(elemento);
+  if (!gl) return new AgujeroNegro(elemento);
+  gl.lienzo.classList.add("agujero__lienzo--amplio");
+
+  /* el resto de la web habla con «motor», que apunta al dibujo que esté activo */
+  let actual = gl;
+  gl.alIrLento = () => {
+    gpuLenta = true;
+    try { localStorage.setItem(CLAVE_GPU, String(Date.now())); } catch { /* sin almacenamiento: solo esta visita */ }
+    gl.retirar();
+    /* un lienzo con contexto WebGL no admite 2D: se cambia por uno nuevo */
+    const nuevo = gl.lienzo.cloneNode(false);
+    nuevo.classList.remove("agujero__lienzo--amplio");
+    gl.lienzo.replaceWith(nuevo);
+    actual = new AgujeroNegro(elemento);
+  };
+  return new Proxy({}, {
+    get: (_, k) => { const v = actual[k]; return typeof v === "function" ? v.bind(actual) : v; },
+    set: (_, k, v) => { actual[k] = v; return true; },
+  });
 }
 
 /* ── Transición ───────────────────────────────────────────────── */
@@ -536,14 +561,18 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
   const velo = document.createElement("div");
   velo.className = "velo";
   velo.setAttribute("aria-hidden", "true");
-  const destello = document.createElement("div");
-  destello.className = "destello";
-  destello.setAttribute("aria-hidden", "true");
+  /* tres aros para la onda expansiva, que salen uno tras otro */
+  const destellos = [0, 1, 2].map(() => {
+    const d = document.createElement("div");
+    d.className = "destello";
+    d.setAttribute("aria-hidden", "true");
+    return d;
+  });
   const lienzo = document.createElement("canvas");
   lienzo.className = "escena__viaje";
   lienzo.setAttribute("aria-hidden", "true");
   lienzo.hidden = true;
-  escena.append(lienzo, velo, destello);
+  escena.append(lienzo, velo, ...destellos);
   const camara = ViajeWebGL.crear(lienzo);   /* null sin WebGL: entonces el paso es un fundido */
 
   const acelerar = (f) => agujero.dispatchEvent(new CustomEvent("acelerar", { detail: f }));
@@ -577,12 +606,21 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     velo.classList.toggle("velo--activo", alfa === 1);
   }
 
-  function destellar() {
-    destello.animate([
-      { transform: "scale(0.05)", opacity: 0 },
-      { transform: "scale(0.3)", opacity: 1, offset: 0.2 },
-      { transform: "scale(2.5)", opacity: 0 },
-    ], { duration: 900, easing: leerToken("--ease-emerger") });
+  /* Onda expansiva sutil desde (x, y) de la pantalla: aros difusos que se abren
+     por el fondo, cada uno más tenue y más tarde que el anterior */
+  function destellar(x, y) {
+    const caja = escena.getBoundingClientRect();
+    const px = x - caja.left, py = y - caja.top;
+    const duracion = ms("--m-onda-expansiva", 2400);
+    const curva = leerToken("--ease-emerger");
+    destellos.forEach((d, i) => {
+      const fuerza = 1 - i * 0.3;
+      d.animate([
+        { transform: `translate(${px}px, ${py}px) scale(0.08)`, opacity: 0, filter: "blur(10px)" },
+        { transform: `translate(${px}px, ${py}px) scale(0.6)`, opacity: 0.9 * fuerza, filter: "blur(4px)", offset: 0.18 },
+        { transform: `translate(${px}px, ${py}px) scale(${3.4 - i * 0.5})`, opacity: 0, filter: "blur(1px)" },
+      ], { duration: duracion, delay: i * 260, easing: curva });
+    });
   }
 
   function terminar() {
@@ -617,7 +655,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       });
       await espera(viaje * 0.6);
 
-      if (!camara) {
+      if (!camara || gpuLenta) {
         await Promise.all(caidas.map((a) => a.finished));
         portada.hidden = true;
         caidas.forEach((a) => a.cancel());
@@ -681,7 +719,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       await alejarse;
       await lienzo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).finished;
       lienzo.hidden = true;
-      destellar();
+      destellar(ce.x, ce.y);
       await Promise.all(fundidos.map((a) => a.finished));
     } finally {
       lienzo.hidden = true;
@@ -696,7 +734,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     if (destino.hidden) return;
     ocupado = true;
     try {
-      if (!movimientoActivo() || !camara) {
+      if (!movimientoActivo() || !camara || gpuLenta) {
         await fundido(destino, portada);
         return;
       }
