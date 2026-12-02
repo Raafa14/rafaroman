@@ -25,6 +25,12 @@ const aRgb = (hex) => {
 const mezclar = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, t))));
 const espera = (t) => new Promise((ok) => setTimeout(ok, t));
 
+/* Deriva del campo de estrellas: todas viajan despacio en la misma dirección,
+   las grandes (cercanas) más rápido que las pequeñas (lejanas), como al moverse por el espacio */
+const DERIVA = { angulo: -0.32, minima: 3, maxima: 16 };   /* radianes, px/s */
+/* Absorción de menos a más: aceleración hacia el agujero = FUERZA · t² (t en segundos) */
+const FUERZA = 2600;
+
 /* ── Campo de estrellas ───────────────────────────────────────── */
 export class Estrellas {
   constructor(lienzo) {
@@ -62,6 +68,7 @@ export class Estrellas {
       return {
         x, y, ox: x, oy: y,
         tam: Math.random() < 0.08 ? 1.2 + Math.random() : 0.35 + Math.random() * 0.75,
+        vr: 0,
         a: 0.35 + Math.random() * 0.65,
         fase: Math.random() * Math.PI * 2,
         estela: [],
@@ -82,6 +89,7 @@ export class Estrellas {
       s.ang = Math.atan2(dy, dx);
       /* momento angular: al acercarse, giran cada vez más rápido */
       s.L = s.d * s.d * (0.25 + Math.random() * 0.35);
+      s.vr = 0;   /* velocidad hacia el centro: empieza en cero y crece */
       s.estela = [];
       s.viva = true;
     }
@@ -115,14 +123,35 @@ export class Estrellas {
     this.bucle = requestAnimationFrame(paso);
   }
 
+  /* Reposo: deriva lenta y continua; al salir por un borde vuelven a entrar por el contrario */
+  derivar(dt) {
+    const cos = Math.cos(DERIVA.angulo), sin = Math.sin(DERIVA.angulo);
+    const margen = 4;
+    for (const s of this.estrellas) {
+      const v = DERIVA.minima + (DERIVA.maxima - DERIVA.minima) * Math.min(1, (s.tam - 0.35) / 1.85);
+      s.x += cos * v * dt;
+      s.y += sin * v * dt;
+      if (s.x > this.w + margen) s.x -= this.w + margen * 2;
+      else if (s.x < -margen) s.x += this.w + margen * 2;
+      if (s.y > this.h + margen) s.y -= this.h + margen * 2;
+      else if (s.y < -margen) s.y += this.h + margen * 2;
+      s.ox = s.x; s.oy = s.y;
+    }
+  }
+
   actualizar(t, dt) {
-    if (this.modo === "atraer") {
+    if (this.modo === "reposo") {
+      this.derivar(dt);
+    } else if (this.modo === "atraer") {
       const tt = (t - this.inicio) / 1000;
       for (const s of this.estrellas) {
         if (!s.viva) continue;
-        const caida = (90 + 1400 * tt * tt) * (1 + 160 / (s.d + 40));
-        s.d -= caida * dt;
-        s.ang += Math.min(s.L / Math.max(s.d * s.d, 1), 16) * dt;
+        /* de menos a más: al principio apenas se desvían, luego la gravedad las arrastra */
+        s.vr += FUERZA * tt * tt * (1 + 160 / (s.d + 40)) * dt;
+        s.d -= s.vr * dt;
+        /* el giro también crece: primero se desvían un poco, al final orbitan deprisa */
+        const giro = Math.min(1, tt / 1.2) ** 2;
+        s.ang += Math.min(s.L / Math.max(s.d * s.d, 1), 16) * giro * dt;
         s.x = this.cx + s.d * Math.cos(s.ang);
         s.y = this.cy + s.d * Math.sin(s.ang);
         s.estela.push(s.x, s.y);
