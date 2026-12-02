@@ -57,9 +57,11 @@ export function iniciarContacto(enlace, dialogo) {
      Se calcula, fotograma a fotograma, el rectángulo que ocupa la caja (de una raya fina
      pegada al borde del botón a su sitio final) y se convierte en translate + scale. */
   function rectangulos() {
+    enlace.getAnimations().forEach((a) => a.cancel());   /* medir el botón sin su latido */
     const boton = enlace.getBoundingClientRect();
     const fin = dialogo.getBoundingClientRect();
-    const raya = { x: boton.right, y: boton.top, w: 2, h: boton.height };
+    const grosor = parseFloat(token("--grosor-lengueta")) || 2;
+    const raya = { x: boton.right, y: boton.top, w: grosor, h: boton.height };
     const final = { x: fin.left, y: fin.top, w: fin.width, h: fin.height };
     /* pw: cuánto se ha abierto a lo ancho · ph: a lo alto (0 = raya, 1 = sitio final) */
     const en = (pw, ph) => {
@@ -111,19 +113,22 @@ export function iniciarContacto(enlace, dialogo) {
     dialogo.classList.remove("dialogo--cerrando");
     dialogo.showModal();
     subirEstela();   /* la estela del ratón, por encima del formulario */
+    formulario.getAnimations().forEach((a) => a.cancel());   /* por si se estaba cerrando */
     if (!movimientoActivo()) return;
     const en = rectangulos();
     const halo = token("--halo");
-    const duracion = parseFloat(token("--m-escupir")) || 900;
+    const duracion = parseFloat(token("--m-escupir")) || 950;
     const pasos = 48;
     const ancho = muelle(pasos, duracion);
     const alto = muelle(pasos, duracion, (duracion / 1000) * 0.14);
     const fotogramas = ancho.map((pw, i) => ({
       transform: en(pw, alto[i]),
       opacity: Math.min(1, (i / pasos) * 8),
-      filter: i / pasos < 0.6 ? halo : "none",
       offset: i / pasos,
     }));
+    /* el halo solo se fija al principio y al 60 %: entre medias el navegador lo funde */
+    fotogramas[0].filter = halo;
+    fotogramas[Math.round(pasos * 0.6)].filter = "none";
     fotogramas[pasos].filter = "none";
     latido(0.95);
     animacion = dialogo.animate(fotogramas, { duration: duracion, easing: "linear" });
@@ -139,7 +144,7 @@ export function iniciarContacto(enlace, dialogo) {
     dialogo.classList.add("dialogo--cerrando");
     animacion?.cancel();
     const en = rectangulos();
-    const duracion = parseFloat(token("--m-absorber")) || 700;
+    const duracion = parseFloat(token("--m-absorber")) || 650;
     const pasos = 32;
     /* curva que arranca despacio y acelera, como al recoger algo */
     const curva = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
