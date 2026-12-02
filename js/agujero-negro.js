@@ -687,7 +687,8 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       agujero.classList.add("agujero--oculto");
       const c = centro(horizonte);
       fijarVelo(0);
-      estrellas?.nacer(viaje * 0.7);
+      /* las estrellas salen del agujero de la portada (a la derecha en escritorio), no del centro */
+      estrellas?.nacer(viaje * 0.7, c.x - caja.left, c.y - caja.top);
       const emergen = caen.map((el, i) => {
         const p = centro(el);
         return el.animate([
