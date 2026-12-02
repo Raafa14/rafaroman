@@ -39,7 +39,8 @@ function iniciarMaqueta() {
   iniciarIdioma(escena);
 }
 
-/* Los ejemplos de componentes no navegan */
+/* Los ejemplos de componentes no navegan ni envían nada */
+document.querySelectorAll("form[data-demo]").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
 document.querySelectorAll("#componentes a[href='#componentes']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
 iniciarMovimiento();

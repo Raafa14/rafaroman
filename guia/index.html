@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guía de estilos Rafa Roman</title>
   <meta name="description" content="Colores, tipografía, espaciado, componentes y movimiento del portafolio de Rafa Roman.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/tokens.css?v=20261202e">
-  <link rel="stylesheet" href="../css/componentes.css?v=20261202e">
-  <link rel="stylesheet" href="../css/guia.css?v=20261202e">
-  <script type="module" src="../js/guia.js?v=20261202e"></script>
+  <link rel="stylesheet" href="../css/tokens.css?v=20261202g">
+  <link rel="stylesheet" href="../css/componentes.css?v=20261202g">
+  <link rel="stylesheet" href="../css/guia.css?v=20261202g">
+  <script type="module" src="../js/guia.js?v=20261202g"></script>
 </head>
 <body>
 
@@ -130,6 +131,7 @@
         <figure class="muestra" data-color="espacio"><div></div><figcaption><b>--c-espacio</b><code>#0E0C2B</code><span>Fondo base</span></figcaption></figure>
         <figure class="muestra" data-color="nebulosa"><div></div><figcaption><b>--c-nebulosa</b><code>#1D1650</code><span>Superficies, tarjetas</span></figcaption></figure>
         <figure class="muestra" data-color="borde"><div></div><figcaption><b>--c-borde</b><code>#3A3180</code><span>Divisores decorativos · 1,8:1, no para controles</span></figcaption></figure>
+        <figure class="muestra" data-color="borde-control"><div></div><figcaption><b>--c-borde-control</b><code>lila 70 % + espacio</code><span>Borde de campos de formulario · 4,6:1</span></figcaption></figure>
         <figure class="muestra" data-color="lila"><div></div><figcaption><b>--c-lila</b><code>#B49CFF</code><span>Acento · 8,3:1</span></figcaption></figure>
         <figure class="muestra" data-color="lila-claro"><div></div><figcaption><b>--c-lila-claro</b><code>#D9CCFF</code><span>Hover, foco · 12,7:1</span></figcaption></figure>
         <figure class="muestra" data-color="texto"><div></div><figcaption><b>--c-texto</b><code>#EFEAFF</code><span>Texto principal · 16,2:1</span></figcaption></figure>
@@ -256,6 +258,36 @@
             <p>Una línea sobre qué problema resuelve y para quién.</p>
             <ul class="tarjeta__pila"><li>HTML</li><li>CSS</li><li>JS</li></ul>
           </a>
+        </div>
+      </div>
+
+      <div class="componente">
+        <div class="componente__info">
+          <h3>Formulario de contacto</h3>
+          <p>En la portada, «Contacto» abre este formulario en un <code>&lt;dialog&gt;</code> que emerge desde dentro, como del horizonte. Lo recibe Web3Forms y llega al correo. Sin JS, el botón abre el correo directamente.</p>
+          <ul class="reglas">
+            <li><b>Campos:</b> etiqueta mono encima, borde <code>--c-borde-control</code>, 44 px de alto como mínimo y texto de 16 px para que el móvil no amplíe.</li>
+            <li><b>Órbita:</b> los campos brillan con el halo al pasar o con el foco; los botones son <code>.boton</code> y lo heredan todo.</li>
+            <li>Dentro del diálogo, «Enviar» es el único botón relleno: el resto de la página queda detrás del velo.</li>
+            <li>El estado («Enviando…», «¡Mensaje recibido!») se anuncia con <code>role="status"</code>.</li>
+          </ul>
+        </div>
+        <div class="componente__demo componente__demo--ancho">
+          <form class="formulario formulario--muestra" data-demo>
+            <div class="formulario__cabecera">
+              <span class="etiqueta">Señal entrante</span>
+              <h4 class="formulario__titulo">Escríbeme</h4>
+              <p>Cuéntame qué necesitas y te respondo en uno o dos días.</p>
+            </div>
+            <div class="campo"><label for="g-nombre">Nombre</label><input id="g-nombre" type="text" autocomplete="off"></div>
+            <div class="campo"><label for="g-correo">Correo</label><input id="g-correo" type="email" autocomplete="off"></div>
+            <div class="campo"><label for="g-mensaje">Mensaje</label><textarea id="g-mensaje" rows="3"></textarea></div>
+            <p class="formulario__estado" data-estado="enviado">¡Mensaje recibido! Te respondo pronto.</p>
+            <div class="formulario__acciones">
+              <button class="boton boton--borde" type="button">Cerrar</button>
+              <button class="boton boton--primario" type="submit">Enviar</button>
+            </div>
+          </form>
         </div>
       </div>
 

@@ -17,6 +17,8 @@
   --c-nebulosa: #1d1650;     /* superficies elevadas y degradados del fondo */
   --c-nebulosa-alta: #2a2070;/* hover de superficies */
   --c-borde: #3a3180;        /* divisores decorativos (no para controles) */
+  --c-borde-control: color-mix(in oklab, var(--c-lila) 70%, var(--c-espacio)); /* borde de campos de formulario (≥ 3,9:1) */
+  --c-velo: color-mix(in oklab, var(--c-vacio) 82%, transparent); /* fondo oscuro detrás de un diálogo */
   --c-lila: #b49cff;         /* acento principal: botón primario, "Rafa Roman" */
   --c-lila-claro: #d9ccff;   /* hover, brillos, anillo de foco */
   --c-texto: #efeaff;        /* texto principal (16:1 sobre espacio) */
