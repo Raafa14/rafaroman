@@ -536,14 +536,18 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
   const velo = document.createElement("div");
   velo.className = "velo";
   velo.setAttribute("aria-hidden", "true");
-  const destello = document.createElement("div");
-  destello.className = "destello";
-  destello.setAttribute("aria-hidden", "true");
+  /* tres aros para la onda expansiva, que salen uno tras otro */
+  const destellos = [0, 1, 2].map(() => {
+    const d = document.createElement("div");
+    d.className = "destello";
+    d.setAttribute("aria-hidden", "true");
+    return d;
+  });
   const lienzo = document.createElement("canvas");
   lienzo.className = "escena__viaje";
   lienzo.setAttribute("aria-hidden", "true");
   lienzo.hidden = true;
-  escena.append(lienzo, velo, destello);
+  escena.append(lienzo, velo, ...destellos);
   const camara = ViajeWebGL.crear(lienzo);   /* null sin WebGL: entonces el paso es un fundido */
 
   const acelerar = (f) => agujero.dispatchEvent(new CustomEvent("acelerar", { detail: f }));
@@ -577,12 +581,21 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     velo.classList.toggle("velo--activo", alfa === 1);
   }
 
-  function destellar() {
-    destello.animate([
-      { transform: "scale(0.05)", opacity: 0 },
-      { transform: "scale(0.3)", opacity: 1, offset: 0.2 },
-      { transform: "scale(2.5)", opacity: 0 },
-    ], { duration: 900, easing: leerToken("--ease-emerger") });
+  /* Onda expansiva sutil desde (x, y) de la pantalla: aros difusos que se abren
+     por el fondo, cada uno más tenue y más tarde que el anterior */
+  function destellar(x, y) {
+    const caja = escena.getBoundingClientRect();
+    const px = x - caja.left, py = y - caja.top;
+    const duracion = ms("--m-onda-expansiva", 2400);
+    const curva = leerToken("--ease-emerger");
+    destellos.forEach((d, i) => {
+      const fuerza = 1 - i * 0.3;
+      d.animate([
+        { transform: `translate(${px}px, ${py}px) scale(0.08)`, opacity: 0, filter: "blur(10px)" },
+        { transform: `translate(${px}px, ${py}px) scale(0.6)`, opacity: 0.9 * fuerza, filter: "blur(4px)", offset: 0.18 },
+        { transform: `translate(${px}px, ${py}px) scale(${3.4 - i * 0.5})`, opacity: 0, filter: "blur(1px)" },
+      ], { duration: duracion, delay: i * 260, easing: curva });
+    });
   }
 
   function terminar() {
@@ -681,7 +694,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       await alejarse;
       await lienzo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).finished;
       lienzo.hidden = true;
-      destellar();
+      destellar(ce.x, ce.y);
       await Promise.all(fundidos.map((a) => a.finished));
     } finally {
       lienzo.hidden = true;
