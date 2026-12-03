@@ -549,8 +549,9 @@ html:has(.dialogo[open]) { overflow: hidden; }
   max-inline-size: 100%;
 }
 .agujero__lienzo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
-/* Con WebGL el lienzo es más ancho que la caja (1,8 × 1,2) para que el disco no se corte */
-.agujero__lienzo--amplio { inset: -10% -40%; inline-size: 180%; block-size: 120%; max-inline-size: none; }
+/* Con WebGL el lienzo es más ancho que la caja (1,8 × 1,2) para que el disco no se corte.
+   Se agranda con scale y no con el tamaño: así, al cambiar entre WebGL y 2D, nada salta de sitio (CLS). */
+.agujero__lienzo--amplio { scale: 1.8 1.2; }
 .agujero--oculto { visibility: hidden; }
 .agujero__horizonte {
   position: absolute;
