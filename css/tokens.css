@@ -102,6 +102,18 @@
   --lente-boton: 7rem;         /* tamaño de esa luz en los botones */
   --borde-luz-radio: 3.5rem;   /* trozo de borde del botón que enciende el puntero */
   --orbita-grosor: 1.5px;      /* grosor del borde por donde asoma el anillo */
+  /* Botón de borde (Contacto, Volver): borde de cristal y sombra que sigue al puntero */
+  --borde-cristal: linear-gradient(135deg,
+    color-mix(in oklab, var(--c-texto) 60%, transparent),
+    color-mix(in oklab, var(--c-lila) 25%, transparent) 45%,
+    color-mix(in oklab, var(--c-texto) 35%, transparent));   /* el borde: luz blanca que se refleja en un cristal */
+  --relleno-cristal: color-mix(in oklab, var(--c-espacio) 55%, transparent);          /* dentro del cristal se ve el fondo, desenfocado */
+  --relleno-cristal-hover: color-mix(in oklab, var(--c-nebulosa-alta) 60%, transparent);
+  --desenfoque-cristal: blur(12px) saturate(1.4);   /* lo que hay detrás del botón */
+  --sombra-alcance: 6rem;          /* a esta distancia del botón el puntero empieza a notarse */
+  --sombra-desenfoque: 1.25rem;    /* lo difusa que es la sombra */
+  --sombra-fuerza: 60%;            /* opacidad de la sombra con el puntero encima */
+  --c-sombra-boton: var(--c-lila); /* color de la sombra: luz lila sobre el fondo oscuro */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
   --inclinacion-max: 7deg;     /* giro máximo de una tarjeta hacia el puntero */
 

@@ -3,12 +3,12 @@
  * con el efecto del agujero negro y el selector de idioma.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203f";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203f";
-import { iniciarIdioma } from "./idioma.js?v=20261203f";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203f";
-import { iniciarEstela } from "./estela.js?v=20261203f";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203f";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203g";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203g";
+import { iniciarIdioma } from "./idioma.js?v=20261203g";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203g";
+import { iniciarEstela } from "./estela.js?v=20261203g";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203g";
 
 function iniciarMaqueta() {
   const escena = document.getElementById("maqueta");

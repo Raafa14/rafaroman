@@ -121,6 +121,28 @@ a:hover { color: var(--c-lila-claro); }
 }
 .boton--borde:hover { color: var(--c-texto); }
 
+/* Borde de cristal (glassmorphism) y sombra que sigue al puntero.
+   js/efectos.js pone --cerca (0 lejos, 1 encima) y --sombra-x/--sombra-y (distancia
+   del puntero al centro del botón) cuando el puntero se acerca o, en táctil, al tocar.
+   El borde se enciende por el lado del puntero (--luz-x/--luz-y). */
+.boton--borde {
+  --orbita-relleno: var(--relleno-cristal);
+  --orbita-relleno-hover: var(--relleno-cristal-hover);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+  --sombra: drop-shadow(
+    calc(var(--sombra-x, 0px) * 0.25) calc(var(--sombra-y, 0px) * 0.25) var(--sombra-desenfoque)
+    color-mix(in oklab, var(--c-sombra-boton) calc(var(--cerca, 0) * var(--sombra-fuerza)), transparent));
+  filter: var(--sombra);
+}
+.boton.boton--borde:not(:focus-visible) {
+  background:
+    radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
+      color-mix(in oklab, var(--c-lila-claro) calc(var(--cerca, 0) * 100%), transparent), transparent),
+    var(--borde-cristal);
+}
+.boton--borde:focus-visible { filter: var(--halo) var(--sombra); }
+
 .boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
 /* ── Selector de dos opciones (idioma ES / EN, web Animada / Estática) ── */
@@ -242,6 +264,7 @@ a:hover { color: var(--c-lila-claro); }
 }
 :is(.boton, .tarjeta):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
 .boton:hover:not(:focus-visible) { filter: none; }
+.boton.boton--borde:hover:not(:focus-visible) { filter: var(--sombra); }
 .boton:hover:not(:focus-visible)::before { opacity: 0; }
 .boton:active { scale: var(--tiron); }
 .tarjeta:is(:hover, :focus-visible) { translate: 0 -3px; }
@@ -312,7 +335,17 @@ a.tarjeta:active { scale: 0.98; }
 .formulario__cabecera { display: grid; gap: var(--e-2); justify-items: start; padding-block-end: var(--e-2); }
 .formulario__titulo { margin: 0; font: 600 var(--t-titulo) / var(--interlineado-titulo) var(--f-display); text-wrap: balance; }
 .formulario__cabecera p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
-.formulario__nota { font-size: var(--t-etiqueta); font-family: var(--f-mono); color: var(--c-texto-suave); }
+/* Aviso de campos obligatorios: en el acento, para que se vea antes de rellenar */
+.formulario__nota { font: 600 var(--t-etiqueta) / 1.4 var(--f-mono); color: var(--c-lila); }
+.formulario__nota::before { content: "* "; }
+/* Asterisco junto a la etiqueta de cada campo obligatorio (los lectores de pantalla
+   ya anuncian «obligatorio» por el atributo required: el asterisco no se lee) */
+.campo:has(:required) label::after {
+  content: "*";
+  content: "*" / "";
+  margin-inline-start: var(--e-1);
+  color: var(--c-lila);
+}
 .formulario__fila {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ancho-campo-min)), 1fr));
