@@ -123,17 +123,56 @@ a:hover { color: var(--c-lila-claro); }
 
 .boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
-/* ── Selector de idioma ES / EN ───────────────────────────── */
-.idioma {
-  display: inline-flex;
-  padding: 2px;
-  border: var(--borde-fino);
-  border-radius: var(--r-pastilla);
-  background: color-mix(in oklab, var(--c-vacio) 60%, transparent);
+/* Selector de color: tres botones con un punto de color sobre el cristal del selector */
+.selector--tema button { display: grid; place-items: center; min-inline-size: 2.75rem; padding-inline: var(--e-2); }
+.muestra {
+  inline-size: var(--muestra-tamano);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--muestra);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c-texto) 60%, transparent), 0 0 0.5rem color-mix(in oklab, var(--muestra) 50%, transparent);
 }
-.idioma button {
+[data-tema-opcion="morado"] { --muestra: var(--muestra-morado); }
+[data-tema-opcion="rojo"] { --muestra: var(--muestra-rojo); }
+[data-tema-opcion="naranja"] { --muestra: var(--muestra-naranja); }
+/* elegido: el cristal se ilumina un poco alrededor del punto, sin pastilla rellena */
+.selector.selector--tema button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--c-texto) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c-texto) 35%, transparent);
+}
+
+/* ── Selector de dos opciones (idioma ES / EN, web Animada / Estática) ── */
+.selector {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  padding: var(--orbita-grosor);     /* la opción elegida toca el aro: sin hueco entre los dos */
+  border-radius: var(--r-pastilla);
+  background: var(--relleno-selector);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+}
+/* borde de cristal: el reflejo se recorta a un aro fino (--orbita-grosor) */
+.selector::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  padding: var(--orbita-grosor);
+  border-radius: inherit;
+  background:
+    radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
+      color-mix(in oklab, var(--c-lila-claro) calc(var(--cerca, 0) * var(--luz-borde)), transparent), transparent),
+    var(--borde-cristal);
+  -webkit-mask: linear-gradient(var(--c-horizonte) 0 0) content-box, linear-gradient(var(--c-horizonte) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--c-horizonte) 0 0) content-box exclude, linear-gradient(var(--c-horizonte) 0 0);
+  pointer-events: none;
+}
+.selector button {
   min-inline-size: 2.75rem;
-  min-block-size: 2rem;
+  min-block-size: 2.75rem;           /* 44 px de objetivo táctil (con el aro, el selector mide 47) */
+  padding-inline: var(--e-3);
   border: 0;
   border-radius: var(--r-pastilla);
   background: transparent;
@@ -147,51 +186,13 @@ a:hover { color: var(--c-lila-claro); }
     filter var(--m-medio) var(--ease-salida),
     scale var(--m-rapido) var(--ease-salida);
 }
-.idioma button[aria-pressed="true"] { background: var(--c-lila); color: var(--c-sobre-lila); }
-.idioma button:hover:not([aria-pressed="true"]) { color: var(--c-texto); }
-
-/* ── Interruptor de animación ─────────────────────────────── */
-.interruptor {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e-3);
-  min-block-size: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--c-texto-suave);
-  font: 500 var(--t-etiqueta) / 1 var(--f-mono);
-  letter-spacing: var(--tracking-etiqueta);
-  text-transform: uppercase;
-  cursor: pointer;
+/* opción elegida: una pastilla lila con brillo de cristal arriba y halo */
+.selector button[aria-pressed="true"] {
+  background: var(--pastilla-elegida);
+  box-shadow: var(--brillo-pastilla);
+  color: var(--c-sobre-lila);
 }
-.interruptor__pista {
-  position: relative;
-  inline-size: 2.5rem;
-  block-size: 1.375rem;
-  border-radius: var(--r-pastilla);
-  border: 1px solid var(--c-texto-suave);
-  transition:
-    background-color var(--m-rapido) var(--ease-salida),
-    border-color var(--m-rapido) var(--ease-salida),
-    filter var(--m-medio) var(--ease-salida),
-    scale var(--m-rapido) var(--ease-salida);
-}
-.interruptor__pista::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 3px;
-  inline-size: 0.875rem;
-  block-size: 0.875rem;
-  border-radius: 50%;
-  background: var(--c-texto-suave);
-  translate: 0 -50%;
-  transition: translate var(--m-rapido) var(--ease-salida), background-color var(--m-rapido) var(--ease-salida);
-}
-.interruptor[aria-checked="true"] .interruptor__pista { background: var(--c-lila); border-color: var(--c-lila); }
-.interruptor[aria-checked="true"] .interruptor__pista::after { translate: 1.125rem -50%; background: var(--c-sobre-lila); }
-.interruptor:focus-visible { border-radius: var(--r-pastilla); }
+.selector button:hover:not([aria-pressed="true"]) { color: var(--c-texto); }
 
 /* ── Tarjeta de proyecto ──────────────────────────────────── */
 .rejilla-proyectos {
@@ -215,8 +216,8 @@ a:hover { color: var(--c-lila-claro); }
 .tarjeta:hover { color: var(--c-texto); }
 .tarjeta h3 { font-size: var(--t-subtitulo); }
 .tarjeta p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
-.tarjeta__pila { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; }
-.tarjeta__pila li {
+.tarjeta__pila, .pila { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; }
+.tarjeta__pila li, .pila li {
   list-style: none;
   padding: var(--e-1) var(--e-2);
   border-radius: var(--r-pastilla);
@@ -271,12 +272,6 @@ a:hover { color: var(--c-lila-claro); }
   background: var(--orbita-relleno);
 }
 .boton:is(:hover, :focus-visible)::after { background: var(--orbita-relleno-hover); }
-/* Con ratón, el borde del botón se enciende solo donde está el puntero (--luz-x/--luz-y,
-   de js/efectos.js), sin halo ni anillo alrededor. Con teclado se queda la órbita entera. */
-.boton:hover:not(:focus-visible) {
-  background: radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
-    var(--c-lila-claro), color-mix(in oklab, var(--orbita-borde) 30%, var(--c-espacio)));
-}
 
 :is(.boton, .tarjeta):is(:hover, :focus-visible) {
   /* el borde se apaga para que destaquen las dos estelas del anillo */
@@ -284,7 +279,7 @@ a:hover { color: var(--c-lila-claro); }
   filter: var(--halo);
 }
 :is(.boton, .tarjeta):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
-.boton:hover:not(:focus-visible) { filter: none; }
+.boton:hover:not(:focus-visible) { filter: var(--sombra); }
 .boton:hover:not(:focus-visible)::before { opacity: 0; }
 .boton:active { scale: var(--tiron); }
 .tarjeta:is(:hover, :focus-visible) { translate: 0 -3px; }
@@ -292,6 +287,48 @@ a.tarjeta:active { scale: 0.98; }
 
 .boton:is(:disabled, [aria-disabled="true"]) { filter: none; scale: 1; }
 .boton:is(:disabled, [aria-disabled="true"])::before { display: none; }
+
+/* ── Cristal y sombra (parte del efecto «Órbita») ─────────────
+ * · Borde de cristal (glassmorphism): un reflejo de luz blanca sobre el borde
+ *   (--borde-cristal) y, en los botones de borde, el fondo desenfocado detrás.
+ * · Sombra lila que sigue al puntero: con ratón se nota ya al acercarse y crece
+ *   al ponerse encima; en táctil aparece donde toca el dedo. El borde se enciende
+ *   por el lado del puntero. js/efectos.js pone --cerca (0 lejos, 1 encima),
+ *   --sombra-x/--sombra-y (puntero respecto al centro) y --luz-x/--luz-y.
+ * En las tarjetas es más sutil (--sombra-fuerza-tarjeta, --luz-borde-tarjeta).
+ * Con teclado (foco) se queda la órbita entera, como antes.
+ */
+.boton, .tarjeta, .selector {
+  --fuerza: var(--sombra-fuerza);
+  --luz-borde: var(--luz-borde-boton);
+  --borde-base: transparent;
+  --sombra: drop-shadow(
+    calc(var(--sombra-x, 0px) * 0.25) calc(var(--sombra-y, 0px) * 0.25) var(--sombra-desenfoque)
+    color-mix(in oklab, var(--c-sombra-boton) calc(var(--cerca, 0) * var(--fuerza)), transparent));
+  filter: var(--sombra);
+}
+.tarjeta {
+  --fuerza: var(--sombra-fuerza-tarjeta);
+  --luz-borde: var(--luz-borde-tarjeta);
+  --borde-base: var(--c-borde);
+}
+.boton--primario { --borde-base: var(--c-lila-oscuro); }
+:is(.boton, .tarjeta):not(:focus-visible) {
+  background:
+    radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
+      color-mix(in oklab, var(--c-lila-claro) calc(var(--cerca, 0) * var(--luz-borde)), transparent), transparent),
+    var(--borde-cristal),
+    var(--borde-base);
+}
+:is(.boton, .tarjeta):focus-visible { filter: var(--halo) var(--sombra); }
+.tarjeta:hover:not(:focus-visible) { filter: var(--halo-suave) var(--sombra); }
+/* Botón de borde: dentro del cristal se ve el fondo, desenfocado */
+.boton--borde {
+  --orbita-relleno: var(--relleno-cristal);
+  --orbita-relleno-hover: var(--relleno-cristal-hover);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+}
 
 @keyframes orbitar { to { rotate: 1turn; } }
 
@@ -342,9 +379,9 @@ a.tarjeta:active { scale: 0.98; }
 .boton .onda, .tarjeta .onda { z-index: -1; }
 
 /* Controles pequeños: halo, tirón y onda, sin anillo */
-.idioma button, .interruptor { position: relative; }
-.idioma button:is(:hover, :focus-visible), .interruptor:is(:hover, :focus-visible) .interruptor__pista { filter: var(--halo-suave); }
-.idioma button:active, .interruptor:active .interruptor__pista { scale: var(--tiron); }
+.selector button { position: relative; }
+.selector button:is(:hover, :focus-visible) { filter: var(--halo-suave); }
+.selector button:active { scale: var(--tiron); }
 
 /* ── Formulario ───────────────────────────────────────────────
  * .campo: etiqueta mono encima y caja de texto debajo.
@@ -355,7 +392,17 @@ a.tarjeta:active { scale: 0.98; }
 .formulario__cabecera { display: grid; gap: var(--e-2); justify-items: start; padding-block-end: var(--e-2); }
 .formulario__titulo { margin: 0; font: 600 var(--t-titulo) / var(--interlineado-titulo) var(--f-display); text-wrap: balance; }
 .formulario__cabecera p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
-.formulario__nota { font-size: var(--t-etiqueta); font-family: var(--f-mono); color: var(--c-texto-suave); }
+/* Aviso de campos obligatorios: en el acento, para que se vea antes de rellenar */
+.formulario__nota { font: 600 var(--t-etiqueta) / 1.4 var(--f-mono); color: var(--c-lila); }
+.formulario__nota::before { content: "* "; }
+/* Asterisco junto a la etiqueta de cada campo obligatorio (los lectores de pantalla
+   ya anuncian «obligatorio» por el atributo required: el asterisco no se lee) */
+.campo:has(:required) label::after {
+  content: "*";
+  content: "*" / "";
+  margin-inline-start: var(--e-1);
+  color: var(--c-lila);
+}
 .formulario__fila {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ancho-campo-min)), 1fr));
@@ -452,7 +499,7 @@ html:has(.dialogo[open]) { overflow: hidden; }
  */
 .luz-texto {
   /* background-clip: text solo pinta dentro de la caja: las letras que asoman por encima
-     (Unbounded es alta) se quedarían sin esquinas. Este relleno agranda la caja sin mover nada. */
+     (Sora y sus acentos son altos) se quedarían sin esquinas. Este relleno agranda la caja sin mover nada. */
   padding-block: var(--luz-holgura);
   margin-block: calc(var(--luz-holgura) * -1);
   background-image: radial-gradient(circle var(--luz-radio) at var(--luz-x, -100%) var(--luz-y, -100%), var(--c-luz-texto), currentColor);
@@ -502,8 +549,9 @@ html:has(.dialogo[open]) { overflow: hidden; }
   max-inline-size: 100%;
 }
 .agujero__lienzo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
-/* Con WebGL el lienzo es más ancho que la caja (1,8 × 1,2) para que el disco no se corte */
-.agujero__lienzo--amplio { inset: -10% -40%; inline-size: 180%; block-size: 120%; max-inline-size: none; }
+/* Con WebGL el lienzo es más ancho que la caja (1,8 × 1,2) para que el disco no se corte.
+   Se agranda con scale y no con el tamaño: así, al cambiar entre WebGL y 2D, nada salta de sitio (CLS). */
+.agujero__lienzo--amplio { scale: 1.8 1.2; }
 .agujero--oculto { visibility: hidden; }
 .agujero__horizonte {
   position: absolute;
@@ -546,12 +594,31 @@ html:has(.dialogo[open]) { overflow: hidden; }
 }
 .portada__rol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
 .portada__texto { display: grid; gap: var(--e-5); justify-items: start; }
-.portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: -0.02em; }
-.portada h1.resalte { color: var(--c-lila); }
+.portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: var(--tracking-nombre); }
+/* «Rafa Roman»: lila, con un filo de luz fino por dentro del contorno de cada letra (el filtro
+   #letras-cristal del HTML, en el span). Al pasar el ratón brilla un poco (el h1). */
+.portada h1.resalte {
+  color: var(--c-lila);
+  filter: var(--halo-letras);
+  transition: filter var(--m-lento) var(--ease-salida);
+}
+.portada h1.resalte:hover { filter: var(--halo-letras-encima); }
+.resalte__letras { display: inline-block; filter: url(#letras-cristal); }
+.resalte .luz-texto { --c-luz-texto: var(--c-luz-nombre); }
+.filtros { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+#letras-cristal feFlood { flood-color: var(--c-borde-letra); }
 .portada__frase { color: var(--c-texto-suave); font-size: var(--t-subtitulo); max-inline-size: 30ch; line-height: 1.4; }
 /* Palabra destacada dentro de un texto (p. ej. «Diseño» y «gravedad» en la frase): el acento lila. */
 .destacado { color: var(--c-lila); font-weight: 700; }
-.portada__acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+/* Rejilla y no flex-wrap: cuántos botones caben por fila depende solo del ancho (--ancho-min-accion),
+   no de la letra. Así, cuando llega Manrope y sustituye a la de respaldo, nada salta de fila (CLS). */
+.portada__acciones {
+  display: grid;
+  justify-self: stretch;   /* el ancho de la columna, no el de los botones, decide cuántos caben */
+  grid-template-columns: repeat(auto-fill, minmax(var(--ancho-min-accion), max-content));
+  gap: var(--e-3);
+}
+.portada__acciones > .boton { justify-content: center; }
 .portada .agujero { justify-self: center; inline-size: min(100%, 24rem); }
 
 @container (min-width: 48rem) {
@@ -597,7 +664,7 @@ html:has(.dialogo[open]) { overflow: hidden; }
 
 /* ── Movimiento reducido ──────────────────────────────────────
  * data-movimiento="off" lo pone js/movimiento.js en <html>:
- * por defecto sigue a prefers-reduced-motion y el interruptor lo cambia.
+ * por defecto sigue a prefers-reduced-motion y el selector Animada / Estática lo cambia.
  */
 [data-movimiento="off"] *,
 [data-movimiento="off"] *::before,

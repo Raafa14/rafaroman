@@ -14,7 +14,7 @@ efecto «Cruzar el horizonte» al pulsar **Proyectos**.
 
 - HTML, CSS y JavaScript sin frameworks, sin paso de compilación y sin npm.
 - JavaScript como módulos ES (`<script type="module">`).
-- Fuentes de Google Fonts: Unbounded (títulos), Manrope (texto), JetBrains Mono (etiquetas).
+- Fuentes de Google Fonts: Sora (títulos), Manrope (texto), JetBrains Mono (etiquetas).
 - Nada de librerías externas salvo que Rafa lo apruebe.
 
 ## Archivos separados (regla de Rafa)
@@ -38,22 +38,29 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 index.html            portada: saludo, agujero negro y proyectos
 favicon.svg           icono del sitio
 img/og-rafaroman.jpg  tarjeta al compartir el enlace (Open Graph, 2400×1260, JPG por compatibilidad con WhatsApp)
+img/cv-rafael-roman-nieto.webp  la hoja del CV que se ve en el visor de «Sobre mí»
+cv/rafael-roman-nieto-cv.pdf    el CV en PDF (A4) que se descarga; si cambia, rehaz también la imagen WebP
+sobre-mi/index.html   «Sobre mí»: presentación, currículum, herramientas, lenguajes, IA y fuertes
 guia/index.html       guía de estilos viva, con la maqueta de la portada
 css/tokens.css        tokens de diseño: ÚNICA fuente de color, tipo, espacio y movimiento
 css/componentes.css   base y componentes reutilizables
 css/portada.css       estilos solo de la portada
 css/guia.css          estilos solo de la guía
-js/movimiento.js      preferencia de animación (sistema + interruptor)
+css/sobre-mi.css      estilos solo de «Sobre mí»
+js/movimiento.js      preferencia de animación (sistema + selector Animada / Estática)
+js/tema.js            color de la web: morado (principal), rojo o naranja; al recargar, morado
 js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar el horizonte»
 js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
 js/idioma.js          textos ES/EN y selector de idioma
 js/efectos.js         efecto «Órbita»: onda al pulsar, lente de las tarjetas, agujero que se agita
 js/contacto.js        diálogo del formulario de contacto y envío a Web3Forms
+js/visor-cv.js        visor del CV: sale de «Ver mi CV» con la hoja en un marco de cristal
 js/estela.js          estela de luz que deja el ratón al moverse
 js/luz-texto.js       foco de luz que alumbra las letras bajo el ratón
 js/analitica.js       carga Umami (analítica sin cookies) solo en rafaroman.com
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
+js/sobre-mi.js        arranque de la página «Sobre mí»
 .github/workflows/calidad.yml       comprobaciones automáticas en cada PR
 .github/scripts/comprobar-reglas.sh reglas de este archivo que se pueden comprobar con grep
 .htmlvalidate.json    configuración del validador de HTML
@@ -70,6 +77,8 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 - Nunca escribas un color, tamaño de letra, espacio o duración literal fuera de `css/tokens.css`.
   Si falta un valor, añade un token nuevo con un comentario de uso.
 - Un solo acento: lila (`--c-lila`). `--c-disco` solo se usa dentro del agujero negro.
+  El selector de color (`js/tema.js`) cambia ese acento a rojo o naranja con `<html data-tema>`;
+  usa siempre los tokens `--c-lila*` y el cambio llega solo. No se recuerda: al cargar, morado.
 - Un botón relleno (primario) por pantalla como mucho.
 - Nombres de clases, variables y funciones en español, en minúsculas y con guiones
   (`.tarjeta__pila`, `--c-texto-suave`, `crearViaje`).
@@ -122,7 +131,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 ## Movimiento
 
 - Toda animación tiene versión reducida. `js/movimiento.js` pone `data-movimiento="on|off"`
-  en `<html>`: por defecto sigue a `prefers-reduced-motion`, y el interruptor de animación
+  en `<html>`: por defecto sigue a `prefers-reduced-motion`, y el selector Animada / Estática
   manda sobre el sistema y se recuerda.
 - En JS, consulta `movimientoActivo()` antes de animar; si es `false`, haz un fundido corto o nada.
 - Anima solo `transform`, `opacity` y `filter`. Duraciones y curvas desde los tokens `--m-*`
@@ -146,7 +155,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 
 1. Servir en local: `python3 -m http.server 8000` desde la raíz y abrir `http://localhost:8000/`.
 2. Revisar a 360, 768 y 1280 px de ancho: sin scroll horizontal ni textos cortados.
-3. Probar con la animación encendida y apagada (interruptor y `prefers-reduced-motion`).
+3. Probar con la animación encendida y apagada (selector Animada / Estática y `prefers-reduced-motion`).
 4. Consola del navegador sin errores.
 5. Navegar con teclado (Tab) por toda la página.
 6. Comprobar que no hay `style=`, `<style>` ni `<script>` con código en el HTML:
@@ -160,7 +169,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 
 Los puntos 6 y parte del 7 y 8 los repite GitHub Actions (`.github/workflows/calidad.yml`) en cada
 pull request: reglas con grep, validador de HTML (html-validate) y Lighthouse CI. Para lanzarlos en local:
-`bash .github/scripts/comprobar-reglas.sh`, `npx html-validate index.html guia/index.html` y
+`bash .github/scripts/comprobar-reglas.sh`, `npx html-validate index.html guia/index.html sobre-mi/index.html` y
 `npx @lhci/cli autorun` (con `CHROME_PATH` apuntando a un Chrome). Lighthouse mide con WebGL apagado
 porque los servidores de GitHub no tienen tarjeta gráfica; el rendimiento solo avisa y lo demás bloquea.
 

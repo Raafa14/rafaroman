@@ -9,9 +9,9 @@
  * El aspecto vive en css/componentes.css (.dialogo, .formulario, .campo).
  */
 
-import { textos } from "./idioma.js?v=20261203d";
-import { movimientoActivo } from "./movimiento.js?v=20261203d";
-import { subirEstela } from "./estela.js?v=20261203d";
+import { textos } from "./idioma.js?v=20261203u";
+import { movimientoActivo } from "./movimiento.js?v=20261203u";
+import { subirEstela } from "./estela.js?v=20261203u";
 
 function token(nombre) {
   return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
@@ -20,11 +20,14 @@ function token(nombre) {
 const CLAVE_PENDIENTE = "PON-AQUI-LA-CLAVE-DE-WEB3FORMS";
 
 /**
- * @param {HTMLAnchorElement} enlace  botón «Contacto» (un mailto: como respaldo)
+ * @param {Iterable<HTMLAnchorElement>} enlaces  botones «Contacto» (mailto: como respaldo);
+ *        la caja sale del que se haya pulsado
  * @param {HTMLDialogElement} dialogo
  */
-export function iniciarContacto(enlace, dialogo) {
-  if (!enlace || !dialogo || typeof dialogo.showModal !== "function") return;
+export function iniciarContacto(enlaces, dialogo) {
+  const lista = [...(enlaces || [])];
+  if (!lista.length || !dialogo || typeof dialogo.showModal !== "function") return;
+  let enlace = lista[0];
   const formulario = dialogo.querySelector("form");
   const clave = formulario.elements.namedItem("access_key")?.value;
   if (!clave || clave === CLAVE_PENDIENTE) return;   /* hasta tener clave, se queda el mailto */
@@ -168,11 +171,14 @@ export function iniciarContacto(enlace, dialogo) {
     });
   }
 
-  enlace.setAttribute("aria-haspopup", "dialog");
-  enlace.addEventListener("click", (e) => {
-    e.preventDefault();
-    if (estado.dataset.estado !== "enviando") ponerEstado(null);
-    abrir();
+  lista.forEach((boton) => {
+    boton.setAttribute("aria-haspopup", "dialog");
+    boton.addEventListener("click", (e) => {
+      e.preventDefault();
+      enlace = boton;
+      if (estado.dataset.estado !== "enviando") ponerEstado(null);
+      abrir();
+    });
   });
 
   /* Pulsar en cualquier punto de la caja lanza una onda desde ahí. Viaja por debajo

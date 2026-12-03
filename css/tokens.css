@@ -35,7 +35,7 @@
     var(--c-espacio);
 
   /* ── Tipografía ────────────────────────────────────────── */
-  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-display: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-texto: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
@@ -63,7 +63,9 @@
   --e-8: clamp(3rem, 2rem + 5vw, 6rem);   /* separación entre secciones */
   --e-margen: clamp(1rem, 0.5rem + 3vw, 3rem); /* margen lateral de página (nunca < 16px) */
   --ancho-max: 75rem;  /* 1200px */
+  --ancho-min-accion: 8.5rem;  /* hueco de cada botón de la portada: más que el texto más largo, con cualquier letra */
   --ancho-dialogo: 34rem;   /* caja del formulario de contacto */
+  --ancho-visor-cv: 46rem;  /* visor del CV: una hoja A4 que se lee sin ampliar en escritorio */
   --alto-mensaje: 8rem;     /* alto inicial del campo de mensaje */
 
   /* ── Formas ────────────────────────────────────────────── */
@@ -94,6 +96,7 @@
   --estela-tamano: 0.1875rem;  /* 3px: grosor de la estela en la punta; se afina hacia la cola */
   --brillo-campo: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 45%, transparent)) brightness(1.35); /* campo que toca la onda */
   --c-luz-texto: #ffffff;     /* color de las letras justo bajo el foco de luz del ratón */
+  --c-luz-nombre: var(--c-lila-claro); /* lo mismo en «Rafa Roman»: más sutil, sin llegar a blanco */
   --luz-holgura: 0.25em;      /* margen extra arriba y abajo del texto alumbrado para que no se corten las letras. Siempre en em */
   --luz-radio: 1.6em;         /* radio del foco que alumbra el texto: una o dos letras. Siempre en em (js/luz-texto.js lo multiplica por el tamaño de cada texto) */
   --ancho-campo-min: 12rem;    /* ancho mínimo de un campo antes de bajar a la línea siguiente */
@@ -102,28 +105,98 @@
   --lente-boton: 7rem;         /* tamaño de esa luz en los botones */
   --borde-luz-radio: 3.5rem;   /* trozo de borde del botón que enciende el puntero */
   --orbita-grosor: 1.5px;      /* grosor del borde por donde asoma el anillo */
+  /* Botón de borde (Contacto, Volver): borde de cristal y sombra que sigue al puntero */
+  --borde-cristal: linear-gradient(135deg,
+    color-mix(in oklab, var(--c-texto) 60%, transparent),
+    color-mix(in oklab, var(--c-lila) 25%, transparent) 45%,
+    color-mix(in oklab, var(--c-texto) 35%, transparent));   /* el borde: luz blanca que se refleja en un cristal */
+  --relleno-cristal: color-mix(in oklab, var(--c-espacio) 55%, transparent);          /* dentro del cristal se ve el fondo, desenfocado */
+  --relleno-selector: color-mix(in oklab, var(--c-espacio) 32%, transparent);         /* selectores de abajo: mismo oscuro, más traslúcido */
+  --relleno-cristal-hover: color-mix(in oklab, var(--c-nebulosa-alta) 60%, transparent);
+  --c-linea: color-mix(in oklab, var(--c-lila) 35%, transparent); /* línea de tiempo del currículum */
+  --punto-hito: 0.75rem;          /* punto de cada hito en la línea de tiempo */
+  --muestra-tamano: 1rem;         /* punto de color del selector de tema */
+  --desenfoque-cristal: blur(12px) saturate(1.4);   /* lo que hay detrás del botón */
+  --sombra-alcance: 6rem;          /* a esta distancia del botón el puntero empieza a notarse */
+  --sombra-desenfoque: 1.25rem;    /* lo difusa que es la sombra */
+  --sombra-fuerza: 60%;            /* opacidad de la sombra con el puntero encima */
+  --sombra-fuerza-tarjeta: 35%;    /* la misma en las tarjetas: más sutil */
+  --luz-borde-boton: 100%;         /* lo que se enciende el borde por el lado del puntero */
+  --luz-borde-tarjeta: 55%;        /* lo mismo en las tarjetas */
+  --pastilla-elegida: linear-gradient(180deg, var(--c-lila-claro), var(--c-lila) 55%); /* opción elegida de un selector */
+  --brillo-pastilla:
+    inset 0 1px 0 color-mix(in oklab, var(--c-texto) 70%, transparent),
+    0 0 0.75rem color-mix(in oklab, var(--c-lila) 45%, transparent);   /* reflejo arriba y halo de esa pastilla */
+  --c-borde-letra: color-mix(in oklab, var(--c-texto) 55%, transparent); /* filo de luz por dentro del contorno de cada letra del nombre */
+  --tracking-nombre: -0.035em;    /* letras del nombre algo más juntas: más compacto */
+  --halo-letras: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 0%, transparent)) brightness(1); /* nombre en reposo: sin brillo */
+  --halo-letras-encima: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 30%, transparent)) brightness(1.05); /* al pasar el ratón: brillo sutil */
+  --c-sombra-boton: var(--c-lila); /* color de la sombra: luz lila sobre el fondo oscuro */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
   --inclinacion-max: 7deg;     /* giro máximo de una tarjeta hacia el puntero */
 
+  /* ── Órbita de proyectos (escritorio, con la animación encendida) ── */
+  --orbita-radio: 48cqi;               /* radio horizontal de la órbita (móvil: las de atrás asoman por los lados) */
+  --orbita-radio-ancho: min(36cqi, 26rem); /* el mismo radio con espacio (tablet y escritorio) */
+  --orbita-aplanado: 0.62;             /* alto/ancho de la órbita en móvil: el disco, inclinado como los anillos de Neptuno */
+  --orbita-aplanado-ancho: 0.3;        /* el mismo con espacio: más tumbado */
+  --orbita-ancho-tarjeta: 72cqi;       /* ancho de una tarjeta mientras orbita (móvil) */
+  --orbita-ancho-tarjeta-ancho: min(17rem, 30cqi); /* el mismo con espacio */
+  --orbita-pausa: 0.75;                /* móvil: parte de cada tramo en que la tarjeta de delante se queda quieta */
+  --orbita-lejos: 0.72;                /* escala de una tarjeta en la parte de atrás del disco */
+  --orbita-tenue: 0.55;                /* opacidad mínima de una tarjeta detrás (al apuntarla se enciende entera) */
+  --orbita-nucleo: clamp(5rem, 9cqi, 8rem); /* diámetro del agujero del centro */
+  --c-disco-orbita: color-mix(in oklab, var(--c-lila) 45%, transparent); /* polvo del disco */
+  --c-disco-orbita-tenue: color-mix(in oklab, var(--c-lila) 12%, transparent); /* bordes difusos del disco */
+
   /* ── Movimiento ────────────────────────────────────────── */
   --m-instante: 60ms;   /* lo que debe sentirse inmediato: la luz de los botones al entrar el puntero */
-  --m-rapido: 150ms;    /* hover, foco, interruptores */
+  --m-olvido-gesto: 1600ms;   /* scroll para viajar: sin otro gesto en este tiempo, lo asomado vuelve */
+  --m-pausa-rueda: 200ms;     /* scroll para viajar: hueco sin rueda que separa un gesto del siguiente */
+  --m-rapido: 150ms;    /* hover, foco, selectores */
   --m-medio: 300ms;     /* aparición de elementos */
   --m-lento: 700ms;     /* salida de la vista de proyectos */
   --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */
   --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
   --m-orbita: 2.6s;     /* una vuelta del anillo de luz de botones y tarjetas */
+  --m-orbita-proyectos: 36s; /* una vuelta de los proyectos alrededor del disco: lenta para poder leerlos (en móvil, 12 s por tarjeta con 3) */
   --grosor-lengueta: 2px; /* lo fina que es la caja del formulario cuando asoma por el borde de Contacto */
   --m-escupir: 950ms;  /* el formulario sale del borde de Contacto y se asienta con un muelle */
   --m-absorber: 650ms; /* el formulario se pliega y vuelve a entrar en Contacto */
+  --m-visor-cv: 700ms;  /* el visor del CV sale de «Ver mi CV» y vuelve a entrar en él */
   --m-abrir: 650ms;    /* fundido del velo de detrás del formulario */
   --m-onda-caja: 1400ms; /* onda que cruza el formulario entero, más lenta para que se vea viajar */
   --m-estela: 450ms;   /* lo que tarda en apagarse la cola de la estela del ratón */
-  --m-onda: 700ms;
+  --m-onda: 700ms;      /* onda gravitatoria al pulsar */
   --m-onda-expansiva: 2.4s; /* aros que se abren por el fondo al colapsar el agujero */
-  --m-latido: 2.4s;     /* punto que late en la insignia de estudios */      /* onda gravitatoria al pulsar */
+  --m-latido: 2.4s;     /* punto que late en la insignia de estudios */
 
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
   --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */
   --ease-emerger: cubic-bezier(0.16, 1, 0.3, 1);     /* salir del otro lado */
+}
+
+/* ── Temas de color ────────────────────────────────────────
+ * El acento de toda la web se puede cambiar con el selector de color (js/tema.js).
+ * Morado es el principal y el que hay al cargar; rojo y naranja cambian solo la
+ * familia del acento (--c-lila y sus variantes, que aquí son «el acento» aunque se
+ * llamen lila). Todo lo demás (fondos, textos, el disco del agujero) se queda igual.
+ * Contraste comprobado: el texto --c-sobre-lila sobre --c-lila-oscuro pasa de 4,5:1.
+ */
+:root {
+  --muestra-morado: #b49cff;   /* punto de color del botón «Morado» */
+  --muestra-rojo: #ff6b86;     /* punto de color del botón «Rojo» */
+  --muestra-naranja: #ffa25e;  /* punto de color del botón «Naranja» */
+}
+[data-tema="rojo"] {
+  --c-lila: #ff6b86;           /* rojo coral: combina con el azul noche sin chillar */
+  --c-lila-claro: #ffc4cf;
+  --c-lila-oscuro: #e64a67;
+  --c-sobre-lila: #2b0a13;
+}
+[data-tema="naranja"] {
+  --c-lila: #ffa25e;           /* naranja suave, como el núcleo caliente del disco */
+  --c-lila-claro: #ffd6b3;
+  --c-lila-oscuro: #e9823a;
+  --c-sobre-lila: #2b1405;
 }

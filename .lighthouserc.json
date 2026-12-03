@@ -4,7 +4,8 @@
       "staticDistDir": ".",
       "url": [
         "http://localhost/index.html",
-        "http://localhost/guia/index.html"
+        "http://localhost/guia/index.html",
+        "http://localhost/sobre-mi/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {

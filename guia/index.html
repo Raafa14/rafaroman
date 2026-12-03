@@ -8,13 +8,25 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/tokens.css?v=20261203d">
-  <link rel="stylesheet" href="../css/componentes.css?v=20261203d">
-  <link rel="stylesheet" href="../css/guia.css?v=20261203d">
-  <script type="module" src="../js/guia.js?v=20261203d"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css?v=20261203u">
+  <link rel="stylesheet" href="../css/componentes.css?v=20261203u">
+  <link rel="stylesheet" href="../css/guia.css?v=20261203u">
+  <script type="module" src="../js/guia.js?v=20261203u"></script>
 </head>
 <body>
+
+<!-- Filtro del borde de cristal de «Rafa Roman»: un filo de luz fino por dentro del contorno de cada letra.
+     El color del aro está en css/componentes.css (#letras-cristal feFlood). -->
+<svg class="filtros" aria-hidden="true" focusable="false">
+  <filter id="letras-cristal" x="-5%" y="-10%" width="110%" height="120%">
+    <feMorphology in="SourceAlpha" operator="erode" radius="0.7" result="dentro"/>
+    <feComposite in="SourceAlpha" in2="dentro" operator="out" result="filo"/>
+    <feFlood/>
+    <feComposite in2="filo" operator="in" result="luz"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="luz"/></feMerge>
+  </filter>
+</svg>
 
 <header class="guia-cabecera">
   <div class="guia-ancho">
@@ -40,7 +52,7 @@
   <section class="guia-seccion" id="portada" aria-labelledby="t-portada">
     <div class="guia-ancho guia-pila">
       <h2 id="t-portada">Portada (diseño 08)</h2>
-      <p>Maqueta funcional. Pulsa <strong>Proyectos</strong> para ver el efecto «Cruzar el horizonte». El interruptor de abajo apaga el movimiento, y entonces el cambio es un fundido corto.</p>
+      <p>Maqueta funcional. Pulsa <strong>Proyectos</strong> para ver el efecto «Cruzar el horizonte». El selector Animada / Estática de abajo apaga el movimiento, y entonces el cambio es un fundido corto.</p>
     </div>
 
     <div class="guia-ancho">
@@ -58,7 +70,7 @@
                 <span class="etiqueta" data-i18n="rol">Desarrollador web</span>
                 <span class="insignia"><span data-i18n="estudios">Cursando 2º DAW</span></span>
               </div>
-              <h1 class="resalte" data-cae>Rafa Roman</h1>
+              <h1 class="resalte" data-cae><span class="resalte__letras">Rafa Roman</span></h1>
               <p class="portada__frase" data-cae data-luz><span data-i18n="fraseInicio"></span><strong class="destacado" data-i18n="fraseDiseno">Diseño</strong><span data-i18n="fraseMedio"> webs que atraen a tus clientes como la </span><strong class="destacado" data-i18n="fraseGravedad">gravedad</strong><span data-i18n="fraseFin">.</span></p>
               <div class="portada__acciones" data-cae>
                 <a class="boton boton--primario" href="#proyectos" id="ir-proyectos"><span data-i18n="proyectos">Proyectos</span></a>
@@ -100,14 +112,19 @@
           </section>
 
           <div class="escena__barra">
-            <div class="idioma" role="group" aria-label="Idioma">
+            <div class="selector" role="group" aria-label="Idioma">
               <button type="button" data-idioma="es" aria-pressed="true"><span>ES</span></button>
               <button type="button" data-idioma="en" aria-pressed="false"><span>EN</span></button>
             </div>
-            <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
-              <span data-i18n="animacion">Animación</span>
-              <span class="interruptor__pista" aria-hidden="true"></span>
-            </button>
+            <div class="selector selector--tema" role="group" aria-label="Color de la web" data-i18n-etiqueta="tema">
+              <button type="button" data-tema-opcion="morado" aria-pressed="true" aria-label="Morado" data-i18n-etiqueta="temaMorado"><span class="muestra"></span></button>
+              <button type="button" data-tema-opcion="rojo" aria-pressed="false" aria-label="Rojo" data-i18n-etiqueta="temaRojo"><span class="muestra"></span></button>
+              <button type="button" data-tema-opcion="naranja" aria-pressed="false" aria-label="Naranja" data-i18n-etiqueta="temaNaranja"><span class="muestra"></span></button>
+            </div>
+            <div class="selector" role="group" aria-label="Animación" data-i18n-etiqueta="animacion">
+              <button type="button" data-movimiento-opcion="on" aria-pressed="true"><span data-i18n="animada">Animada</span></button>
+              <button type="button" data-movimiento-opcion="off" aria-pressed="false"><span data-i18n="estatica">Estática</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -150,7 +167,7 @@
       <h2 id="t-tipografia">Tipografía</h2>
       <p>Tres familias de Google Fonts, cada una con un papel. Los tamaños son fluidos con <code>clamp()</code>: crecen con la pantalla entre 360 y 1280 px sin saltos.</p>
       <div class="familias">
-        <div class="familia"><span class="etiqueta">Display · Unbounded 600</span><p class="familia__muestra familia__muestra--display">Rafa Roman</p><p>Titulares y nombre. Geométrica y ancha, con aire espacial. Solo en títulos.</p></div>
+        <div class="familia"><span class="etiqueta">Display · Sora 600</span><p class="familia__muestra familia__muestra--display">Rafa Roman</p><p>Titulares y nombre. Geométrica y limpia, con un aire tecnológico que no compite con el agujero. Solo en títulos.</p></div>
         <div class="familia"><span class="etiqueta">Texto · Manrope 400–700</span><p class="familia__muestra familia__muestra--texto">Diseño webs que atraen clientes.</p><p>Párrafos, botones y tarjetas. Muy legible en tamaños pequeños.</p></div>
         <div class="familia"><span class="etiqueta">Utilidad · JetBrains Mono 500</span><p class="familia__muestra familia__muestra--mono">PORTAFOLIO · 2026</p><p>Etiquetas, fechas, tecnologías. Siempre en mayúsculas con espaciado.</p></div>
       </div>
@@ -235,9 +252,9 @@
       </div>
 
       <div class="componente">
-        <div class="componente__info"><h3>Selector de idioma</h3><p>Dos botones con <code>aria-pressed</code>. El activo va relleno de lila.</p></div>
+        <div class="componente__info"><h3>Selector de idioma</h3><p>Clase <code>.selector</code>: dos botones con <code>aria-pressed</code>. El activo va relleno de lila.</p></div>
         <div class="componente__demo">
-          <div class="idioma" role="group" aria-label="Idioma (ejemplo)">
+          <div class="selector" role="group" aria-label="Idioma (ejemplo)">
             <button type="button" aria-pressed="true">ES</button>
             <button type="button" aria-pressed="false">EN</button>
           </div>
@@ -245,11 +262,12 @@
       </div>
 
       <div class="componente">
-        <div class="componente__info"><h3>Interruptor de animación</h3><p>Un <code>role="switch"</code>. Arranca según la preferencia del sistema (<code>prefers-reduced-motion</code>) y, si la persona lo cambia, se recuerda.</p></div>
+        <div class="componente__info"><h3>Web animada / estática</h3><p>El mismo selector de dos botones, para la animación. Arranca según la preferencia del sistema (<code>prefers-reduced-motion</code>) y, si la persona lo cambia, se recuerda. En «Estática» los proyectos se ven en rejilla.</p></div>
         <div class="componente__demo">
-          <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
-            <span>Animación</span><span class="interruptor__pista" aria-hidden="true"></span>
-          </button>
+          <div class="selector" role="group" aria-label="Animación (ejemplo)">
+            <button type="button" data-movimiento-opcion="on" aria-pressed="true">Animada</button>
+            <button type="button" data-movimiento-opcion="off" aria-pressed="false">Estática</button>
+          </div>
         </div>
       </div>
 
@@ -324,7 +342,7 @@
         <table class="tabla">
           <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
           <tbody>
-            <tr><td><code>--m-rapido</code></td><td>150 ms</td><td>Hover, foco, interruptores</td></tr>
+            <tr><td><code>--m-rapido</code></td><td>150 ms</td><td>Hover, foco, selectores</td></tr>
             <tr><td><code>--m-medio</code></td><td>300 ms</td><td>Aparición de elementos</td></tr>
             <tr><td><code>--m-lento</code></td><td>700 ms</td><td>Volver desde proyectos</td></tr>
             <tr><td><code>--m-viaje</code></td><td>1600 ms</td><td>Viaje completo al agujero negro</td></tr>
@@ -339,7 +357,7 @@
       </div>
       <ul class="reglas">
         <li>Si el sistema pide menos movimiento, la web arranca con la animación apagada.</li>
-        <li>El interruptor manda sobre el sistema y se recuerda entre visitas.</li>
+        <li>El selector Animada / Estática manda sobre el sistema y se recuerda entre visitas.</li>
         <li>Con la animación apagada: el disco y las estrellas quietos, y el paso a proyectos es un fundido de 0,2 s.</li>
         <li>Efecto «Órbita» con la animación apagada: halo y anillo quieto; sin onda, sin inclinación y el punto de la insignia no late.</li>
         <li>Solo se animan <code>transform</code>, <code>opacity</code> y <code>filter</code>.</li>

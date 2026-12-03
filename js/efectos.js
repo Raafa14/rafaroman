@@ -7,12 +7,13 @@
  *   desde el punto pulsado (desde el centro si se usa el teclado).
  * · Lente: las tarjetas se inclinan hacia el puntero y una luz (.lente) lo sigue.
  *   En los botones, solo la luz: se enciende al instante donde está el puntero.
+ * · Sombra (botones, tarjetas y selectores): una sombra lila que sigue al puntero, ya desde cerca.
  * Con el movimiento apagado no hay onda ni inclinación.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203d";
+import { movimientoActivo } from "./movimiento.js?v=20261203u";
 
-const PULSABLES = ".boton, .tarjeta, .idioma button, .interruptor";
+const PULSABLES = ".boton, .tarjeta, .selector button";
 const punteroFino = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 function token(nombre) {
@@ -90,11 +91,61 @@ function iniciarLente(tarjeta, inclinar = true) {
   });
 }
 
+/* Sombra de botones, tarjetas y selectores: con ratón se nota ya al acercarse (--sombra-alcance)
+   y crece hasta tenerlo encima; en táctil aparece donde toca el dedo y se va al soltar.
+   Solo se ponen variables con la posición; el aspecto está en css/componentes.css. */
+function iniciarSombra(botones) {
+  if (!botones.length) return;
+  const raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const alcance = () => (parseFloat(token("--sombra-alcance")) || 6) * raiz;
+  let pendiente = null;
+
+  const poner = (b, x, y, fuerza) => {
+    const caja = b.getBoundingClientRect();
+    if (!caja.width) return;
+    const px = x - caja.left, py = y - caja.top;
+    b.style.setProperty("--sombra-x", `${(px - caja.width / 2).toFixed(1)}px`);
+    b.style.setProperty("--sombra-y", `${(py - caja.height / 2).toFixed(1)}px`);
+    b.style.setProperty("--luz-x", `${px.toFixed(1)}px`);
+    b.style.setProperty("--luz-y", `${py.toFixed(1)}px`);
+    b.style.setProperty("--cerca", fuerza.toFixed(3));
+  };
+  const apagar = (b) => b.style.setProperty("--cerca", "0");
+
+  const seguir = (x, y) => {
+    const a = alcance();
+    botones.forEach((b) => {
+      const caja = b.getBoundingClientRect();
+      if (!caja.width) return;
+      const dx = Math.max(caja.left - x, 0, x - caja.right);
+      const dy = Math.max(caja.top - y, 0, y - caja.bottom);
+      const d = Math.hypot(dx, dy);
+      if (d > a) { if (b.style.getPropertyValue("--cerca") !== "0") apagar(b); return; }
+      poner(b, x, y, 1 - d / a);
+    });
+  };
+
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    if (pendiente) return;
+    pendiente = requestAnimationFrame(() => { pendiente = null; seguir(e.clientX, e.clientY); });
+  }, { passive: true });
+  /* el puntero sale de la ventana */
+  document.addEventListener("pointerout", (e) => { if (!e.relatedTarget) botones.forEach(apagar); });
+
+  botones.forEach((b) => {
+    b.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") poner(b, e.clientX, e.clientY, 1); });
+    b.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") poner(b, e.clientX, e.clientY, 1); });
+    ["pointerup", "pointercancel"].forEach((t) => b.addEventListener(t, (e) => { if (e.pointerType === "touch") apagar(b); }));
+  });
+}
+
 /** @param {ParentNode} [raiz] parte de la página donde activar los efectos */
 export function iniciarEfectos(raiz = document) {
   raiz.querySelectorAll(PULSABLES).forEach(iniciarOnda);
   raiz.querySelectorAll(".tarjeta").forEach((t) => iniciarLente(t));
   raiz.querySelectorAll(".boton").forEach((b) => iniciarLente(b, false));
+  iniciarSombra([...raiz.querySelectorAll(".boton, .tarjeta, .selector")]);
 }
 
 /**
