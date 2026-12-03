@@ -576,8 +576,8 @@ html:has(.dialogo[open]) { overflow: hidden; }
 }
 .portada__rol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
 .portada__texto { display: grid; gap: var(--e-5); justify-items: start; }
-.portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: -0.02em; }
-/* «Rafa Roman»: lila, con un borde de luz muy fino alrededor de cada letra (el filtro
+.portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: var(--tracking-nombre); }
+/* «Rafa Roman»: lila, con un filo de luz fino por dentro del contorno de cada letra (el filtro
    #letras-cristal del HTML, en el span). Al pasar el ratón brilla un poco (el h1). */
 .portada h1.resalte {
   color: var(--c-lila);

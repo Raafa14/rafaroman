@@ -9,23 +9,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/tokens.css?v=20261203l">
-  <link rel="stylesheet" href="../css/componentes.css?v=20261203l">
-  <link rel="stylesheet" href="../css/guia.css?v=20261203l">
-  <script type="module" src="../js/guia.js?v=20261203l"></script>
+  <link rel="stylesheet" href="../css/tokens.css?v=20261203m">
+  <link rel="stylesheet" href="../css/componentes.css?v=20261203m">
+  <link rel="stylesheet" href="../css/guia.css?v=20261203m">
+  <script type="module" src="../js/guia.js?v=20261203m"></script>
 </head>
 <body>
 
-<!-- Filtro del borde de cristal de «Rafa Roman»: un aro de luz de 1 px alrededor de cada letra.
+<!-- Filtro del borde de cristal de «Rafa Roman»: un filo de luz fino por dentro del contorno de cada letra.
      El color del aro está en css/componentes.css (#letras-cristal feFlood). -->
 <svg class="filtros" aria-hidden="true" focusable="false">
   <filter id="letras-cristal" x="-5%" y="-10%" width="110%" height="120%">
-    <feComponentTransfer in="SourceAlpha" result="solido"><feFuncA type="linear" slope="8"/></feComponentTransfer>
-    <feMorphology in="solido" operator="dilate" radius="0.75" result="grueso"/>
-    <feComposite in="grueso" in2="solido" operator="out" result="aro"/>
+    <feMorphology in="SourceAlpha" operator="erode" radius="0.7" result="dentro"/>
+    <feComposite in="SourceAlpha" in2="dentro" operator="out" result="filo"/>
     <feFlood/>
-    <feComposite in2="aro" operator="in" result="luz"/>
-    <feMerge><feMergeNode in="luz"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <feComposite in2="filo" operator="in" result="luz"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="luz"/></feMerge>
   </filter>
 </svg>
 

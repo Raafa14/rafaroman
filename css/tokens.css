@@ -121,7 +121,8 @@
   --brillo-pastilla:
     inset 0 1px 0 color-mix(in oklab, var(--c-texto) 70%, transparent),
     0 0 0.75rem color-mix(in oklab, var(--c-lila) 45%, transparent);   /* reflejo arriba y halo de esa pastilla */
-  --c-borde-letra: color-mix(in oklab, var(--c-lila-claro) 45%, transparent); /* borde de luz muy fino alrededor de cada letra del nombre */
+  --c-borde-letra: color-mix(in oklab, var(--c-texto) 55%, transparent); /* filo de luz por dentro del contorno de cada letra del nombre */
+  --tracking-nombre: -0.035em;    /* letras del nombre algo más juntas: más compacto */
   --halo-letras: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 0%, transparent)) brightness(1); /* nombre en reposo: sin brillo */
   --halo-letras-encima: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 30%, transparent)) brightness(1.05); /* al pasar el ratón: brillo sutil */
   --c-sombra-boton: var(--c-lila); /* color de la sombra: luz lila sobre el fondo oscuro */
