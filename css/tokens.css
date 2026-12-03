@@ -106,9 +106,13 @@
   --inclinacion-max: 7deg;     /* giro máximo de una tarjeta hacia el puntero */
 
   /* ── Órbita de proyectos (escritorio, con la animación encendida) ── */
-  --orbita-radio: min(36cqi, 26rem);   /* radio horizontal de la órbita de las tarjetas */
-  --orbita-aplanado: 0.3;              /* alto/ancho de la órbita: el disco se ve inclinado, como los anillos de Neptuno */
-  --orbita-ancho-tarjeta: min(17rem, 30cqi); /* ancho de una tarjeta mientras orbita */
+  --orbita-radio: 48cqi;               /* radio horizontal de la órbita (móvil: las de atrás asoman por los lados) */
+  --orbita-radio-ancho: min(36cqi, 26rem); /* el mismo radio con espacio (tablet y escritorio) */
+  --orbita-aplanado: 0.62;             /* alto/ancho de la órbita en móvil: el disco, inclinado como los anillos de Neptuno */
+  --orbita-aplanado-ancho: 0.3;        /* el mismo con espacio: más tumbado */
+  --orbita-ancho-tarjeta: 72cqi;       /* ancho de una tarjeta mientras orbita (móvil) */
+  --orbita-ancho-tarjeta-ancho: min(17rem, 30cqi); /* el mismo con espacio */
+  --orbita-pausa: 0.75;                /* móvil: parte de cada tramo en que la tarjeta de delante se queda quieta */
   --orbita-lejos: 0.72;                /* escala de una tarjeta en la parte de atrás del disco */
   --orbita-tenue: 0.55;                /* opacidad mínima de una tarjeta detrás (al apuntarla se enciende entera) */
   --orbita-nucleo: clamp(5rem, 9cqi, 8rem); /* diámetro del agujero del centro */
@@ -123,7 +127,7 @@
   --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */
   --m-giro-disco: 14s;  /* una vuelta del disco de acreción en reposo */
   --m-orbita: 2.6s;     /* una vuelta del anillo de luz de botones y tarjetas */
-  --m-orbita-proyectos: 48s; /* una vuelta de los proyectos alrededor del disco: lenta para poder leerlos */
+  --m-orbita-proyectos: 36s; /* una vuelta de los proyectos alrededor del disco: lenta para poder leerlos (en móvil, 12 s por tarjeta con 3) */
   --grosor-lengueta: 2px; /* lo fina que es la caja del formulario cuando asoma por el borde de Contacto */
   --m-escupir: 950ms;  /* el formulario sale del borde de Contacto y se asienta con un muelle */
   --m-absorber: 650ms; /* el formulario se pliega y vuelve a entrar en Contacto */
