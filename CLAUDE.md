@@ -43,7 +43,7 @@ css/tokens.css        tokens de diseño: ÚNICA fuente de color, tipo, espacio y
 css/componentes.css   base y componentes reutilizables
 css/portada.css       estilos solo de la portada
 css/guia.css          estilos solo de la guía
-js/movimiento.js      preferencia de animación (sistema + interruptor)
+js/movimiento.js      preferencia de animación (sistema + selector Animada / Estática)
 js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar el horizonte»
 js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
 js/idioma.js          textos ES/EN y selector de idioma
@@ -122,7 +122,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 ## Movimiento
 
 - Toda animación tiene versión reducida. `js/movimiento.js` pone `data-movimiento="on|off"`
-  en `<html>`: por defecto sigue a `prefers-reduced-motion`, y el interruptor de animación
+  en `<html>`: por defecto sigue a `prefers-reduced-motion`, y el selector Animada / Estática
   manda sobre el sistema y se recuerda.
 - En JS, consulta `movimientoActivo()` antes de animar; si es `false`, haz un fundido corto o nada.
 - Anima solo `transform`, `opacity` y `filter`. Duraciones y curvas desde los tokens `--m-*`
@@ -146,7 +146,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 
 1. Servir en local: `python3 -m http.server 8000` desde la raíz y abrir `http://localhost:8000/`.
 2. Revisar a 360, 768 y 1280 px de ancho: sin scroll horizontal ni textos cortados.
-3. Probar con la animación encendida y apagada (interruptor y `prefers-reduced-motion`).
+3. Probar con la animación encendida y apagada (selector Animada / Estática y `prefers-reduced-motion`).
 4. Consola del navegador sin errores.
 5. Navegar con teclado (Tab) por toda la página.
 6. Comprobar que no hay `style=`, `<style>` ni `<script>` con código en el HTML:

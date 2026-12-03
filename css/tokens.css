@@ -121,7 +121,7 @@
 
   /* ── Movimiento ────────────────────────────────────────── */
   --m-instante: 60ms;   /* lo que debe sentirse inmediato: la luz de los botones al entrar el puntero */
-  --m-rapido: 150ms;    /* hover, foco, interruptores */
+  --m-rapido: 150ms;    /* hover, foco, selectores */
   --m-medio: 300ms;     /* aparición de elementos */
   --m-lento: 700ms;     /* salida de la vista de proyectos */
   --m-viaje: 1600ms;    /* transición completa hacia el agujero negro */

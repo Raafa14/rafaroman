@@ -123,15 +123,15 @@ a:hover { color: var(--c-lila-claro); }
 
 .boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
-/* ── Selector de idioma ES / EN ───────────────────────────── */
-.idioma {
+/* ── Selector de dos opciones (idioma ES / EN, web Animada / Estática) ── */
+.selector {
   display: inline-flex;
   padding: 2px;
   border: var(--borde-fino);
   border-radius: var(--r-pastilla);
   background: color-mix(in oklab, var(--c-vacio) 60%, transparent);
 }
-.idioma button {
+.selector button {
   min-inline-size: 2.75rem;
   min-block-size: 2rem;
   border: 0;
@@ -147,51 +147,8 @@ a:hover { color: var(--c-lila-claro); }
     filter var(--m-medio) var(--ease-salida),
     scale var(--m-rapido) var(--ease-salida);
 }
-.idioma button[aria-pressed="true"] { background: var(--c-lila); color: var(--c-sobre-lila); }
-.idioma button:hover:not([aria-pressed="true"]) { color: var(--c-texto); }
-
-/* ── Interruptor de animación ─────────────────────────────── */
-.interruptor {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e-3);
-  min-block-size: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--c-texto-suave);
-  font: 500 var(--t-etiqueta) / 1 var(--f-mono);
-  letter-spacing: var(--tracking-etiqueta);
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.interruptor__pista {
-  position: relative;
-  inline-size: 2.5rem;
-  block-size: 1.375rem;
-  border-radius: var(--r-pastilla);
-  border: 1px solid var(--c-texto-suave);
-  transition:
-    background-color var(--m-rapido) var(--ease-salida),
-    border-color var(--m-rapido) var(--ease-salida),
-    filter var(--m-medio) var(--ease-salida),
-    scale var(--m-rapido) var(--ease-salida);
-}
-.interruptor__pista::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 3px;
-  inline-size: 0.875rem;
-  block-size: 0.875rem;
-  border-radius: 50%;
-  background: var(--c-texto-suave);
-  translate: 0 -50%;
-  transition: translate var(--m-rapido) var(--ease-salida), background-color var(--m-rapido) var(--ease-salida);
-}
-.interruptor[aria-checked="true"] .interruptor__pista { background: var(--c-lila); border-color: var(--c-lila); }
-.interruptor[aria-checked="true"] .interruptor__pista::after { translate: 1.125rem -50%; background: var(--c-sobre-lila); }
-.interruptor:focus-visible { border-radius: var(--r-pastilla); }
+.selector button[aria-pressed="true"] { background: var(--c-lila); color: var(--c-sobre-lila); }
+.selector button:hover:not([aria-pressed="true"]) { color: var(--c-texto); }
 
 /* ── Tarjeta de proyecto ──────────────────────────────────── */
 .rejilla-proyectos {
@@ -342,9 +299,9 @@ a.tarjeta:active { scale: 0.98; }
 .boton .onda, .tarjeta .onda { z-index: -1; }
 
 /* Controles pequeños: halo, tirón y onda, sin anillo */
-.idioma button, .interruptor { position: relative; }
-.idioma button:is(:hover, :focus-visible), .interruptor:is(:hover, :focus-visible) .interruptor__pista { filter: var(--halo-suave); }
-.idioma button:active, .interruptor:active .interruptor__pista { scale: var(--tiron); }
+.selector button { position: relative; }
+.selector button:is(:hover, :focus-visible) { filter: var(--halo-suave); }
+.selector button:active { scale: var(--tiron); }
 
 /* ── Formulario ───────────────────────────────────────────────
  * .campo: etiqueta mono encima y caja de texto debajo.
@@ -597,7 +554,7 @@ html:has(.dialogo[open]) { overflow: hidden; }
 
 /* ── Movimiento reducido ──────────────────────────────────────
  * data-movimiento="off" lo pone js/movimiento.js en <html>:
- * por defecto sigue a prefers-reduced-motion y el interruptor lo cambia.
+ * por defecto sigue a prefers-reduced-motion y el selector Animada / Estática lo cambia.
  */
 [data-movimiento="off"] *,
 [data-movimiento="off"] *::before,

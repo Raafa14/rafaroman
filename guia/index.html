@@ -40,7 +40,7 @@
   <section class="guia-seccion" id="portada" aria-labelledby="t-portada">
     <div class="guia-ancho guia-pila">
       <h2 id="t-portada">Portada (diseño 08)</h2>
-      <p>Maqueta funcional. Pulsa <strong>Proyectos</strong> para ver el efecto «Cruzar el horizonte». El interruptor de abajo apaga el movimiento, y entonces el cambio es un fundido corto.</p>
+      <p>Maqueta funcional. Pulsa <strong>Proyectos</strong> para ver el efecto «Cruzar el horizonte». El selector Animada / Estática de abajo apaga el movimiento, y entonces el cambio es un fundido corto.</p>
     </div>
 
     <div class="guia-ancho">
@@ -100,14 +100,14 @@
           </section>
 
           <div class="escena__barra">
-            <div class="idioma" role="group" aria-label="Idioma">
+            <div class="selector" role="group" aria-label="Idioma">
               <button type="button" data-idioma="es" aria-pressed="true"><span>ES</span></button>
               <button type="button" data-idioma="en" aria-pressed="false"><span>EN</span></button>
             </div>
-            <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
-              <span data-i18n="animacion">Animación</span>
-              <span class="interruptor__pista" aria-hidden="true"></span>
-            </button>
+            <div class="selector" role="group" aria-label="Animación" data-i18n-etiqueta="animacion">
+              <button type="button" data-movimiento-opcion="on" aria-pressed="true"><span data-i18n="animada">Animada</span></button>
+              <button type="button" data-movimiento-opcion="off" aria-pressed="false"><span data-i18n="estatica">Estática</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -235,9 +235,9 @@
       </div>
 
       <div class="componente">
-        <div class="componente__info"><h3>Selector de idioma</h3><p>Dos botones con <code>aria-pressed</code>. El activo va relleno de lila.</p></div>
+        <div class="componente__info"><h3>Selector de idioma</h3><p>Clase <code>.selector</code>: dos botones con <code>aria-pressed</code>. El activo va relleno de lila.</p></div>
         <div class="componente__demo">
-          <div class="idioma" role="group" aria-label="Idioma (ejemplo)">
+          <div class="selector" role="group" aria-label="Idioma (ejemplo)">
             <button type="button" aria-pressed="true">ES</button>
             <button type="button" aria-pressed="false">EN</button>
           </div>
@@ -245,11 +245,12 @@
       </div>
 
       <div class="componente">
-        <div class="componente__info"><h3>Interruptor de animación</h3><p>Un <code>role="switch"</code>. Arranca según la preferencia del sistema (<code>prefers-reduced-motion</code>) y, si la persona lo cambia, se recuerda.</p></div>
+        <div class="componente__info"><h3>Web animada / estática</h3><p>El mismo selector de dos botones, para la animación. Arranca según la preferencia del sistema (<code>prefers-reduced-motion</code>) y, si la persona lo cambia, se recuerda. En «Estática» los proyectos se ven en rejilla.</p></div>
         <div class="componente__demo">
-          <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
-            <span>Animación</span><span class="interruptor__pista" aria-hidden="true"></span>
-          </button>
+          <div class="selector" role="group" aria-label="Animación (ejemplo)">
+            <button type="button" data-movimiento-opcion="on" aria-pressed="true">Animada</button>
+            <button type="button" data-movimiento-opcion="off" aria-pressed="false">Estática</button>
+          </div>
         </div>
       </div>
 
@@ -324,7 +325,7 @@
         <table class="tabla">
           <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
           <tbody>
-            <tr><td><code>--m-rapido</code></td><td>150 ms</td><td>Hover, foco, interruptores</td></tr>
+            <tr><td><code>--m-rapido</code></td><td>150 ms</td><td>Hover, foco, selectores</td></tr>
             <tr><td><code>--m-medio</code></td><td>300 ms</td><td>Aparición de elementos</td></tr>
             <tr><td><code>--m-lento</code></td><td>700 ms</td><td>Volver desde proyectos</td></tr>
             <tr><td><code>--m-viaje</code></td><td>1600 ms</td><td>Viaje completo al agujero negro</td></tr>
@@ -339,7 +340,7 @@
       </div>
       <ul class="reglas">
         <li>Si el sistema pide menos movimiento, la web arranca con la animación apagada.</li>
-        <li>El interruptor manda sobre el sistema y se recuerda entre visitas.</li>
+        <li>El selector Animada / Estática manda sobre el sistema y se recuerda entre visitas.</li>
         <li>Con la animación apagada: el disco y las estrellas quietos, y el paso a proyectos es un fundido de 0,2 s.</li>
         <li>Efecto «Órbita» con la animación apagada: halo y anillo quieto; sin onda, sin inclinación y el punto de la insignia no late.</li>
         <li>Solo se animan <code>transform</code>, <code>opacity</code> y <code>filter</code>.</li>

@@ -97,14 +97,14 @@
     </section>
 
     <footer class="escena__barra">
-      <div class="idioma" role="group" aria-label="Idioma" data-i18n-etiqueta="idioma">
+      <div class="selector" role="group" aria-label="Idioma" data-i18n-etiqueta="idioma">
         <button type="button" data-idioma="es" aria-pressed="true"><span>ES</span></button>
         <button type="button" data-idioma="en" aria-pressed="false"><span>EN</span></button>
       </div>
-      <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor-movimiento>
-        <span data-i18n="animacion">Animación</span>
-        <span class="interruptor__pista" aria-hidden="true"></span>
-      </button>
+      <div class="selector" role="group" aria-label="Animación" data-i18n-etiqueta="animacion">
+        <button type="button" data-movimiento-opcion="on" aria-pressed="true"><span data-i18n="animada">Animada</span></button>
+        <button type="button" data-movimiento-opcion="off" aria-pressed="false"><span data-i18n="estatica">Estática</span></button>
+      </div>
     </footer>
   </div>
 </div>

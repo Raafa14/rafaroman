@@ -1,7 +1,7 @@
 /*
  * Preferencia de movimiento.
  * Por defecto sigue a prefers-reduced-motion del sistema.
- * Si la persona usa el interruptor, su elección manda y se recuerda.
+ * Si la persona usa el selector Animada / Estática, su elección manda y se recuerda.
  * Escribe <html data-movimiento="on|off"> y avisa con el evento "movimiento".
  */
 
@@ -18,8 +18,8 @@ export function movimientoActivo() {
 
 function aplicar(estado) {
   document.documentElement.dataset.movimiento = estado;
-  document.querySelectorAll("[data-interruptor-movimiento]").forEach((b) => {
-    b.setAttribute("aria-checked", String(estado === "on"));
+  document.querySelectorAll("[data-movimiento-opcion]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.movimientoOpcion === estado));
   });
   document.dispatchEvent(new CustomEvent("movimiento", { detail: { activo: estado === "on" } }));
 }
@@ -32,9 +32,9 @@ export function iniciarMovimiento() {
     if (!leerGuardado()) aplicar(e.matches ? "off" : "on");
   });
 
-  document.querySelectorAll("[data-interruptor-movimiento]").forEach((boton) => {
+  document.querySelectorAll("[data-movimiento-opcion]").forEach((boton) => {
     boton.addEventListener("click", () => {
-      const nuevo = movimientoActivo() ? "off" : "on";
+      const nuevo = boton.dataset.movimientoOpcion;
       try { localStorage.setItem(CLAVE, nuevo); } catch { /* sin almacenamiento: solo esta visita */ }
       aplicar(nuevo);
     });

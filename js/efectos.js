@@ -12,7 +12,7 @@
 
 import { movimientoActivo } from "./movimiento.js?v=20261203f";
 
-const PULSABLES = ".boton, .tarjeta, .idioma button, .interruptor";
+const PULSABLES = ".boton, .tarjeta, .selector button";
 const punteroFino = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 function token(nombre) {
