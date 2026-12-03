@@ -12,7 +12,7 @@
  * Misma interfaz que AgujeroNegro (2D): .el, .medir(), evento "acelerar".
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203p";
+import { movimientoActivo } from "./movimiento.js?v=20261203q";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 const aVec = (hex) => {
@@ -155,10 +155,19 @@ class Render {
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     this.u = Object.fromEntries(["uCentro", "uEscala", "uDist", "uTiempo", "uBlanco", "uDisco", "uClaro", "uLila"]
       .map((n) => [n, gl.getUniformLocation(prog, n)]));
+    this.prog = prog;
     gl.uniform3fv(this.u.uBlanco, [1, 0.98, 0.95]);
-    gl.uniform3fv(this.u.uDisco, aVec(leerToken("--c-disco") || "#ffd9b8"));
-    gl.uniform3fv(this.u.uClaro, aVec(leerToken("--c-lila-claro") || "#d9ccff"));
-    gl.uniform3fv(this.u.uLila, aVec(leerToken("--c-lila") || "#b49cff"));
+    this.colores();
+    /* el selector de color (js/tema.js) cambia --c-lila*: se vuelven a leer */
+    document.addEventListener("tema", () => this.colores());
+  }
+
+  colores() {
+    const { gl, u } = this;
+    gl.useProgram(this.prog);
+    gl.uniform3fv(u.uDisco, aVec(leerToken("--c-disco") || "#ffd9b8"));
+    gl.uniform3fv(u.uClaro, aVec(leerToken("--c-lila-claro") || "#d9ccff"));
+    gl.uniform3fv(u.uLila, aVec(leerToken("--c-lila") || "#b49cff"));
   }
 
   tamano(ancho, alto) {
@@ -196,6 +205,7 @@ export class AgujeroWebGL {
     this.el = elemento;
     this.lienzo = elemento.querySelector(".agujero__lienzo");
     this.render = new Render(this.lienzo);
+    document.addEventListener("tema", () => this.dibujar());   /* después de que Render lea los colores nuevos */
     this.tiempo = 0;
     this.velocidad = 1;
     this.objetivo = 1;

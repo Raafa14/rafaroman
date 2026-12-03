@@ -5,15 +5,15 @@
  * y el botón Atrás del navegador hace el viaje de vuelta.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203p";
-import { iniciarTema } from "./tema.js?v=20261203p";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203p";
-import { iniciarIdioma } from "./idioma.js?v=20261203p";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203p";
-import { iniciarContacto } from "./contacto.js?v=20261203p";
-import { iniciarEstela } from "./estela.js?v=20261203p";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203p";
-import { iniciarAnalitica } from "./analitica.js?v=20261203p";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203q";
+import { iniciarTema } from "./tema.js?v=20261203q";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203q";
+import { iniciarIdioma } from "./idioma.js?v=20261203q";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203q";
+import { iniciarContacto } from "./contacto.js?v=20261203q";
+import { iniciarEstela } from "./estela.js?v=20261203q";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203q";
+import { iniciarAnalitica } from "./analitica.js?v=20261203q";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");
@@ -85,14 +85,14 @@ document.getElementById("volver").addEventListener("click", (e) => { e.preventDe
  * Cada gesto antes del tercero se asoma un poco (las letras empiezan a caer al agujero,
  * o la órbita se cierra). Si se para un momento, todo vuelve a su sitio. */
 const GESTOS = 3;
-const OLVIDO = 1600;     /* ms sin gestos: se deshace lo asomado */
-const PAUSA = 200;       /* ms sin eventos de rueda: el siguiente es un gesto nuevo */
-const LARGO = 700;       /* ms: una rueda que no para cuenta otro gesto cada tanto */
+/* Tiempos desde los tokens (--m-olvido-gesto, --m-pausa-rueda) */
+const tiempo = (nombre, porDefecto) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nombre)) || porDefecto;
+const OLVIDO = tiempo("--m-olvido-gesto", 1600);   /* sin gestos: se deshace lo asomado */
+const PAUSA = tiempo("--m-pausa-rueda", 200);      /* sin eventos de rueda: el siguiente es un gesto nuevo */
 const DESLIZ = 50;       /* px de dedo hacia arriba para contar un gesto */
 let gestos = 0;
 let olvido = 0;
 let ultimaRueda = 0;
-let ultimoGesto = 0;
 
 const alFinal = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
 const libre = () => !viaje.ocupado() && !document.querySelector("dialog[open]");
@@ -104,7 +104,6 @@ function asomar(fraccion) {
 
 function gesto() {
   if (!libre()) return;
-  ultimoGesto = performance.now();
   clearTimeout(olvido);
   gestos += 1;
   if (gestos >= GESTOS) {
@@ -117,11 +116,13 @@ function gesto() {
   olvido = setTimeout(() => { gestos = 0; asomar(0); }, OLVIDO);
 }
 
+/* Un gesto es una racha de rueda separada por una pausa. La inercia de un trackpad
+   (o el scroll con el que se llega al final) sigue siendo la misma racha: cuenta una vez. */
 window.addEventListener("wheel", (e) => {
-  if (e.deltaY <= 0 || e.ctrlKey || !alFinal()) return;
   const ahora = performance.now();
-  if (ahora - ultimaRueda > PAUSA || ahora - ultimoGesto > LARGO) gesto();
+  const nueva = ahora - ultimaRueda > PAUSA;
   ultimaRueda = ahora;
+  if (nueva && e.deltaY > 0 && !e.ctrlKey && alFinal()) gesto();
 }, { passive: true });
 
 let dedoY = null;

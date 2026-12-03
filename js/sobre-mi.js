@@ -4,15 +4,15 @@
  * Las secciones aparecen con un fundido al entrar en pantalla (data-aparece → .aparecida).
  */
 
-import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261203p";
-import { iniciarTema } from "./tema.js?v=20261203p";
-import { Estrellas } from "./agujero-negro.js?v=20261203p";
-import { iniciarIdioma } from "./idioma.js?v=20261203p";
-import { iniciarEfectos } from "./efectos.js?v=20261203p";
-import { iniciarEstela } from "./estela.js?v=20261203p";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203p";
-import { iniciarContacto } from "./contacto.js?v=20261203p";
-import { iniciarAnalitica } from "./analitica.js?v=20261203p";
+import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261203q";
+import { iniciarTema } from "./tema.js?v=20261203q";
+import { Estrellas } from "./agujero-negro.js?v=20261203q";
+import { iniciarIdioma } from "./idioma.js?v=20261203q";
+import { iniciarEfectos } from "./efectos.js?v=20261203q";
+import { iniciarEstela } from "./estela.js?v=20261203q";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203q";
+import { iniciarContacto } from "./contacto.js?v=20261203q";
+import { iniciarAnalitica } from "./analitica.js?v=20261203q";
 
 iniciarMovimiento();
 iniciarTema();

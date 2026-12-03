@@ -112,8 +112,8 @@
   --relleno-selector: color-mix(in oklab, var(--c-espacio) 32%, transparent);         /* selectores de abajo: mismo oscuro, más traslúcido */
   --relleno-cristal-hover: color-mix(in oklab, var(--c-nebulosa-alta) 60%, transparent);
   --c-linea: color-mix(in oklab, var(--c-lila) 35%, transparent); /* línea de tiempo del currículum */
-  --punto-hito: 0.75rem;
-  --muestra-tamano: 1rem;         /* punto de color del selector de tema */          /* punto de cada hito en la línea de tiempo */
+  --punto-hito: 0.75rem;          /* punto de cada hito en la línea de tiempo */
+  --muestra-tamano: 1rem;         /* punto de color del selector de tema */
   --desenfoque-cristal: blur(12px) saturate(1.4);   /* lo que hay detrás del botón */
   --sombra-alcance: 6rem;          /* a esta distancia del botón el puntero empieza a notarse */
   --sombra-desenfoque: 1.25rem;    /* lo difusa que es la sombra */
@@ -149,6 +149,8 @@
 
   /* ── Movimiento ────────────────────────────────────────── */
   --m-instante: 60ms;   /* lo que debe sentirse inmediato: la luz de los botones al entrar el puntero */
+  --m-olvido-gesto: 1600ms;   /* scroll para viajar: sin otro gesto en este tiempo, lo asomado vuelve */
+  --m-pausa-rueda: 200ms;     /* scroll para viajar: hueco sin rueda que separa un gesto del siguiente */
   --m-rapido: 150ms;    /* hover, foco, selectores */
   --m-medio: 300ms;     /* aparición de elementos */
   --m-lento: 700ms;     /* salida de la vista de proyectos */
@@ -162,9 +164,9 @@
   --m-abrir: 650ms;    /* fundido del velo de detrás del formulario */
   --m-onda-caja: 1400ms; /* onda que cruza el formulario entero, más lenta para que se vea viajar */
   --m-estela: 450ms;   /* lo que tarda en apagarse la cola de la estela del ratón */
-  --m-onda: 700ms;
+  --m-onda: 700ms;      /* onda gravitatoria al pulsar */
   --m-onda-expansiva: 2.4s; /* aros que se abren por el fondo al colapsar el agujero */
-  --m-latido: 2.4s;     /* punto que late en la insignia de estudios */      /* onda gravitatoria al pulsar */
+  --m-latido: 2.4s;     /* punto que late en la insignia de estudios */
 
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
   --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */

@@ -124,7 +124,7 @@ a:hover { color: var(--c-lila-claro); }
 .boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
 /* Selector de color: tres botones con un punto de color sobre el cristal del selector */
-.selector--tema button { display: grid; place-items: center; min-inline-size: 2.5rem; padding-inline: var(--e-2); }
+.selector--tema button { display: grid; place-items: center; min-inline-size: 2.75rem; padding-inline: var(--e-2); }
 .muestra {
   inline-size: var(--muestra-tamano);
   aspect-ratio: 1;
@@ -171,7 +171,7 @@ a:hover { color: var(--c-lila-claro); }
 }
 .selector button {
   min-inline-size: 2.75rem;
-  min-block-size: 2.625rem;          /* con el aro, el selector mide 45 px de alto */
+  min-block-size: 2.75rem;           /* 44 px de objetivo táctil (con el aro, el selector mide 47) */
   padding-inline: var(--e-3);
   border: 0;
   border-radius: var(--r-pastilla);
