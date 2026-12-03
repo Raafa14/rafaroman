@@ -19,6 +19,11 @@ export const textos = {
     otroLado: "Al otro lado del horizonte",
     volver: "Volver a la portada",
     sobreMi: "Sobre mí",
+    verCv: "Ver mi CV",
+    cvHoja: "Hoja del currículum",
+    descargarCv: "Descarga CV en PDF",
+    cvTitulo: "Currículum de Rafael Román Nieto",
+    cvAlt: "Currículum de Rafael Román Nieto: perfil, formación, experiencia, herramientas, idiomas y fuertes.",
     smRol: "Desarrollador de Aplicaciones Web (2º DAW) · Técnico en Sistemas Microinformáticos y Redes",
     smDisponible: "Disponible para prácticas y puestos junior",
     smCarnet: "Carnet B",
@@ -124,6 +129,11 @@ export const textos = {
     otroLado: "Beyond the event horizon",
     volver: "Back to the start",
     sobreMi: "About me",
+    verCv: "View my CV",
+    cvHoja: "Résumé page",
+    descargarCv: "Download CV as PDF",
+    cvTitulo: "Rafael Román Nieto's résumé",
+    cvAlt: "Rafael Román Nieto's résumé (in Spanish): profile, education, experience, tools, languages and strengths.",
     smRol: "Web Application Developer (2nd year, DAW) · Microcomputer Systems and Networks Technician",
     smDisponible: "Available for internships and junior roles",
     smCarnet: "Driving licence (B)",
@@ -228,6 +238,10 @@ function aplicar(raiz, idioma) {
   raiz.querySelectorAll("[data-i18n-etiqueta]").forEach((el) => {
     const texto = textos[idioma][el.dataset.i18nEtiqueta];
     if (texto) el.setAttribute("aria-label", texto);
+  });
+  raiz.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const texto = textos[idioma][el.dataset.i18nAlt];
+    if (texto) el.setAttribute("alt", texto);
   });
   raiz.lang = idioma;
 }

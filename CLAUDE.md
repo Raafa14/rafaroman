@@ -38,6 +38,8 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 index.html            portada: saludo, agujero negro y proyectos
 favicon.svg           icono del sitio
 img/og-rafaroman.jpg  tarjeta al compartir el enlace (Open Graph, 2400×1260, JPG por compatibilidad con WhatsApp)
+img/cv-rafael-roman-nieto.webp  la hoja del CV que se ve en el visor de «Sobre mí»
+cv/rafael-roman-nieto-cv.pdf    el CV en PDF (A4) que se descarga; si cambia, rehaz también la imagen WebP
 sobre-mi/index.html   «Sobre mí»: presentación, currículum, herramientas, lenguajes, IA y fuertes
 guia/index.html       guía de estilos viva, con la maqueta de la portada
 css/tokens.css        tokens de diseño: ÚNICA fuente de color, tipo, espacio y movimiento
@@ -52,6 +54,7 @@ js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la g
 js/idioma.js          textos ES/EN y selector de idioma
 js/efectos.js         efecto «Órbita»: onda al pulsar, lente de las tarjetas, agujero que se agita
 js/contacto.js        diálogo del formulario de contacto y envío a Web3Forms
+js/visor-cv.js        visor del CV: sale de «Ver mi CV» con la hoja en un marco de cristal
 js/estela.js          estela de luz que deja el ratón al moverse
 js/luz-texto.js       foco de luz que alumbra las letras bajo el ratón
 js/analitica.js       carga Umami (analítica sin cookies) solo en rafaroman.com

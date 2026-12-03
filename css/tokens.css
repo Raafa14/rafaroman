@@ -64,6 +64,7 @@
   --e-margen: clamp(1rem, 0.5rem + 3vw, 3rem); /* margen lateral de página (nunca < 16px) */
   --ancho-max: 75rem;  /* 1200px */
   --ancho-dialogo: 34rem;   /* caja del formulario de contacto */
+  --ancho-visor-cv: 46rem;  /* visor del CV: una hoja A4 que se lee sin ampliar en escritorio */
   --alto-mensaje: 8rem;     /* alto inicial del campo de mensaje */
 
   /* ── Formas ────────────────────────────────────────────── */
@@ -161,6 +162,7 @@
   --grosor-lengueta: 2px; /* lo fina que es la caja del formulario cuando asoma por el borde de Contacto */
   --m-escupir: 950ms;  /* el formulario sale del borde de Contacto y se asienta con un muelle */
   --m-absorber: 650ms; /* el formulario se pliega y vuelve a entrar en Contacto */
+  --m-visor-cv: 700ms;  /* el visor del CV sale de «Ver mi CV» y vuelve a entrar en él */
   --m-abrir: 650ms;    /* fundido del velo de detrás del formulario */
   --m-onda-caja: 1400ms; /* onda que cruza el formulario entero, más lenta para que se vea viajar */
   --m-estela: 450ms;   /* lo que tarda en apagarse la cola de la estela del ratón */

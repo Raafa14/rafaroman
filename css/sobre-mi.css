@@ -68,3 +68,81 @@
 
 /* La barra inferior respeta la zona segura de los móviles sin botón */
 .escena__barra:last-child { padding-block-end: env(safe-area-inset-bottom, 0px); }
+
+/* ── Visor del CV ─────────────────────────────────────────────
+ * Un <dialog> transparente con dos piezas: arriba, fuera del borde, «Cerrar» y
+ * «Descarga CV en PDF»; debajo, el marco de cristal con la hoja del CV, que se desplaza
+ * dentro si no cabe. js/visor-cv.js lo abre saliendo del botón que se ha pulsado.
+ */
+.visor-cv {
+  inline-size: min(100% - 2 * var(--e-margen), var(--ancho-visor-cv));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2 * var(--e-margen));   /* tan alto como la hoja, sin pasar de la pantalla */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-texto);
+  overflow: visible;
+}
+.visor-cv[open] { display: flex; flex-direction: column; gap: var(--e-3); }
+.visor-cv::backdrop {
+  background: var(--c-velo);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+  opacity: 0;
+  transition:
+    opacity var(--m-abrir) var(--ease-salida),
+    display var(--m-abrir) allow-discrete,
+    overlay var(--m-abrir) allow-discrete;
+}
+.visor-cv[open]::backdrop { opacity: 1; }
+.visor-cv--cerrando::backdrop { opacity: 0; }
+@starting-style {
+  .visor-cv[open]::backdrop { opacity: 0; }
+}
+/* «Cerrar» a la izquierda y la descarga en la esquina superior derecha, por fuera del marco */
+.visor-cv__acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-2); }
+
+/* Marco de cristal: fondo traslúcido y desenfocado, con el aro de cristal de los selectores.
+   El marco no se desplaza (así el aro se queda quieto); se desplaza la hoja de dentro. */
+.visor-cv__marco {
+  position: relative;
+  isolation: isolate;
+  flex: 0 1 auto;
+  min-block-size: 0;
+  display: flex;
+  padding: var(--e-2);
+  border-radius: var(--r-tarjeta);
+  background: var(--relleno-cristal);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+}
+.visor-cv__marco::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  padding: var(--orbita-grosor);
+  border-radius: inherit;
+  background: var(--borde-cristal);
+  -webkit-mask: linear-gradient(var(--c-horizonte) 0 0) content-box, linear-gradient(var(--c-horizonte) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--c-horizonte) 0 0) content-box exclude, linear-gradient(var(--c-horizonte) 0 0);
+  pointer-events: none;
+}
+.visor-cv__desplazar {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-boton);
+  scrollbar-color: var(--c-lila) transparent;
+  scrollbar-width: thin;
+}
+.visor-cv__hoja {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+@media (min-width: 48rem) {
+  .visor-cv__marco { padding: var(--e-3); }
+}

@@ -1,18 +1,19 @@
 /*
  * Arranque de la página «Sobre mí» (sobre-mi/index.html).
- * Fondo de estrellas, idioma, animación, formulario de contacto y los efectos de siempre.
+ * Fondo de estrellas, idioma, animación, formulario de contacto, visor del CV y los efectos de siempre.
  * Las secciones aparecen con un fundido al entrar en pantalla (data-aparece → .aparecida).
  */
 
-import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261203s";
-import { iniciarTema } from "./tema.js?v=20261203s";
-import { Estrellas } from "./agujero-negro.js?v=20261203s";
-import { iniciarIdioma } from "./idioma.js?v=20261203s";
-import { iniciarEfectos } from "./efectos.js?v=20261203s";
-import { iniciarEstela } from "./estela.js?v=20261203s";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203s";
-import { iniciarContacto } from "./contacto.js?v=20261203s";
-import { iniciarAnalitica } from "./analitica.js?v=20261203s";
+import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261203t";
+import { iniciarTema } from "./tema.js?v=20261203t";
+import { Estrellas } from "./agujero-negro.js?v=20261203t";
+import { iniciarIdioma } from "./idioma.js?v=20261203t";
+import { iniciarEfectos } from "./efectos.js?v=20261203t";
+import { iniciarEstela } from "./estela.js?v=20261203t";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203t";
+import { iniciarContacto } from "./contacto.js?v=20261203t";
+import { iniciarVisorCv } from "./visor-cv.js?v=20261203t";
+import { iniciarAnalitica } from "./analitica.js?v=20261203t";
 
 iniciarMovimiento();
 iniciarTema();
@@ -23,6 +24,7 @@ iniciarEfectos();
 iniciarEstela();
 iniciarLuzTexto();
 iniciarContacto(document.querySelectorAll("[data-contacto]"), document.getElementById("contacto"));
+iniciarVisorCv(document.querySelectorAll("[data-ver-cv]"), document.getElementById("visor-cv"));
 
 /* Cada sección se asoma al entrar en pantalla. Sin IntersectionObserver o con la
    animación apagada, todo se ve desde el principio. */
