@@ -50,6 +50,7 @@ js/efectos.js         efecto «Órbita»: onda al pulsar, lente de las tarjetas,
 js/contacto.js        diálogo del formulario de contacto y envío a Web3Forms
 js/estela.js          estela de luz que deja el ratón al moverse
 js/luz-texto.js       foco de luz que alumbra las letras bajo el ratón
+js/analitica.js       carga Umami (analítica sin cookies) solo en rafaroman.com
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
 .github/workflows/calidad.yml       comprobaciones automáticas en cada PR
@@ -93,6 +94,14 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 - Lo recibe Web3Forms (https://web3forms.com) y lo reenvía al correo de Rafa. La clave va en el
   campo oculto `access_key` de `index.html`: es pública por diseño, solo permite enviar a ese correo.
 - El campo oculto `botcheck` es la trampa para bots: no lo quites.
+
+## Analítica
+
+- Umami Cloud (https://umami.is), plan Hobby gratuito: sin cookies y sin banner de consentimiento.
+- El identificador de la web va en `<meta name="umami-id">` de `index.html`. Mientras siga siendo
+  `PON-AQUI-EL-ID-DE-UMAMI`, no se carga nada.
+- `js/analitica.js` solo carga el script en rafaroman.com: local, GitHub Actions y vistas previas no cuentan.
+- Para contar un clic como evento, añade `data-umami-event="nombre"` al enlace o botón.
 
 ## Responsive
 
