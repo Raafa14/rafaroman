@@ -13,8 +13,8 @@
  * Con el movimiento desactivado, todo esto es un fundido corto.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203j";
-import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261203j";
+import { movimientoActivo } from "./movimiento.js?v=20261203k";
+import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261203k";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 /* duración de un token en ms: acepta «700ms» y «2.4s» */
@@ -641,6 +641,86 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     siguiente?.();
   }
 
+  /* ── Asomarse con el scroll ─────────────────────────────────
+   * Antes del viaje, cada gesto de scroll acerca un poco más: en la portada las letras
+   * empiezan a caer al agujero (la misma caída del viaje, a medias) y el agujero se
+   * acerca; en proyectos la órbita se va cerrando y gira más deprisa.
+   * fraccion va de 0 (nada) a 1 (justo antes de viajar). Con 0, todo vuelve a su sitio.
+   * Al viajar, ir() y volver() siguen desde donde se quedó, sin saltos. */
+  let asomo = null;       /* { caidas, zoom, t, objetivo, raf } */
+  let zoomAsomo = null;   /* el acercamiento del agujero, que dura hasta que se oculta la portada */
+  const quitarZoom = () => { zoomAsomo?.cancel(); zoomAsomo = null; };
+  const ASOMO_MAX = 0.9;  /* parte del viaje que se adelanta como mucho: las letras apenas empiezan a estirarse */
+  const ZOOM_MAX = 0.25;  /* cuánto se acerca el agujero como mucho */
+
+  function soltarAsomo() {
+    const previo = asomo;
+    asomo = null;
+    if (previo) cancelAnimationFrame(previo.raf);
+    return previo;
+  }
+
+  function asomar(fraccion) {
+    if (ocupado || portada.hidden || !movimientoActivo()) return;
+    const viaje = ms("--m-viaje", 1600);
+    if (!asomo) {
+      if (fraccion <= 0) return;
+      const c = centro(horizonte);
+      const gravedad = leerToken("--ease-gravedad");
+      const caidas = caen.map((el, i) => {
+        const p = centro(el);
+        const a = caer(el, c.x - p.x, c.y - p.y, viaje * 0.75, 150 + i * 110, gravedad);
+        a.pause();
+        a.currentTime = 0;
+        return a;
+      });
+      const zoom = agujero.animate([{ transform: "scale(1)" }, { transform: `scale(${1 + ZOOM_MAX})` }], { duration: 1000, fill: "forwards" });
+      zoom.pause();
+      zoom.currentTime = 0;
+      asomo = { caidas, zoom, t: 0, objetivo: 0, raf: 0 };
+    }
+    const tope = viaje * ASOMO_MAX;
+    asomo.objetivo = fraccion * tope;
+    acelerar(1 + fraccion * 3);
+    const paso = () => {
+      const a = asomo;
+      if (!a) return;
+      a.t += (a.objetivo - a.t) * 0.14;
+      if (Math.abs(a.objetivo - a.t) < 1) a.t = a.objetivo;
+      a.caidas.forEach((x) => { x.currentTime = a.t; });
+      a.zoom.currentTime = (a.t / tope) * 1000;
+      if (a.t === a.objetivo) {
+        a.raf = 0;
+        if (a.objetivo === 0) { a.caidas.forEach((x) => x.cancel()); a.zoom.cancel(); asomo = null; }
+        return;
+      }
+      a.raf = requestAnimationFrame(paso);
+    };
+    if (!asomo.raf) asomo.raf = requestAnimationFrame(paso);
+  }
+
+  let asomoOrbita = null;   /* { anim, valor } */
+  function soltarAsomoOrbita() {
+    if (!asomoOrbita) return;
+    asomoOrbita.anim.cancel();
+    asomoOrbita = null;
+  }
+
+  function asomarOrbita(fraccion) {
+    if (ocupado || destino.hidden || !movimientoActivo()) return;
+    const nucleo = nucleoOrbita();
+    if (!nucleo) return;
+    const orbita = nucleo.closest(".orbita");
+    const actual = parseFloat(getComputedStyle(orbita).getPropertyValue("--encoger")) || 1;
+    const valor = 1 - fraccion * 0.35;
+    asomoOrbita?.anim.cancel();
+    const anim = orbita.animate([{ "--encoger": actual }, { "--encoger": valor }],
+      { duration: ms("--m-medio", 300) * 1.5, easing: leerToken("--ease-salida"), fill: "forwards" });
+    asomoOrbita = { anim, valor };
+    orbita.getAnimations().find((a) => a.animationName === "girar-orbita")?.updatePlaybackRate(1 + fraccion * 4);
+    if (fraccion <= 0) anim.finished.then(() => { if (asomoOrbita?.anim === anim) soltarAsomoOrbita(); }, () => {});
+  }
+
   async function ir() {
     if (ocupado) return new Promise((listo) => { pendiente = () => ir().then(listo); });
     if (!destino.hidden) return;
@@ -657,19 +737,27 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       const c = centro(horizonte);
       const caja = escena.getBoundingClientRect();
 
-      /* 1 · Absorción: las estrellas y los textos caen al agujero */
+      /* 1 · Absorción: las estrellas y los textos caen al agujero.
+         Si ya se estaban metiendo por el scroll (asomar), se sigue desde ahí. */
+      const previo = soltarAsomo();
       acelerar(5);
       estrellas?.atraer(c.x - caja.left, c.y - caja.top, c.w / 2);
       const caidas = caen.map((el, i) => {
         const p = centro(el);
         return caer(el, c.x - p.x, c.y - p.y, viaje * 0.75, 150 + i * 110, gravedad);
       });
-      await espera(viaje * 0.6);
+      if (previo) {
+        caidas.forEach((a) => { a.currentTime = previo.t; });
+        previo.caidas.forEach((a) => a.cancel());
+      }
+      zoomAsomo = previo?.zoom ?? null;
+      await espera(Math.max(0, viaje * 0.6 - (previo?.t ?? 0)));
 
       if (!camara || gpuLenta) {
         await Promise.all(caidas.map((a) => a.finished));
         portada.hidden = true;
         caidas.forEach((a) => a.cancel());
+        quitarZoom();
         acelerar(1);
         destino.hidden = false;
         const nucleo = nucleoOrbita();
@@ -688,7 +776,8 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       lienzo.hidden = false;
       camara.preparar();
       agujero.classList.add("agujero--oculto");
-      const escalaAgujero = agujero.offsetWidth / 2;   /* se mide ya: luego la portada se oculta */
+      /* se mide ya (luego la portada se oculta), con el acercamiento del scroll incluido */
+      const escalaAgujero = agujero.getBoundingClientRect().width / 2;
       const reloj = await camara.recorrido({
         centro: c, escala: escalaAgujero, desde: 15, hasta: 1.55,
         duracion: viaje * 0.8, tiempo: motor?.tiempo ?? 0, giro: 7, curva: entrar,
@@ -699,6 +788,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       fijarVelo(1);
       portada.hidden = true;
       caidas.forEach((a) => a.cancel());
+      quitarZoom();
       agujero.classList.remove("agujero--oculto");
       acelerar(1);
       destino.hidden = false;
@@ -748,6 +838,7 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
       destellar(ce.x, ce.y);
       await Promise.all(fundidos.map((a) => a.finished));
     } finally {
+      quitarZoom();
       lienzo.hidden = true;
       agujero.classList.remove("agujero--oculto");
       fijarVelo(0);
@@ -820,7 +911,10 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     const marchas = [3, 8, 16].map((v, i) => setTimeout(() => giro?.updatePlaybackRate(v), i * espiral * 0.25));
     estrellas?.atraer(c.x - caja.left, c.y - caja.top, c.w / 2);
 
-    anotar(orbita.animate([{ "--encoger": 1 }, { "--encoger": 0 }], { duration: espiral, easing: gravedad, fill: "forwards" }));
+    /* si el scroll ya la estaba cerrando (asomarOrbita), se sigue desde ahí */
+    const yaCerrada = parseFloat(getComputedStyle(orbita).getPropertyValue("--encoger")) || 1;
+    anotar(orbita.animate([{ "--encoger": yaCerrada }, { "--encoger": 0 }], { duration: espiral, easing: gravedad, fill: "forwards" }));
+    soltarAsomoOrbita();
     orbita.querySelectorAll(".tarjeta").forEach((el) => anotar(el.animate([
       { transform: "scale(1)", opacity: 1, filter: "blur(0px)" },
       { transform: "scale(0.7)", opacity: 1, filter: "blur(0px)", offset: 0.5 },
@@ -961,5 +1055,5 @@ export function crearViaje({ escena, agujero, motor, portada, destino, caen, est
     }
   }
 
-  return { ir, volver };
+  return { ir, volver, asomar, asomarOrbita, ocupado: () => ocupado };
 }

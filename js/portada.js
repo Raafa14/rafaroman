@@ -5,14 +5,14 @@
  * y el botón Atrás del navegador hace el viaje de vuelta.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203j";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203j";
-import { iniciarIdioma } from "./idioma.js?v=20261203j";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203j";
-import { iniciarContacto } from "./contacto.js?v=20261203j";
-import { iniciarEstela } from "./estela.js?v=20261203j";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203j";
-import { iniciarAnalitica } from "./analitica.js?v=20261203j";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203k";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203k";
+import { iniciarIdioma } from "./idioma.js?v=20261203k";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203k";
+import { iniciarContacto } from "./contacto.js?v=20261203k";
+import { iniciarEstela } from "./estela.js?v=20261203k";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203k";
+import { iniciarAnalitica } from "./analitica.js?v=20261203k";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");
@@ -58,21 +58,81 @@ async function volverAPortada() {
   botonProyectos.focus({ preventScroll: true });
 }
 
-botonProyectos.addEventListener("click", (e) => {
-  e.preventDefault();
+function irAProyectos() {
   if (!proyectos.hidden) return;
   history.pushState({ proyectos: true }, "", "#proyectos");
   viaje.ir();
-});
+}
 
-document.getElementById("volver").addEventListener("click", (e) => {
-  e.preventDefault();
+function irAPortada() {
+  if (proyectos.hidden) return;
   if (history.state?.proyectos) {
     history.back();               /* popstate hace el viaje de vuelta */
   } else {
     history.replaceState(null, "", location.pathname + location.search);
     volverAPortada();
   }
+}
+
+botonProyectos.addEventListener("click", (e) => { e.preventDefault(); irAProyectos(); });
+document.getElementById("volver").addEventListener("click", (e) => { e.preventDefault(); irAPortada(); });
+
+/* ── Viajar con el scroll ────────────────────────────────────
+ * Tres gestos hacia abajo al final de la página (rueda, deslizar el dedo hacia arriba
+ * o ↓ / AvPág) hacen el viaje: en la portada, a proyectos; en proyectos, de vuelta.
+ * Cada gesto antes del tercero se asoma un poco (las letras empiezan a caer al agujero,
+ * o la órbita se cierra). Si se para un momento, todo vuelve a su sitio. */
+const GESTOS = 3;
+const OLVIDO = 1600;     /* ms sin gestos: se deshace lo asomado */
+const PAUSA = 200;       /* ms sin eventos de rueda: el siguiente es un gesto nuevo */
+const LARGO = 700;       /* ms: una rueda que no para cuenta otro gesto cada tanto */
+const DESLIZ = 50;       /* px de dedo hacia arriba para contar un gesto */
+let gestos = 0;
+let olvido = 0;
+let ultimaRueda = 0;
+let ultimoGesto = 0;
+
+const alFinal = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+const libre = () => !viaje.ocupado() && !document.querySelector("dialog[open]");
+
+function asomar(fraccion) {
+  if (portada.hidden) viaje.asomarOrbita(fraccion);
+  else viaje.asomar(fraccion);
+}
+
+function gesto() {
+  if (!libre()) return;
+  ultimoGesto = performance.now();
+  clearTimeout(olvido);
+  gestos += 1;
+  if (gestos >= GESTOS) {
+    gestos = 0;
+    if (portada.hidden) irAPortada();
+    else irAProyectos();
+    return;
+  }
+  asomar(gestos / GESTOS);
+  olvido = setTimeout(() => { gestos = 0; asomar(0); }, OLVIDO);
+}
+
+window.addEventListener("wheel", (e) => {
+  if (e.deltaY <= 0 || e.ctrlKey || !alFinal()) return;
+  const ahora = performance.now();
+  if (ahora - ultimaRueda > PAUSA || ahora - ultimoGesto > LARGO) gesto();
+  ultimaRueda = ahora;
+}, { passive: true });
+
+let dedoY = null;
+window.addEventListener("touchstart", (e) => { dedoY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+window.addEventListener("touchmove", (e) => {
+  if (dedoY === null || !alFinal()) return;
+  if (dedoY - e.touches[0].clientY > DESLIZ) { dedoY = null; gesto(); }
+}, { passive: true });
+
+window.addEventListener("keydown", (e) => {
+  if (!["ArrowDown", "PageDown"].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest?.("input, textarea, select, [contenteditable]") || !alFinal()) return;
+  gesto();
 });
 
 window.addEventListener("popstate", () => {
