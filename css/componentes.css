@@ -577,16 +577,16 @@ html:has(.dialogo[open]) { overflow: hidden; }
 .portada__rol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
 .portada__texto { display: grid; gap: var(--e-5); justify-items: start; }
 .portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: -0.02em; }
-/* «Rafa Roman» de cristal: cada letra lleva un borde fino de luz (el filtro #letras-cristal del HTML)
-   y un relleno lila con un reflejo, y brilla un poco sobre el fondo */
+/* «Rafa Roman»: lila, con un borde de luz muy fino alrededor de cada letra (el filtro
+   #letras-cristal del HTML, en el span). Al pasar el ratón brilla un poco (el h1). */
 .portada h1.resalte {
   color: var(--c-lila);
-  background: var(--letras-cristal);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: url(#letras-cristal) var(--halo-letras);
+  filter: var(--halo-letras);
+  transition: filter var(--m-lento) var(--ease-salida);
 }
+.portada h1.resalte:hover { filter: var(--halo-letras-encima); }
+.resalte__letras { display: inline-block; filter: url(#letras-cristal); }
+.resalte .luz-texto { --c-luz-texto: var(--c-luz-nombre); }
 .filtros { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
 #letras-cristal feFlood { flood-color: var(--c-borde-letra); }
 .portada__frase { color: var(--c-texto-suave); font-size: var(--t-subtitulo); max-inline-size: 30ch; line-height: 1.4; }

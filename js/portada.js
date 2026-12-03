@@ -5,14 +5,14 @@
  * y el botón Atrás del navegador hace el viaje de vuelta.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203h";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203h";
-import { iniciarIdioma } from "./idioma.js?v=20261203h";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203h";
-import { iniciarContacto } from "./contacto.js?v=20261203h";
-import { iniciarEstela } from "./estela.js?v=20261203h";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203h";
-import { iniciarAnalitica } from "./analitica.js?v=20261203h";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203i";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203i";
+import { iniciarIdioma } from "./idioma.js?v=20261203i";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203i";
+import { iniciarContacto } from "./contacto.js?v=20261203i";
+import { iniciarEstela } from "./estela.js?v=20261203i";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203i";
+import { iniciarAnalitica } from "./analitica.js?v=20261203i";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");

@@ -94,6 +94,7 @@
   --estela-tamano: 0.1875rem;  /* 3px: grosor de la estela en la punta; se afina hacia la cola */
   --brillo-campo: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 45%, transparent)) brightness(1.35); /* campo que toca la onda */
   --c-luz-texto: #ffffff;     /* color de las letras justo bajo el foco de luz del ratón */
+  --c-luz-nombre: var(--c-lila-claro); /* lo mismo en «Rafa Roman»: más sutil, sin llegar a blanco */
   --luz-holgura: 0.25em;      /* margen extra arriba y abajo del texto alumbrado para que no se corten las letras. Siempre en em */
   --luz-radio: 1.6em;         /* radio del foco que alumbra el texto: una o dos letras. Siempre en em (js/luz-texto.js lo multiplica por el tamaño de cada texto) */
   --ancho-campo-min: 12rem;    /* ancho mínimo de un campo antes de bajar a la línea siguiente */
@@ -120,14 +121,9 @@
   --brillo-pastilla:
     inset 0 1px 0 color-mix(in oklab, var(--c-texto) 70%, transparent),
     0 0 0.75rem color-mix(in oklab, var(--c-lila) 45%, transparent);   /* reflejo arriba y halo de esa pastilla */
-  --letras-cristal: linear-gradient(165deg,
-    color-mix(in oklab, var(--c-lila-claro) 85%, transparent) 0%,
-    color-mix(in oklab, var(--c-lila) 78%, transparent) 38%,
-    color-mix(in oklab, var(--c-texto) 75%, transparent) 47%,
-    color-mix(in oklab, var(--c-lila) 72%, transparent) 56%,
-    color-mix(in oklab, var(--c-lila-oscuro) 85%, transparent) 100%); /* relleno de «Rafa Roman»: cristal lila translúcido con un reflejo */
-  --c-borde-letra: color-mix(in oklab, var(--c-texto) 75%, transparent); /* aro de luz de cristal alrededor de cada letra del nombre */
-  --halo-letras: drop-shadow(0 0 0.6rem color-mix(in oklab, var(--c-lila) 40%, transparent)); /* brillo suave del nombre */
+  --c-borde-letra: color-mix(in oklab, var(--c-lila-claro) 45%, transparent); /* borde de luz muy fino alrededor de cada letra del nombre */
+  --halo-letras: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 0%, transparent)) brightness(1); /* nombre en reposo: sin brillo */
+  --halo-letras-encima: drop-shadow(0 0 0.5rem color-mix(in oklab, var(--c-lila) 30%, transparent)) brightness(1.05); /* al pasar el ratón: brillo sutil */
   --c-sombra-boton: var(--c-lila); /* color de la sombra: luz lila sobre el fondo oscuro */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
   --inclinacion-max: 7deg;     /* giro máximo de una tarjeta hacia el puntero */
