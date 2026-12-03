@@ -35,7 +35,7 @@
     var(--c-espacio);
 
   /* ── Tipografía ────────────────────────────────────────── */
-  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-display: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-texto: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 

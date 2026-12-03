@@ -14,7 +14,7 @@ efecto «Cruzar el horizonte» al pulsar **Proyectos**.
 
 - HTML, CSS y JavaScript sin frameworks, sin paso de compilación y sin npm.
 - JavaScript como módulos ES (`<script type="module">`).
-- Fuentes de Google Fonts: Unbounded (títulos), Manrope (texto), JetBrains Mono (etiquetas).
+- Fuentes de Google Fonts: Sora (títulos), Manrope (texto), JetBrains Mono (etiquetas).
 - Nada de librerías externas salvo que Rafa lo apruebe.
 
 ## Archivos separados (regla de Rafa)

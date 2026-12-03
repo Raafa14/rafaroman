@@ -482,7 +482,7 @@ html:has(.dialogo[open]) { overflow: hidden; }
  */
 .luz-texto {
   /* background-clip: text solo pinta dentro de la caja: las letras que asoman por encima
-     (Unbounded es alta) se quedarían sin esquinas. Este relleno agranda la caja sin mover nada. */
+     (Sora y sus acentos son altos) se quedarían sin esquinas. Este relleno agranda la caja sin mover nada. */
   padding-block: var(--luz-holgura);
   margin-block: calc(var(--luz-holgura) * -1);
   background-image: radial-gradient(circle var(--luz-radio) at var(--luz-x, -100%) var(--luz-y, -100%), var(--c-luz-texto), currentColor);
