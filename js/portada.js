@@ -5,15 +5,15 @@
  * y el botón Atrás del navegador hace el viaje de vuelta.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203o";
-import { iniciarTema } from "./tema.js?v=20261203o";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203o";
-import { iniciarIdioma } from "./idioma.js?v=20261203o";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203o";
-import { iniciarContacto } from "./contacto.js?v=20261203o";
-import { iniciarEstela } from "./estela.js?v=20261203o";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203o";
-import { iniciarAnalitica } from "./analitica.js?v=20261203o";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203p";
+import { iniciarTema } from "./tema.js?v=20261203p";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203p";
+import { iniciarIdioma } from "./idioma.js?v=20261203p";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203p";
+import { iniciarContacto } from "./contacto.js?v=20261203p";
+import { iniciarEstela } from "./estela.js?v=20261203p";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203p";
+import { iniciarAnalitica } from "./analitica.js?v=20261203p";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");

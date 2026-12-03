@@ -9,7 +9,7 @@
  * El color, el grosor y la duración salen de los tokens (--c-estela, --estela-tamano, --m-estela).
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203o";
+import { movimientoActivo } from "./movimiento.js?v=20261203p";
 
 let capa = null;
 

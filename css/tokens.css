@@ -111,7 +111,6 @@
   --relleno-cristal: color-mix(in oklab, var(--c-espacio) 55%, transparent);          /* dentro del cristal se ve el fondo, desenfocado */
   --relleno-selector: color-mix(in oklab, var(--c-espacio) 32%, transparent);         /* selectores de abajo: mismo oscuro, más traslúcido */
   --relleno-cristal-hover: color-mix(in oklab, var(--c-nebulosa-alta) 60%, transparent);
-  --relleno-panel: linear-gradient(160deg, color-mix(in oklab, var(--c-nebulosa-alta) 55%, transparent), color-mix(in oklab, var(--c-nebulosa) 45%, transparent) 60%); /* caja de un panel */
   --c-linea: color-mix(in oklab, var(--c-lila) 35%, transparent); /* línea de tiempo del currículum */
   --punto-hito: 0.75rem;
   --muestra-tamano: 1rem;         /* punto de color del selector de tema */          /* punto de cada hito en la línea de tiempo */

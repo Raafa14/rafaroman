@@ -51,7 +51,7 @@
 
 /* Paneles en rejilla: herramientas y fuertes */
 .paneles { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-.panel--fuerte h3 { color: var(--c-lila); }
+.tarjeta--fuerte h3 { color: var(--c-lila); }
 
 /* Cierre */
 .sobre-mi__cierre { display: grid; gap: var(--e-4); justify-items: start; padding-block-end: var(--e-6); }
