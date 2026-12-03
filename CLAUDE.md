@@ -37,7 +37,7 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 ```
 index.html            portada: saludo, agujero negro y proyectos
 favicon.svg           icono del sitio
-img/og-rafaroman.jpg  tarjeta al compartir el enlace (Open Graph, 1200×630, JPG por compatibilidad con WhatsApp)
+img/og-rafaroman.jpg  tarjeta al compartir el enlace (Open Graph, 2400×1260, JPG por compatibilidad con WhatsApp)
 guia/index.html       guía de estilos viva, con la maqueta de la portada
 css/tokens.css        tokens de diseño: ÚNICA fuente de color, tipo, espacio y movimiento
 css/componentes.css   base y componentes reutilizables
@@ -88,7 +88,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 3. Los textos traducibles llevan `data-i18n` y su traducción ES/EN va en `js/idioma.js`.
 4. Las imágenes, si las hay, en `img/` como WebP, con `alt`, `width` y `height`.
    La única excepción es la imagen Open Graph (`img/og-rafaroman.jpg`), en JPG: si cambia el
-   diseño de la portada, vuelve a hacerla a 1200×630 y menos de 300 KB.
+   diseño de la portada, vuelve a hacerla a 2400×1260 (doble de 1200×630, para que no salga borrosa) y menos de 300 KB.
 
 ## Formulario de contacto
 
