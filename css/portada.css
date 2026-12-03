@@ -28,6 +28,13 @@ html:not(.con-js) #proyectos:not(:target) { display: none; }
   inherits: true;
   initial-value: 0deg;
 }
+/* De 1 a 0 cuando el agujero de la órbita se traga los proyectos al volver
+   (lo anima js/agujero-negro.js con la Web Animations API) */
+@property --encoger {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 @keyframes girar-orbita { to { --vuelta: 1; } }
 
 .orbita { container: orbita / inline-size; display: grid; }
@@ -59,8 +66,8 @@ html:not(.con-js) #proyectos:not(:target) { display: none; }
   grid-area: 1 / 1;
   inline-size: var(--orbita-ancho-tarjeta);
   translate:
-    calc(cos(var(--a)) * var(--orbita-radio))
-    calc(sin(var(--a)) * var(--orbita-radio) * var(--orbita-aplanado));
+    calc(cos(var(--a)) * var(--orbita-radio) * var(--encoger))
+    calc(sin(var(--a)) * var(--orbita-radio) * var(--orbita-aplanado) * var(--encoger));
   scale: calc(var(--orbita-lejos) + (1 - var(--orbita-lejos)) * (sin(var(--a)) + 1) / 2);
   opacity: calc(var(--orbita-tenue) + (1 - var(--orbita-tenue)) * (sin(var(--a)) + 1) / 2);
   z-index: calc(10 + round(sin(var(--a)) * 9));
