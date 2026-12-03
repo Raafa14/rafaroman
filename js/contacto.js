@@ -9,9 +9,9 @@
  * El aspecto vive en css/componentes.css (.dialogo, .formulario, .campo).
  */
 
-import { textos } from "./idioma.js";
-import { movimientoActivo } from "./movimiento.js";
-import { subirEstela } from "./estela.js";
+import { textos } from "./idioma.js?v=20261203b";
+import { movimientoActivo } from "./movimiento.js?v=20261203b";
+import { subirEstela } from "./estela.js?v=20261203b";
 
 function token(nombre) {
   return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();

@@ -7,14 +7,22 @@
  * JS solo pone la clase .luz-texto y la posición del foco (--luz-x, --luz-y) en cada texto
  * cercano; el aspecto (color de la luz, radio del foco) vive en css/componentes.css y en
  * los tokens. El foco persigue al puntero con un pequeño retraso; con la animación apagada
- * va pegado. Se salta los textos con otros elementos dentro (para no cambiarles el color)
- * y los de las tarjetas, que ya tienen su propia lente de luz.
+ * va pegado. Alumbra todos los textos de la página: si un texto tiene trozos dentro
+ * (palabras destacadas, enlaces), se alumbra entero desde fuera.
  */
 
-import { movimientoActivo } from "./movimiento.js";
+import { movimientoActivo } from "./movimiento.js?v=20261203b";
 
-const TEXTOS = "h1, h2, h3, h4, p, label, .etiqueta";
+/* Nunca se alumbra lo que no se ve como texto (dibujos, campos, lo decorativo) ni el texto
+   oscuro del botón relleno: la luz blanca lo borraría; ahí alumbra su lente. */
+const SIN_LUZ = "svg, script, style, noscript, textarea, select, option, [aria-hidden=\"true\"], .boton--primario";
 const SEGUIR = 0.2;   /* qué parte del camino hacia el puntero recorre el foco en cada fotograma */
+
+/* Con fondo propio, background-clip: text se lo comería: esos textos van en un <span>. */
+function tieneFondo(el) {
+  const estilo = getComputedStyle(el);
+  return estilo.backgroundImage !== "none" || !/^(transparent|rgba\(.*,\s*0\))$/.test(estilo.backgroundColor);
+}
 
 function token(nombre) {
   return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
@@ -34,14 +42,27 @@ export function iniciarLuzTexto() {
   let medidoEn = 0;
   const CADUCA = 400;          /* ms: las animaciones (viaje, formulario) mueven cosas, así que se vuelve a medir de vez en cuando */
 
-  /* Textos que pueden alumbrarse. Con un diálogo abierto, solo los de dentro:
-     lo de detrás está tapado por el velo. data-luz admite un texto con trozos
-     dentro (como la frase con palabras destacadas): se alumbra entero. */
+  /* Textos que pueden alumbrarse: todo elemento con letras propias (títulos, párrafos,
+     etiquetas, enlaces, el texto de los botones, las tarjetas, el formulario...).
+     Si un texto está dentro de otro que ya se alumbra, lo alumbra el de fuera (las letras
+     de dentro heredan su luz). Lo que tiene fondo propio (botones, pastillas) no:
+     su texto va en un <span> propio, que sí se alumbra.
+     Con un diálogo abierto, solo los de dentro: lo de detrás está tapado por el velo. */
   function candidatos() {
-    const abierto = document.querySelector("dialog[open]");
-    return [...(abierto || document).querySelectorAll(TEXTOS)].filter(
-      (el) => (el.childElementCount === 0 || el.hasAttribute("data-luz")) && !el.closest("a, button, .tarjeta"),
-    );
+    const raiz = document.querySelector("dialog[open]") || document.body;
+    const vistos = new Set();
+    const paseo = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    for (let n = paseo.nextNode(); n; n = paseo.nextNode()) {
+      /* data-luz: un texto hecho de trozos (la frase) se alumbra entero desde fuera */
+      const el = n.parentElement?.closest("[data-luz]") || n.parentElement;
+      if (el && !vistos.has(el) && !el.closest(SIN_LUZ) && (encendidos.has(el) || !tieneFondo(el))) vistos.add(el);
+    }
+    return [...vistos].filter((el) => {
+      for (let p = el.parentElement; p && p !== raiz; p = p.parentElement) if (vistos.has(p)) return false;
+      return true;
+    });
   }
 
   /* Todas las lecturas juntas (sin escribir nada entre medias), para no forzar al

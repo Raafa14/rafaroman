@@ -234,6 +234,7 @@ a:hover { color: var(--c-lila-claro); }
  * · Tirón: al pulsar, el elemento se encoge un poco, como atraído hacia dentro.
  * · Onda gravitatoria: un aro sale desde el punto pulsado (.onda, la crea js/efectos.js).
  * · Lente (tarjetas): se inclinan hacia el puntero y una luz lo sigue (.lente).
+ *   En botones, solo la luz, más pequeña, encendida al instante donde está el puntero.
  * Con el movimiento apagado no gira el anillo, no hay onda ni inclinación; el halo se queda.
  */
 .boton, .tarjeta {
@@ -306,6 +307,14 @@ a.tarjeta:active { scale: 0.98; }
   transition: opacity var(--m-medio) var(--ease-salida);
 }
 .tarjeta:hover .lente { opacity: 1; }
+/* En botones: una luz más pequeña que se enciende al instante y sigue al puntero */
+.boton .lente {
+  inline-size: var(--lente-boton);
+  margin: calc(var(--lente-boton) / -2);
+  background: radial-gradient(closest-side, var(--luz-lente-boton), transparent);
+  transition-duration: var(--m-instante);
+}
+.boton:hover .lente { opacity: 1; }
 
 /* Onda gravitatoria: aro que se expande desde el punto pulsado */
 .onda {
