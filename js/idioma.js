@@ -8,7 +8,12 @@ export const textos = {
     rol: "Desarrollador web",
     estudios: "Cursando 2º DAW",
     automatizacion: "Automatización con IA",
-    frase: "Hago webs para negocios reales y automatizo procesos con IA.",
+    /* La frase va en trozos para destacar «Diseño» y «gravedad» (y su traducción). */
+    fraseInicio: "",
+    fraseDiseno: "Diseño",
+    fraseMedio: " webs que atraen a tus clientes como la ",
+    fraseGravedad: "gravedad",
+    fraseFin: ".",
     proyectos: "Proyectos",
     contacto: "Contacto",
     otroLado: "Al otro lado del horizonte",
@@ -38,7 +43,11 @@ export const textos = {
     rol: "Web developer",
     estudios: "Studying Web App Dev · 2nd year",
     automatizacion: "AI automation",
-    frase: "I build websites for real businesses and automate processes with AI.",
+    fraseInicio: "I ",
+    fraseDiseno: "design",
+    fraseMedio: " websites that pull in customers like ",
+    fraseGravedad: "gravity",
+    fraseFin: ".",
     proyectos: "Projects",
     contacto: "Contact",
     otroLado: "Beyond the event horizon",
@@ -72,7 +81,7 @@ function aplicar(raiz, idioma) {
   raiz.querySelectorAll("[data-idioma]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.idioma === idioma)));
   raiz.querySelectorAll("[data-i18n]").forEach((el) => {
     const texto = textos[idioma][el.dataset.i18n];
-    if (texto) el.textContent = texto;
+    if (texto !== undefined) el.textContent = texto;
   });
   raiz.querySelectorAll("[data-i18n-etiqueta]").forEach((el) => {
     const texto = textos[idioma][el.dataset.i18nEtiqueta];
