@@ -6,10 +6,11 @@
  * · Onda gravitatoria: al pulsar un botón, tarjeta o control, sale un aro (.onda)
  *   desde el punto pulsado (desde el centro si se usa el teclado).
  * · Lente: las tarjetas se inclinan hacia el puntero y una luz (.lente) lo sigue.
+ *   En los botones, solo la luz: se enciende al instante donde está el puntero.
  * Con el movimiento apagado no hay onda ni inclinación.
  */
 
-import { movimientoActivo } from "./movimiento.js";
+import { movimientoActivo } from "./movimiento.js?v=20261203c";
 
 const PULSABLES = ".boton, .tarjeta, .idioma button, .interruptor";
 const punteroFino = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -58,26 +59,31 @@ function iniciarOnda(el) {
   });
 }
 
-function iniciarLente(tarjeta) {
+/* En botones la lente es solo luz (sin inclinación): se enciende al instante justo
+   donde está el puntero y lo sigue, como la luz de las letras. */
+function iniciarLente(tarjeta, inclinar = true) {
   const lente = document.createElement("span");
   lente.className = "lente";
   lente.setAttribute("aria-hidden", "true");
   tarjeta.prepend(lente);
 
-  tarjeta.addEventListener("pointermove", (e) => {
+  const mover = (e) => {
     if (!punteroFino.matches) return;
     const caja = tarjeta.getBoundingClientRect();
     const x = e.clientX - caja.left;
     const y = e.clientY - caja.top;
     tarjeta.style.setProperty("--luz-x", `${x}px`);
     tarjeta.style.setProperty("--luz-y", `${y}px`);
-    if (!movimientoActivo()) return;
+    if (!inclinar || !movimientoActivo()) return;
     const max = parseFloat(token("--inclinacion-max")) || 7;
     const px = x / caja.width - 0.5;
     const py = y / caja.height - 0.5;
     tarjeta.style.setProperty("--inclinar-x", `${(-py * max).toFixed(2)}deg`);
     tarjeta.style.setProperty("--inclinar-y", `${(px * max).toFixed(2)}deg`);
-  });
+  };
+  /* pointerover llega antes que el primer pointermove: así la luz nace ya en su sitio */
+  tarjeta.addEventListener("pointerover", mover);
+  tarjeta.addEventListener("pointermove", mover);
   tarjeta.addEventListener("pointerleave", () => {
     tarjeta.style.removeProperty("--inclinar-x");
     tarjeta.style.removeProperty("--inclinar-y");
@@ -87,7 +93,8 @@ function iniciarLente(tarjeta) {
 /** @param {ParentNode} [raiz] parte de la página donde activar los efectos */
 export function iniciarEfectos(raiz = document) {
   raiz.querySelectorAll(PULSABLES).forEach(iniciarOnda);
-  raiz.querySelectorAll(".tarjeta").forEach(iniciarLente);
+  raiz.querySelectorAll(".tarjeta").forEach((t) => iniciarLente(t));
+  raiz.querySelectorAll(".boton").forEach((b) => iniciarLente(b, false));
 }
 
 /**

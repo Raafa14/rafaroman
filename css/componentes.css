@@ -105,8 +105,8 @@ a:hover { color: var(--c-lila-claro); }
 }
 
 .boton--primario {
-  --orbita-borde: var(--c-lila);
-  --orbita-relleno: var(--c-lila);
+  --orbita-borde: var(--c-lila-oscuro);
+  --orbita-relleno: var(--c-lila-oscuro);
   --orbita-relleno-hover: var(--c-lila-claro);
   --onda-color: var(--c-sobre-lila);
   color: var(--c-sobre-lila);
@@ -234,6 +234,7 @@ a:hover { color: var(--c-lila-claro); }
  * · Tirón: al pulsar, el elemento se encoge un poco, como atraído hacia dentro.
  * · Onda gravitatoria: un aro sale desde el punto pulsado (.onda, la crea js/efectos.js).
  * · Lente (tarjetas): se inclinan hacia el puntero y una luz lo sigue (.lente).
+ *   En botones, solo la luz, más pequeña, encendida al instante donde está el puntero.
  * Con el movimiento apagado no gira el anillo, no hay onda ni inclinación; el halo se queda.
  */
 .boton, .tarjeta {
@@ -270,6 +271,12 @@ a:hover { color: var(--c-lila-claro); }
   background: var(--orbita-relleno);
 }
 .boton:is(:hover, :focus-visible)::after { background: var(--orbita-relleno-hover); }
+/* Con ratón, el borde del botón se enciende solo donde está el puntero (--luz-x/--luz-y,
+   de js/efectos.js), sin halo ni anillo alrededor. Con teclado se queda la órbita entera. */
+.boton:hover:not(:focus-visible) {
+  background: radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
+    var(--c-lila-claro), color-mix(in oklab, var(--orbita-borde) 30%, var(--c-espacio)));
+}
 
 :is(.boton, .tarjeta):is(:hover, :focus-visible) {
   /* el borde se apaga para que destaquen las dos estelas del anillo */
@@ -277,6 +284,8 @@ a:hover { color: var(--c-lila-claro); }
   filter: var(--halo);
 }
 :is(.boton, .tarjeta):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
+.boton:hover:not(:focus-visible) { filter: none; }
+.boton:hover:not(:focus-visible)::before { opacity: 0; }
 .boton:active { scale: var(--tiron); }
 .tarjeta:is(:hover, :focus-visible) { translate: 0 -3px; }
 a.tarjeta:active { scale: 0.98; }
@@ -306,6 +315,14 @@ a.tarjeta:active { scale: 0.98; }
   transition: opacity var(--m-medio) var(--ease-salida);
 }
 .tarjeta:hover .lente { opacity: 1; }
+/* En botones: una luz más pequeña que se enciende al instante y sigue al puntero */
+.boton .lente {
+  inline-size: var(--lente-boton);
+  margin: calc(var(--lente-boton) / -2);
+  background: radial-gradient(closest-side, var(--luz-lente-boton), transparent);
+  transition-duration: var(--m-instante);
+}
+.boton:hover .lente { opacity: 1; }
 
 /* Onda gravitatoria: aro que se expande desde el punto pulsado */
 .onda {
@@ -443,8 +460,9 @@ html:has(.dialogo[open]) { overflow: hidden; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* Las palabras destacadas conservan su lila cuando el texto que las rodea se alumbra. */
-.luz-texto .destacado { -webkit-text-fill-color: currentColor; }
+/* Las palabras destacadas llevan su propia luz (js/luz-texto.js); mientras no la tengan,
+   conservan su lila aunque el texto que las rodea esté alumbrado. */
+.luz-texto .destacado:not(.luz-texto) { -webkit-text-fill-color: currentColor; }
 
 /* ── Estela del ratón ─────────────────────────────────────────
  * Capa a pantalla completa en la capa superior (popover manual, js/estela.js),

@@ -21,8 +21,11 @@ if grep -rn '100vh' css/ ; then
   fallo "Se usa 100vh: usa svh o dvh."
 fi
 
-# 4. La misma versión ?v= en todos los recursos de todas las páginas
-versiones=$(grep -rhoE '\?v=[0-9A-Za-z-]+' --include=*.html . | sort -u)
+# 4. La misma versión ?v= en todos los recursos de todas las páginas y en los import de JS
+versiones=$(grep -rhoE '\?v=[0-9A-Za-z-]+' --include=*.html --include=*.js . | sort -u)
+if grep -nE 'from "\./[^"?]+\.js"' js/*.js; then
+  fallo "Hay import sin ?v= (el navegador guardaría el módulo viejo en caché)."
+fi
 if [ -z "$versiones" ] || [ "$(printf '%s\n' "$versiones" | wc -l)" -ne 1 ]; then
   fallo "Los recursos llevan versiones ?v= distintas: $(echo $versiones)"
 fi

@@ -22,6 +22,7 @@
   --c-velo: color-mix(in oklab, var(--c-vacio) 40%, transparent); /* velo suave detrás de un diálogo: la portada se sigue viendo */
   --c-lila: #b49cff;         /* acento principal: botón primario, "Rafa Roman" */
   --c-lila-claro: #d9ccff;   /* hover, brillos, anillo de foco */
+  --c-lila-oscuro: #8d72e8;  /* botón relleno en reposo: al pasar el ratón se aclara (texto encima 4,9:1) */
   --c-texto: #efeaff;        /* texto principal (16:1 sobre espacio) */
   --c-texto-suave: #aaa3d6;  /* texto secundario (8:1 sobre espacio) */
   --c-sobre-lila: #160f3d;   /* texto encima del lila (7.8:1) */
@@ -97,11 +98,15 @@
   --luz-radio: 1.6em;         /* radio del foco que alumbra el texto: una o dos letras. Siempre en em (js/luz-texto.js lo multiplica por el tamaño de cada texto) */
   --ancho-campo-min: 12rem;    /* ancho mínimo de un campo antes de bajar a la línea siguiente */
   --luz-lente: color-mix(in oklab, var(--c-lila) 22%, transparent);  /* luz que sigue al puntero en las tarjetas */
+  --luz-lente-boton: color-mix(in oklab, var(--c-luz-texto) 30%, transparent);  /* luz que sigue al puntero dentro de los botones */
+  --lente-boton: 7rem;         /* tamaño de esa luz en los botones */
+  --borde-luz-radio: 3.5rem;   /* trozo de borde del botón que enciende el puntero */
   --orbita-grosor: 1.5px;      /* grosor del borde por donde asoma el anillo */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
   --inclinacion-max: 7deg;     /* giro máximo de una tarjeta hacia el puntero */
 
   /* ── Movimiento ────────────────────────────────────────── */
+  --m-instante: 60ms;   /* lo que debe sentirse inmediato: la luz de los botones al entrar el puntero */
   --m-rapido: 150ms;    /* hover, foco, interruptores */
   --m-medio: 300ms;     /* aparición de elementos */
   --m-lento: 700ms;     /* salida de la vista de proyectos */

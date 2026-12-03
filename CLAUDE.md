@@ -196,6 +196,7 @@ GitHub Pages sirve la rama `main` desde la raíz. Todas las rutas son relativas
 (`css/...`, `../css/...`) para que funcionen en `https://<usuario>.github.io/rafaroman/`.
 GitHub Pages guarda los archivos en caché unos 10 minutos. Para que nadie vea el HTML nuevo
 con el CSS viejo, los `<link>` y `<script>` de cada página llevan `?v=AAAAMMDD`: cuando
-cambies un CSS o JS, actualiza ese número en `index.html` y `guia/index.html`.
+cambies un CSS o JS, actualiza ese número en `index.html`, `guia/index.html` y en todos los
+`import ... from "./x.js?v=..."` de `js/` (sin él, el navegador sigue usando los módulos viejos).
 El dominio propio es `rafaroman.com`, definido en el archivo `CNAME` de la raíz:
 no lo borres ni lo cambies.
