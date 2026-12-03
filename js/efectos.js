@@ -10,7 +10,7 @@
  * Con el movimiento apagado no hay onda ni inclinación.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203d";
+import { movimientoActivo } from "./movimiento.js?v=20261203e";
 
 const PULSABLES = ".boton, .tarjeta, .idioma button, .interruptor";
 const punteroFino = window.matchMedia("(hover: hover) and (pointer: fine)");

@@ -8,3 +8,99 @@ html:not(.con-js) #proyectos:not(:target) { display: none; }
 
 /* La barra inferior respeta la zona segura de los móviles sin botón */
 .escena__barra:last-child { padding-block-end: env(safe-area-inset-bottom, 0px); }
+
+/* ── Órbita de proyectos ──────────────────────────────────────
+ * Las tarjetas giran alrededor de un agujero negro pequeño, sobre un disco
+ * inclinado como los anillos de Neptuno. Solo con espacio (contenedor ancho)
+ * y con la animación encendida; si no, la rejilla normal.
+ * --giro avanza con una animación CSS y cada tarjeta calcula su sitio con
+ * cos()/sin(): las de delante, grandes y por encima del agujero; las de atrás,
+ * pequeñas, tenues y por detrás. Al apuntar o enfocar una tarjeta, todo se para.
+ */
+@property --giro {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@keyframes girar-orbita { to { --giro: 1turn; } }
+
+.orbita { container: orbita / inline-size; display: grid; }
+.orbita > * { grid-area: 1 / 1; }
+.orbita__disco, .orbita__nucleo { display: none; place-self: center; pointer-events: none; }
+
+/* El contenedor no puede consultarse a sí mismo: el giro va en .orbita
+   y todo lo que depende del ancho, en sus hijos */
+[data-movimiento="on"] .orbita {
+  isolation: isolate;
+  animation: girar-orbita var(--m-orbita-proyectos) linear infinite;
+}
+[data-movimiento="on"] .orbita:has(.tarjeta:is(:hover, :focus-visible)) { animation-play-state: paused; }
+
+@container orbita (min-width: 42rem) {
+  [data-movimiento="on"] .orbita .rejilla-proyectos {
+    grid-template-columns: auto;
+    place-items: center;
+    padding-block: calc(var(--orbita-radio) * var(--orbita-aplanado) + var(--e-5));
+  }
+  [data-movimiento="on"] .orbita .tarjeta {
+    --a: calc(var(--giro) + 90deg + var(--i, 0) * 1turn / var(--n, 1));
+    grid-area: 1 / 1;
+    inline-size: var(--orbita-ancho-tarjeta);
+    translate:
+      calc(cos(var(--a)) * var(--orbita-radio))
+      calc(sin(var(--a)) * var(--orbita-radio) * var(--orbita-aplanado));
+    scale: calc(var(--orbita-lejos) + (1 - var(--orbita-lejos)) * (sin(var(--a)) + 1) / 2);
+    opacity: calc(var(--orbita-tenue) + (1 - var(--orbita-tenue)) * (sin(var(--a)) + 1) / 2);
+    z-index: calc(10 + round(sin(var(--a)) * 9));
+    /* el sitio cambia en cada fotograma: sin transición en translate ni scale */
+    transition: filter var(--m-medio) var(--ease-salida), transform var(--m-medio) var(--ease-salida);
+  }
+  [data-movimiento="on"] .orbita .tarjeta:is(:hover, :focus-visible) { opacity: 1; z-index: 30; }
+  [data-movimiento="on"] :is(.orbita__disco, .orbita__nucleo) { display: block; }
+
+  /* Disco: anillos finos, como los de Neptuno vistos inclinados, con dos estelas
+     de luz que giran con las tarjetas. Un disco entero va detrás de todo; la copia
+     de delante solo cubre el agujero, para que el anillo pase por delante de él. */
+  .orbita__disco {
+    inline-size: calc(var(--orbita-radio) * 2.5);
+    aspect-ratio: calc(1 / var(--orbita-aplanado));
+    border-radius: 50%;
+    background:
+      conic-gradient(from var(--giro), transparent 0 8%, var(--c-lila-claro) 22%, transparent 40% 58%, var(--c-lila-claro) 72%, transparent 90%),
+      var(--c-disco-orbita);
+    mask: radial-gradient(closest-side,
+      transparent 40%, var(--c-horizonte) 44% 52%, transparent 55%,
+      var(--c-disco-orbita-tenue) 58% 70%, transparent 72%,
+      var(--c-horizonte) 76% 80%, transparent 83%,
+      var(--c-disco-orbita) 88% 90%, transparent 93%);
+  }
+  .orbita__disco--detras { z-index: 1; }
+  .orbita__disco--delante {
+    z-index: 10;
+    clip-path: inset(50% calc(50% - var(--orbita-nucleo) / 2) calc(50% - var(--orbita-nucleo) / 2) round 0 0 50% 50%);
+  }
+  .orbita__nucleo {
+    z-index: 9;
+    inline-size: var(--orbita-nucleo);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--c-horizonte) 78%, var(--c-lila-claro) 86%, transparent 100%);
+    filter: var(--halo);
+  }
+}
+
+/* Sitio de cada tarjeta en la órbita (hasta 8) y cuántas hay */
+.rejilla-proyectos > :nth-child(2) { --i: 1; }
+.rejilla-proyectos > :nth-child(3) { --i: 2; }
+.rejilla-proyectos > :nth-child(4) { --i: 3; }
+.rejilla-proyectos > :nth-child(5) { --i: 4; }
+.rejilla-proyectos > :nth-child(6) { --i: 5; }
+.rejilla-proyectos > :nth-child(7) { --i: 6; }
+.rejilla-proyectos > :nth-child(8) { --i: 7; }
+.rejilla-proyectos:has(> :last-child:nth-child(2)) { --n: 2; }
+.rejilla-proyectos:has(> :last-child:nth-child(3)) { --n: 3; }
+.rejilla-proyectos:has(> :last-child:nth-child(4)) { --n: 4; }
+.rejilla-proyectos:has(> :last-child:nth-child(5)) { --n: 5; }
+.rejilla-proyectos:has(> :last-child:nth-child(6)) { --n: 6; }
+.rejilla-proyectos:has(> :last-child:nth-child(7)) { --n: 7; }
+.rejilla-proyectos:has(> :last-child:nth-child(8)) { --n: 8; }
