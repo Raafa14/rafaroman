@@ -48,7 +48,7 @@ css/portada.css       estilos solo de la portada
 css/guia.css          estilos solo de la guía
 css/sobre-mi.css      estilos solo de «Sobre mí»
 js/movimiento.js      preferencia de animación (sistema + selector Animada / Estática)
-js/tema.js            color de la web: morado (principal), rojo o naranja; al recargar, morado
+js/tema.js            color de la web: morado (principal), rojo o naranja; se mantiene entre páginas, al recargar, morado
 js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar el horizonte»
 js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
 js/idioma.js          textos ES/EN y selector de idioma
@@ -78,7 +78,8 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
   Si falta un valor, añade un token nuevo con un comentario de uso.
 - Un solo acento: lila (`--c-lila`). `--c-disco` solo se usa dentro del agujero negro.
   El selector de color (`js/tema.js`) cambia ese acento a rojo o naranja con `<html data-tema>`;
-  usa siempre los tokens `--c-lila*` y el cambio llega solo. No se recuerda: al cargar, morado.
+  usa siempre los tokens `--c-lila*` y el cambio llega solo. Se mantiene al pasar a otra página
+  de la web (sessionStorage); al recargar, morado.
 - Un botón relleno (primario) por pantalla como mucho.
 - Nombres de clases, variables y funciones en español, en minúsculas y con guiones
   (`.tarjeta__pila`, `--c-texto-suave`, `crearViaje`).
