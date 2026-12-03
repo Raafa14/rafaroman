@@ -7,11 +7,11 @@
  *   desde el punto pulsado (desde el centro si se usa el teclado).
  * · Lente: las tarjetas se inclinan hacia el puntero y una luz (.lente) lo sigue.
  *   En los botones, solo la luz: se enciende al instante donde está el puntero.
- * · Sombra (botones de borde): una sombra lila que sigue al puntero, ya desde cerca.
+ * · Sombra (botones, tarjetas y selectores): una sombra lila que sigue al puntero, ya desde cerca.
  * Con el movimiento apagado no hay onda ni inclinación.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203g";
+import { movimientoActivo } from "./movimiento.js?v=20261203h";
 
 const PULSABLES = ".boton, .tarjeta, .selector button";
 const punteroFino = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -91,7 +91,7 @@ function iniciarLente(tarjeta, inclinar = true) {
   });
 }
 
-/* Sombra de los botones de borde: con ratón se nota ya al acercarse (--sombra-alcance)
+/* Sombra de botones, tarjetas y selectores: con ratón se nota ya al acercarse (--sombra-alcance)
    y crece hasta tenerlo encima; en táctil aparece donde toca el dedo y se va al soltar.
    Solo se ponen variables con la posición; el aspecto está en css/componentes.css. */
 function iniciarSombra(botones) {
@@ -145,7 +145,7 @@ export function iniciarEfectos(raiz = document) {
   raiz.querySelectorAll(PULSABLES).forEach(iniciarOnda);
   raiz.querySelectorAll(".tarjeta").forEach((t) => iniciarLente(t));
   raiz.querySelectorAll(".boton").forEach((b) => iniciarLente(b, false));
-  iniciarSombra([...raiz.querySelectorAll(".boton--borde")]);
+  iniciarSombra([...raiz.querySelectorAll(".boton, .tarjeta, .selector")]);
 }
 
 /**

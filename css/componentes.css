@@ -121,41 +121,41 @@ a:hover { color: var(--c-lila-claro); }
 }
 .boton--borde:hover { color: var(--c-texto); }
 
-/* Borde de cristal (glassmorphism) y sombra que sigue al puntero.
-   js/efectos.js pone --cerca (0 lejos, 1 encima) y --sombra-x/--sombra-y (distancia
-   del puntero al centro del botón) cuando el puntero se acerca o, en táctil, al tocar.
-   El borde se enciende por el lado del puntero (--luz-x/--luz-y). */
-.boton--borde {
-  --orbita-relleno: var(--relleno-cristal);
-  --orbita-relleno-hover: var(--relleno-cristal-hover);
-  backdrop-filter: var(--desenfoque-cristal);
-  -webkit-backdrop-filter: var(--desenfoque-cristal);
-  --sombra: drop-shadow(
-    calc(var(--sombra-x, 0px) * 0.25) calc(var(--sombra-y, 0px) * 0.25) var(--sombra-desenfoque)
-    color-mix(in oklab, var(--c-sombra-boton) calc(var(--cerca, 0) * var(--sombra-fuerza)), transparent));
-  filter: var(--sombra);
-}
-.boton.boton--borde:not(:focus-visible) {
-  background:
-    radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
-      color-mix(in oklab, var(--c-lila-claro) calc(var(--cerca, 0) * 100%), transparent), transparent),
-    var(--borde-cristal);
-}
-.boton--borde:focus-visible { filter: var(--halo) var(--sombra); }
-
 .boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
 /* ── Selector de dos opciones (idioma ES / EN, web Animada / Estática) ── */
 .selector {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
-  padding: 2px;
-  border: var(--borde-fino);
+  gap: 2px;
+  padding: 3px;
   border-radius: var(--r-pastilla);
-  background: color-mix(in oklab, var(--c-vacio) 60%, transparent);
+  background: var(--relleno-cristal);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+}
+/* borde de cristal: el reflejo se recorta a un aro fino (--orbita-grosor) */
+.selector::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  padding: var(--orbita-grosor);
+  border-radius: inherit;
+  background:
+    radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
+      color-mix(in oklab, var(--c-lila-claro) calc(var(--cerca, 0) * var(--luz-borde)), transparent), transparent),
+    var(--borde-cristal);
+  -webkit-mask: linear-gradient(var(--c-horizonte) 0 0) content-box, linear-gradient(var(--c-horizonte) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--c-horizonte) 0 0) content-box exclude, linear-gradient(var(--c-horizonte) 0 0);
+  pointer-events: none;
 }
 .selector button {
   min-inline-size: 2.75rem;
-  min-block-size: 2rem;
+  min-block-size: 2.5rem;            /* con el aro, el selector mide 46 px de alto */
+  padding-inline: var(--e-3);
   border: 0;
   border-radius: var(--r-pastilla);
   background: transparent;
@@ -169,7 +169,12 @@ a:hover { color: var(--c-lila-claro); }
     filter var(--m-medio) var(--ease-salida),
     scale var(--m-rapido) var(--ease-salida);
 }
-.selector button[aria-pressed="true"] { background: var(--c-lila); color: var(--c-sobre-lila); }
+/* opción elegida: una pastilla lila con brillo de cristal arriba y halo */
+.selector button[aria-pressed="true"] {
+  background: var(--pastilla-elegida);
+  box-shadow: var(--brillo-pastilla);
+  color: var(--c-sobre-lila);
+}
 .selector button:hover:not([aria-pressed="true"]) { color: var(--c-texto); }
 
 /* ── Tarjeta de proyecto ──────────────────────────────────── */
@@ -250,12 +255,6 @@ a:hover { color: var(--c-lila-claro); }
   background: var(--orbita-relleno);
 }
 .boton:is(:hover, :focus-visible)::after { background: var(--orbita-relleno-hover); }
-/* Con ratón, el borde del botón se enciende solo donde está el puntero (--luz-x/--luz-y,
-   de js/efectos.js), sin halo ni anillo alrededor. Con teclado se queda la órbita entera. */
-.boton:hover:not(:focus-visible) {
-  background: radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
-    var(--c-lila-claro), color-mix(in oklab, var(--orbita-borde) 30%, var(--c-espacio)));
-}
 
 :is(.boton, .tarjeta):is(:hover, :focus-visible) {
   /* el borde se apaga para que destaquen las dos estelas del anillo */
@@ -263,8 +262,7 @@ a:hover { color: var(--c-lila-claro); }
   filter: var(--halo);
 }
 :is(.boton, .tarjeta):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
-.boton:hover:not(:focus-visible) { filter: none; }
-.boton.boton--borde:hover:not(:focus-visible) { filter: var(--sombra); }
+.boton:hover:not(:focus-visible) { filter: var(--sombra); }
 .boton:hover:not(:focus-visible)::before { opacity: 0; }
 .boton:active { scale: var(--tiron); }
 .tarjeta:is(:hover, :focus-visible) { translate: 0 -3px; }
@@ -272,6 +270,48 @@ a.tarjeta:active { scale: 0.98; }
 
 .boton:is(:disabled, [aria-disabled="true"]) { filter: none; scale: 1; }
 .boton:is(:disabled, [aria-disabled="true"])::before { display: none; }
+
+/* ── Cristal y sombra (parte del efecto «Órbita») ─────────────
+ * · Borde de cristal (glassmorphism): un reflejo de luz blanca sobre el borde
+ *   (--borde-cristal) y, en los botones de borde, el fondo desenfocado detrás.
+ * · Sombra lila que sigue al puntero: con ratón se nota ya al acercarse y crece
+ *   al ponerse encima; en táctil aparece donde toca el dedo. El borde se enciende
+ *   por el lado del puntero. js/efectos.js pone --cerca (0 lejos, 1 encima),
+ *   --sombra-x/--sombra-y (puntero respecto al centro) y --luz-x/--luz-y.
+ * En las tarjetas es más sutil (--sombra-fuerza-tarjeta, --luz-borde-tarjeta).
+ * Con teclado (foco) se queda la órbita entera, como antes.
+ */
+.boton, .tarjeta, .selector {
+  --fuerza: var(--sombra-fuerza);
+  --luz-borde: var(--luz-borde-boton);
+  --borde-base: transparent;
+  --sombra: drop-shadow(
+    calc(var(--sombra-x, 0px) * 0.25) calc(var(--sombra-y, 0px) * 0.25) var(--sombra-desenfoque)
+    color-mix(in oklab, var(--c-sombra-boton) calc(var(--cerca, 0) * var(--fuerza)), transparent));
+  filter: var(--sombra);
+}
+.tarjeta {
+  --fuerza: var(--sombra-fuerza-tarjeta);
+  --luz-borde: var(--luz-borde-tarjeta);
+  --borde-base: var(--c-borde);
+}
+.boton--primario { --borde-base: var(--c-lila-oscuro); }
+:is(.boton, .tarjeta):not(:focus-visible) {
+  background:
+    radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
+      color-mix(in oklab, var(--c-lila-claro) calc(var(--cerca, 0) * var(--luz-borde)), transparent), transparent),
+    var(--borde-cristal),
+    var(--borde-base);
+}
+:is(.boton, .tarjeta):focus-visible { filter: var(--halo) var(--sombra); }
+.tarjeta:hover:not(:focus-visible) { filter: var(--halo-suave) var(--sombra); }
+/* Botón de borde: dentro del cristal se ve el fondo, desenfocado */
+.boton--borde {
+  --orbita-relleno: var(--relleno-cristal);
+  --orbita-relleno-hover: var(--relleno-cristal-hover);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+}
 
 @keyframes orbitar { to { rotate: 1turn; } }
 
@@ -537,7 +577,18 @@ html:has(.dialogo[open]) { overflow: hidden; }
 .portada__rol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
 .portada__texto { display: grid; gap: var(--e-5); justify-items: start; }
 .portada h1 { font-size: clamp(2.25rem, 1rem + 7.5cqi, 5rem); font-weight: 600; letter-spacing: -0.02em; }
-.portada h1.resalte { color: var(--c-lila); }
+/* «Rafa Roman» de cristal: cada letra lleva un borde fino de luz (el filtro #letras-cristal del HTML)
+   y un relleno lila con un reflejo, y brilla un poco sobre el fondo */
+.portada h1.resalte {
+  color: var(--c-lila);
+  background: var(--letras-cristal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: url(#letras-cristal) var(--halo-letras);
+}
+.filtros { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+#letras-cristal feFlood { flood-color: var(--c-borde-letra); }
 .portada__frase { color: var(--c-texto-suave); font-size: var(--t-subtitulo); max-inline-size: 30ch; line-height: 1.4; }
 /* Palabra destacada dentro de un texto (p. ej. «Diseño» y «gravedad» en la frase): el acento lila. */
 .destacado { color: var(--c-lila); font-weight: 700; }

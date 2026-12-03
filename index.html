@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://rafaroman.com/">
   <meta property="og:site_name" content="Rafa Roman">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://rafaroman.com/img/og-rafaroman.jpg?v=20261203g">
+  <meta property="og:image" content="https://rafaroman.com/img/og-rafaroman.jpg?v=20261203h">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
@@ -21,19 +21,32 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rafa Roman · Portafolio">
   <meta name="twitter:description" content="Diseño webs que atraen a tus clientes como la gravedad.">
-  <meta name="twitter:image" content="https://rafaroman.com/img/og-rafaroman.jpg?v=20261203g">
+  <meta name="twitter:image" content="https://rafaroman.com/img/og-rafaroman.jpg?v=20261203h">
   <meta name="twitter:image:alt" content="Rafa Roman, desarrollador web: «Diseño webs que atraen a tus clientes como la gravedad», junto a un agujero negro.">
   <link rel="canonical" href="https://rafaroman.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=20261203g">
-  <link rel="stylesheet" href="css/componentes.css?v=20261203g">
-  <link rel="stylesheet" href="css/portada.css?v=20261203g">
-  <script type="module" src="js/portada.js?v=20261203g"></script>
+  <link rel="stylesheet" href="css/tokens.css?v=20261203h">
+  <link rel="stylesheet" href="css/componentes.css?v=20261203h">
+  <link rel="stylesheet" href="css/portada.css?v=20261203h">
+  <script type="module" src="js/portada.js?v=20261203h"></script>
 </head>
 <body>
+
+<!-- Filtro del borde de cristal de «Rafa Roman»: un aro de luz de 1 px alrededor de cada letra.
+     El color del aro está en css/componentes.css (#letras-cristal feFlood). -->
+<svg class="filtros" aria-hidden="true" focusable="false">
+  <filter id="letras-cristal" x="-5%" y="-10%" width="110%" height="120%">
+    <feComponentTransfer in="SourceAlpha" result="solido"><feFuncA type="linear" slope="8"/></feComponentTransfer>
+    <feMorphology in="solido" operator="dilate" radius="1.25" result="grueso"/>
+    <feComposite in="grueso" in2="solido" operator="out" result="aro"/>
+    <feFlood/>
+    <feComposite in2="aro" operator="in" result="luz"/>
+    <feMerge><feMergeNode in="luz"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</svg>
 
 <div class="escena" id="escena">
   <canvas class="escena__estrellas" aria-hidden="true"></canvas>

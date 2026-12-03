@@ -113,6 +113,21 @@
   --sombra-alcance: 6rem;          /* a esta distancia del botón el puntero empieza a notarse */
   --sombra-desenfoque: 1.25rem;    /* lo difusa que es la sombra */
   --sombra-fuerza: 60%;            /* opacidad de la sombra con el puntero encima */
+  --sombra-fuerza-tarjeta: 35%;    /* la misma en las tarjetas: más sutil */
+  --luz-borde-boton: 100%;         /* lo que se enciende el borde por el lado del puntero */
+  --luz-borde-tarjeta: 55%;        /* lo mismo en las tarjetas */
+  --pastilla-elegida: linear-gradient(180deg, var(--c-lila-claro), var(--c-lila) 55%); /* opción elegida de un selector */
+  --brillo-pastilla:
+    inset 0 1px 0 color-mix(in oklab, var(--c-texto) 70%, transparent),
+    0 0 0.75rem color-mix(in oklab, var(--c-lila) 45%, transparent);   /* reflejo arriba y halo de esa pastilla */
+  --letras-cristal: linear-gradient(165deg,
+    color-mix(in oklab, var(--c-lila-claro) 85%, transparent) 0%,
+    color-mix(in oklab, var(--c-lila) 78%, transparent) 38%,
+    color-mix(in oklab, var(--c-texto) 75%, transparent) 47%,
+    color-mix(in oklab, var(--c-lila) 72%, transparent) 56%,
+    color-mix(in oklab, var(--c-lila-oscuro) 85%, transparent) 100%); /* relleno de «Rafa Roman»: cristal lila translúcido con un reflejo */
+  --c-borde-letra: color-mix(in oklab, var(--c-texto) 75%, transparent); /* aro de luz de cristal alrededor de cada letra del nombre */
+  --halo-letras: drop-shadow(0 0 0.6rem color-mix(in oklab, var(--c-lila) 40%, transparent)); /* brillo suave del nombre */
   --c-sombra-boton: var(--c-lila); /* color de la sombra: luz lila sobre el fondo oscuro */
   --tiron: 0.96;               /* escala al pulsar: el elemento cae un poco hacia dentro */
   --inclinacion-max: 7deg;     /* giro máximo de una tarjeta hacia el puntero */
