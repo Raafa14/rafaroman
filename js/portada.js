@@ -5,15 +5,15 @@
  * y el botón Atrás del navegador hace el viaje de vuelta.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203n";
-import { iniciarTema } from "./tema.js?v=20261203n";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203n";
-import { iniciarIdioma } from "./idioma.js?v=20261203n";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203n";
-import { iniciarContacto } from "./contacto.js?v=20261203n";
-import { iniciarEstela } from "./estela.js?v=20261203n";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203n";
-import { iniciarAnalitica } from "./analitica.js?v=20261203n";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203o";
+import { iniciarTema } from "./tema.js?v=20261203o";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203o";
+import { iniciarIdioma } from "./idioma.js?v=20261203o";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203o";
+import { iniciarContacto } from "./contacto.js?v=20261203o";
+import { iniciarEstela } from "./estela.js?v=20261203o";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203o";
+import { iniciarAnalitica } from "./analitica.js?v=20261203o";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");
@@ -50,7 +50,7 @@ const botonProyectos = document.getElementById("ir-proyectos");
 iniciarEfectos();
 iniciarEstela();
 iniciarLuzTexto();
-iniciarContacto(document.querySelector("[data-contacto]"), document.getElementById("contacto"));
+iniciarContacto(document.querySelectorAll("[data-contacto]"), document.getElementById("contacto"));
 /* El agujero se agita al apuntar a «Proyectos», salvo mientras dura el viaje */
 agitarAlApuntar(botonProyectos, portada.querySelector(".agujero"),
   () => !portada.hidden && !portada.getAnimations({ subtree: true }).some((a) => a.constructor === Animation));

@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://rafaroman.com/sobre-mi/">
   <meta property="og:site_name" content="Rafa Roman">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://rafaroman.com/img/og-rafaroman.jpg?v=20261203n">
+  <meta property="og:image" content="https://rafaroman.com/img/og-rafaroman.jpg?v=20261203o">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,10 +22,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/tokens.css?v=20261203n">
-  <link rel="stylesheet" href="../css/componentes.css?v=20261203n">
-  <link rel="stylesheet" href="../css/sobre-mi.css?v=20261203n">
-  <script type="module" src="../js/sobre-mi.js?v=20261203n"></script>
+  <link rel="stylesheet" href="../css/tokens.css?v=20261203o">
+  <link rel="stylesheet" href="../css/componentes.css?v=20261203o">
+  <link rel="stylesheet" href="../css/sobre-mi.css?v=20261203o">
+  <script type="module" src="../js/sobre-mi.js?v=20261203o"></script>
 </head>
 <body>
 
@@ -52,7 +52,7 @@
         <p class="sobre-mi__perfil" data-i18n="smPerfil">Soy desarrollador web en formación y técnico en sistemas. Me gusta convertir lo que aprendo en soluciones útiles. A los 18 me fui a Mallorca a trabajar, a los 22 me saqué la ESA, después el grado de SMR y ahora curso 2º de DAW mientras trabajo los fines de semana en hostelería. Busco un equipo donde seguir aprendiendo, aportar desde el primer día y crear tecnología con propósito.</p>
         <p class="sobre-mi__lema" data-i18n="smLema">Aprendiendo. Creando. Avanzando.</p>
         <div class="sobre-mi__acciones">
-          <a class="boton boton--primario" href="mailto:churre9834@gmail.com" data-umami-event="contacto-sobre-mi"><span data-i18n="contacto">Contacto</span></a>
+          <a class="boton boton--primario" href="mailto:churre9834@gmail.com" data-contacto data-umami-event="contacto-sobre-mi"><span data-i18n="contacto">Contacto</span></a>
           <a class="boton boton--borde" href="https://github.com/Raafa14" rel="noopener" data-umami-event="github"><span>GitHub</span></a>
         </div>
       </section>
@@ -180,8 +180,9 @@
         <h2 id="t-cierre" data-i18n="smCierre">¿Trabajamos juntos?</h2>
         <p data-i18n="smCierreTexto">Estoy disponible ya para prácticas y oportunidades junior.</p>
         <div class="sobre-mi__acciones">
-          <a class="boton boton--borde" href="mailto:churre9834@gmail.com" data-umami-event="contacto-sobre-mi-cierre"><span>churre9834@gmail.com</span></a>
+          <a class="boton boton--borde" href="../"><span data-i18n="volver">Volver a la portada</span></a>
           <a class="boton boton--borde" href="../#proyectos"><span data-i18n="smVerProyectos">Ver proyectos</span></a>
+          <a class="boton boton--borde" href="mailto:churre9834@gmail.com" data-contacto data-umami-event="contacto-sobre-mi-cierre"><span data-i18n="contacto">Contacto</span></a>
         </div>
       </section>
     </main>
@@ -203,6 +204,54 @@
     </footer>
   </div>
 </div>
+
+<!-- Contacto: con JS, «Contacto» abre este diálogo; sin JS, el enlace abre el correo.
+     Web3Forms recibe el formulario y lo reenvía al correo de Rafa. La clave de acceso
+     es pública por diseño (solo sirve para enviar a ese correo). -->
+<dialog class="dialogo" id="contacto" aria-labelledby="t-contacto">
+  <form class="formulario" action="https://api.web3forms.com/submit" method="post" data-formulario-contacto>
+    <div class="formulario__cabecera">
+      <span class="etiqueta" data-i18n="contactoEtiqueta">Señal entrante</span>
+      <h2 class="formulario__titulo" id="t-contacto" data-i18n="contactoTitulo">Escríbeme</h2>
+      <p data-i18n="contactoTexto">Cuéntame qué necesitas y te respondo en uno o dos días.</p>
+      <p class="formulario__nota" data-i18n="todosObligatorios">Todos los campos son obligatorios.</p>
+    </div>
+    <input type="hidden" name="access_key" value="3b2c62d8-f482-4f81-aee6-18c621c2276d">
+    <input type="hidden" name="subject" value="Nuevo mensaje desde rafaroman.com">
+    <input type="hidden" name="from_name" value="rafaroman.com">
+    <input type="checkbox" name="botcheck" tabindex="-1" hidden>
+    <div class="formulario__fila">
+      <div class="campo">
+        <label for="c-nombre" data-i18n="campoNombre">Nombre</label>
+        <input id="c-nombre" name="name" type="text" autocomplete="given-name" maxlength="60" required>
+      </div>
+      <div class="campo">
+        <label for="c-apellidos" data-i18n="campoApellidos">Apellidos</label>
+        <input id="c-apellidos" name="apellidos" type="text" autocomplete="family-name" maxlength="80" required>
+      </div>
+    </div>
+    <div class="formulario__fila">
+      <div class="campo">
+        <label for="c-telefono" data-i18n="campoTelefono">Teléfono</label>
+        <input id="c-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" pattern="\+?(?:[ \(\)\-]*[0-9]){9,15}[ \(\)\-]*" required>
+      </div>
+      <div class="campo">
+        <label for="c-correo" data-i18n="campoCorreo">Correo</label>
+        <input id="c-correo" name="email" type="email" autocomplete="email" maxlength="200" required>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="c-mensaje" data-i18n="campoMensaje">Mensaje</label>
+      <textarea id="c-mensaje" name="message" rows="5" maxlength="4000" required></textarea>
+    </div>
+    <p class="formulario__estado" role="status"></p>
+    <div class="formulario__acciones">
+      <button class="boton boton--borde" type="button" data-cerrar><span data-i18n="cerrar">Cerrar</span></button>
+      <button class="boton boton--primario" type="submit"><span data-i18n="enviar">Enviar</span></button>
+    </div>
+    <p class="formulario__alternativa"><span data-i18n="oEscribe">O escríbeme directamente a</span> <a href="mailto:churre9834@gmail.com">churre9834@gmail.com</a></p>
+  </form>
+</dialog>
 
 </body>
 </html>

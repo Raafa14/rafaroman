@@ -177,10 +177,9 @@ a:hover { color: var(--c-lila-claro); }
   position: relative;
   isolation: isolate;
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
+  padding: var(--orbita-grosor);     /* la opción elegida toca el aro: sin hueco entre los dos */
   border-radius: var(--r-pastilla);
-  background: var(--relleno-cristal);
+  background: var(--relleno-selector);
   backdrop-filter: var(--desenfoque-cristal);
   -webkit-backdrop-filter: var(--desenfoque-cristal);
 }
@@ -203,7 +202,7 @@ a:hover { color: var(--c-lila-claro); }
 }
 .selector button {
   min-inline-size: 2.75rem;
-  min-block-size: 2.5rem;            /* con el aro, el selector mide 46 px de alto */
+  min-block-size: 2.625rem;          /* con el aro, el selector mide 45 px de alto */
   padding-inline: var(--e-3);
   border: 0;
   border-radius: var(--r-pastilla);
