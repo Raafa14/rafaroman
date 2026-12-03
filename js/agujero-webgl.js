@@ -12,7 +12,7 @@
  * Misma interfaz que AgujeroNegro (2D): .el, .medir(), evento "acelerar".
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203m";
+import { movimientoActivo } from "./movimiento.js?v=20261203n";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 const aVec = (hex) => {

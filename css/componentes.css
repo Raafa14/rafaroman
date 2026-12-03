@@ -123,6 +123,55 @@ a:hover { color: var(--c-lila-claro); }
 
 .boton:disabled, .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
+/* Selector de color: tres botones con un punto de color sobre el cristal del selector */
+.selector--tema button { display: grid; place-items: center; min-inline-size: 2.5rem; padding-inline: var(--e-2); }
+.muestra {
+  inline-size: var(--muestra-tamano);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--muestra);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c-texto) 60%, transparent), 0 0 0.5rem color-mix(in oklab, var(--muestra) 50%, transparent);
+}
+[data-tema-opcion="morado"] { --muestra: var(--muestra-morado); }
+[data-tema-opcion="rojo"] { --muestra: var(--muestra-rojo); }
+[data-tema-opcion="naranja"] { --muestra: var(--muestra-naranja); }
+/* elegido: el cristal se ilumina un poco alrededor del punto, sin pastilla rellena */
+.selector.selector--tema button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--c-texto) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c-texto) 35%, transparent);
+}
+
+/* ── Panel (caja de cristal que no se pulsa) ─────────────────
+ * Para agrupar información (p. ej. las herramientas en «Sobre mí»). No es un enlace,
+ * así que no lleva el efecto «Órbita»: solo el borde de cristal, quieto.
+ */
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--e-3);
+  align-content: start;
+  padding: var(--e-5);
+  border-radius: var(--r-tarjeta);
+  background: var(--relleno-panel);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  padding: var(--orbita-grosor);
+  border-radius: inherit;
+  background: var(--borde-cristal);
+  -webkit-mask: linear-gradient(var(--c-horizonte) 0 0) content-box, linear-gradient(var(--c-horizonte) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--c-horizonte) 0 0) content-box exclude, linear-gradient(var(--c-horizonte) 0 0);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.panel h3 { font-size: var(--t-subtitulo); }
+.panel p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
+
 /* ── Selector de dos opciones (idioma ES / EN, web Animada / Estática) ── */
 .selector {
   position: relative;
@@ -199,8 +248,8 @@ a:hover { color: var(--c-lila-claro); }
 .tarjeta:hover { color: var(--c-texto); }
 .tarjeta h3 { font-size: var(--t-subtitulo); }
 .tarjeta p { color: var(--c-texto-suave); font-size: var(--t-pequeno); }
-.tarjeta__pila { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; }
-.tarjeta__pila li {
+.tarjeta__pila, .pila { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; }
+.tarjeta__pila li, .pila li {
   list-style: none;
   padding: var(--e-1) var(--e-2);
   border-radius: var(--r-pastilla);

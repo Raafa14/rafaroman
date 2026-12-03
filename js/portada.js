@@ -5,14 +5,15 @@
  * y el botón Atrás del navegador hace el viaje de vuelta.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203m";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203m";
-import { iniciarIdioma } from "./idioma.js?v=20261203m";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203m";
-import { iniciarContacto } from "./contacto.js?v=20261203m";
-import { iniciarEstela } from "./estela.js?v=20261203m";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203m";
-import { iniciarAnalitica } from "./analitica.js?v=20261203m";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203n";
+import { iniciarTema } from "./tema.js?v=20261203n";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203n";
+import { iniciarIdioma } from "./idioma.js?v=20261203n";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203n";
+import { iniciarContacto } from "./contacto.js?v=20261203n";
+import { iniciarEstela } from "./estela.js?v=20261203n";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203n";
+import { iniciarAnalitica } from "./analitica.js?v=20261203n";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");
@@ -28,6 +29,7 @@ document.documentElement.classList.add("con-js");
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 iniciarMovimiento();
+iniciarTema();
 iniciarAnalitica();
 iniciarIdioma(document.documentElement, true);
 

@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 22
       # Solo para comprobar: la web sigue sin npm ni paso de compilación.
-      - run: npx --yes html-validate@11.24.0 index.html guia/index.html
+      - run: npx --yes html-validate@11.24.0 index.html guia/index.html sobre-mi/index.html
 
   lighthouse:
     name: Lighthouse

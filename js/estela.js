@@ -9,7 +9,7 @@
  * El color, el grosor y la duración salen de los tokens (--c-estela, --estela-tamano, --m-estela).
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203m";
+import { movimientoActivo } from "./movimiento.js?v=20261203n";
 
 let capa = null;
 
@@ -70,6 +70,7 @@ export function iniciarEstela() {
   }
   leerTokens();
   medir();
+  document.addEventListener("tema", leerTokens);
   window.addEventListener("resize", medir);
 
   let puntos = [];

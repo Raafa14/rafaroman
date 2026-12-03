@@ -110,6 +110,10 @@
     color-mix(in oklab, var(--c-texto) 35%, transparent));   /* el borde: luz blanca que se refleja en un cristal */
   --relleno-cristal: color-mix(in oklab, var(--c-espacio) 55%, transparent);          /* dentro del cristal se ve el fondo, desenfocado */
   --relleno-cristal-hover: color-mix(in oklab, var(--c-nebulosa-alta) 60%, transparent);
+  --relleno-panel: linear-gradient(160deg, color-mix(in oklab, var(--c-nebulosa-alta) 55%, transparent), color-mix(in oklab, var(--c-nebulosa) 45%, transparent) 60%); /* caja de un panel */
+  --c-linea: color-mix(in oklab, var(--c-lila) 35%, transparent); /* línea de tiempo del currículum */
+  --punto-hito: 0.75rem;
+  --muestra-tamano: 1rem;         /* punto de color del selector de tema */          /* punto de cada hito en la línea de tiempo */
   --desenfoque-cristal: blur(12px) saturate(1.4);   /* lo que hay detrás del botón */
   --sombra-alcance: 6rem;          /* a esta distancia del botón el puntero empieza a notarse */
   --sombra-desenfoque: 1.25rem;    /* lo difusa que es la sombra */
@@ -165,4 +169,29 @@
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
   --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */
   --ease-emerger: cubic-bezier(0.16, 1, 0.3, 1);     /* salir del otro lado */
+}
+
+/* ── Temas de color ────────────────────────────────────────
+ * El acento de toda la web se puede cambiar con el selector de color (js/tema.js).
+ * Morado es el principal y el que hay al cargar; rojo y naranja cambian solo la
+ * familia del acento (--c-lila y sus variantes, que aquí son «el acento» aunque se
+ * llamen lila). Todo lo demás (fondos, textos, el disco del agujero) se queda igual.
+ * Contraste comprobado: el texto --c-sobre-lila sobre --c-lila-oscuro pasa de 4,5:1.
+ */
+:root {
+  --muestra-morado: #b49cff;   /* punto de color del botón «Morado» */
+  --muestra-rojo: #ff6b86;     /* punto de color del botón «Rojo» */
+  --muestra-naranja: #ffa25e;  /* punto de color del botón «Naranja» */
+}
+[data-tema="rojo"] {
+  --c-lila: #ff6b86;           /* rojo coral: combina con el azul noche sin chillar */
+  --c-lila-claro: #ffc4cf;
+  --c-lila-oscuro: #e64a67;
+  --c-sobre-lila: #2b0a13;
+}
+[data-tema="naranja"] {
+  --c-lila: #ffa25e;           /* naranja suave, como el núcleo caliente del disco */
+  --c-lila-claro: #ffd6b3;
+  --c-lila-oscuro: #e9823a;
+  --c-sobre-lila: #2b1405;
 }

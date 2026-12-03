@@ -38,12 +38,15 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 index.html            portada: saludo, agujero negro y proyectos
 favicon.svg           icono del sitio
 img/og-rafaroman.jpg  tarjeta al compartir el enlace (Open Graph, 2400×1260, JPG por compatibilidad con WhatsApp)
+sobre-mi/index.html   «Sobre mí»: presentación, currículum, herramientas, lenguajes, IA y fuertes
 guia/index.html       guía de estilos viva, con la maqueta de la portada
 css/tokens.css        tokens de diseño: ÚNICA fuente de color, tipo, espacio y movimiento
 css/componentes.css   base y componentes reutilizables
 css/portada.css       estilos solo de la portada
 css/guia.css          estilos solo de la guía
+css/sobre-mi.css      estilos solo de «Sobre mí»
 js/movimiento.js      preferencia de animación (sistema + selector Animada / Estática)
+js/tema.js            color de la web: morado (principal), rojo o naranja; al recargar, morado
 js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar el horizonte»
 js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
 js/idioma.js          textos ES/EN y selector de idioma
@@ -54,6 +57,7 @@ js/luz-texto.js       foco de luz que alumbra las letras bajo el ratón
 js/analitica.js       carga Umami (analítica sin cookies) solo en rafaroman.com
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
+js/sobre-mi.js        arranque de la página «Sobre mí»
 .github/workflows/calidad.yml       comprobaciones automáticas en cada PR
 .github/scripts/comprobar-reglas.sh reglas de este archivo que se pueden comprobar con grep
 .htmlvalidate.json    configuración del validador de HTML
@@ -70,6 +74,8 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 - Nunca escribas un color, tamaño de letra, espacio o duración literal fuera de `css/tokens.css`.
   Si falta un valor, añade un token nuevo con un comentario de uso.
 - Un solo acento: lila (`--c-lila`). `--c-disco` solo se usa dentro del agujero negro.
+  El selector de color (`js/tema.js`) cambia ese acento a rojo o naranja con `<html data-tema>`;
+  usa siempre los tokens `--c-lila*` y el cambio llega solo. No se recuerda: al cargar, morado.
 - Un botón relleno (primario) por pantalla como mucho.
 - Nombres de clases, variables y funciones en español, en minúsculas y con guiones
   (`.tarjeta__pila`, `--c-texto-suave`, `crearViaje`).
@@ -160,7 +166,7 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 
 Los puntos 6 y parte del 7 y 8 los repite GitHub Actions (`.github/workflows/calidad.yml`) en cada
 pull request: reglas con grep, validador de HTML (html-validate) y Lighthouse CI. Para lanzarlos en local:
-`bash .github/scripts/comprobar-reglas.sh`, `npx html-validate index.html guia/index.html` y
+`bash .github/scripts/comprobar-reglas.sh`, `npx html-validate index.html guia/index.html sobre-mi/index.html` y
 `npx @lhci/cli autorun` (con `CHROME_PATH` apuntando a un Chrome). Lighthouse mide con WebGL apagado
 porque los servidores de GitHub no tienen tarjeta gráfica; el rendimiento solo avisa y lo demás bloquea.
 

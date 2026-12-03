@@ -3,12 +3,13 @@
  * con el efecto del agujero negro y el selector de idioma.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203m";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203m";
-import { iniciarIdioma } from "./idioma.js?v=20261203m";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203m";
-import { iniciarEstela } from "./estela.js?v=20261203m";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203m";
+import { iniciarMovimiento } from "./movimiento.js?v=20261203n";
+import { iniciarTema } from "./tema.js?v=20261203n";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203n";
+import { iniciarIdioma } from "./idioma.js?v=20261203n";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203n";
+import { iniciarEstela } from "./estela.js?v=20261203n";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203n";
 
 function iniciarMaqueta() {
   const escena = document.getElementById("maqueta");
@@ -46,6 +47,7 @@ document.querySelectorAll("form[data-demo]").forEach((f) => f.addEventListener("
 document.querySelectorAll("#componentes a[href='#componentes']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
 iniciarMovimiento();
+iniciarTema();
 document.querySelectorAll(".agujero:not(.portada .agujero)").forEach((el) => crearAgujero(el));
 iniciarMaqueta();
 iniciarEfectos();

@@ -13,8 +13,8 @@
  * Con el movimiento desactivado, todo esto es un fundido corto.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203m";
-import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261203m";
+import { movimientoActivo } from "./movimiento.js?v=20261203n";
+import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261203n";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 /* duración de un token en ms: acepta «700ms» y «2.4s» */
@@ -48,6 +48,7 @@ export class Estrellas {
     this.blanco = aRgb(leerToken("--c-texto") || "#efeaff");
     this.caliente = aRgb(leerToken("--c-disco") || "#ffd9b8");
     this.lila = aRgb(leerToken("--c-lila-claro") || "#d9ccff");
+    document.addEventListener("tema", () => { this.lila = aRgb(leerToken("--c-lila-claro") || "#d9ccff"); });
     new ResizeObserver(() => this.medir()).observe(lienzo);
     document.addEventListener("movimiento", () => this.arrancar());
     this.medir();
@@ -254,6 +255,12 @@ export class AgujeroNegro {
       lila: aRgb(leerToken("--c-lila") || "#b49cff"),
     };
     this.prepararSprites();
+    /* con otro color de tema, el brillo del agujero 2D también cambia */
+    document.addEventListener("tema", () => {
+      this.rgb.claro = aRgb(leerToken("--c-lila-claro") || "#d9ccff");
+      this.rgb.lila = aRgb(leerToken("--c-lila") || "#b49cff");
+      this.prepararSprites();
+    });
     elemento.addEventListener("acelerar", (e) => { this.objetivo = e.detail; this.arrancar(); });
     document.addEventListener("movimiento", () => this.arrancar());
     new ResizeObserver(() => this.medir()).observe(elemento);
