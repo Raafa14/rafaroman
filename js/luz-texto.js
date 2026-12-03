@@ -21,7 +21,7 @@ const SEGUIR = 0.2;   /* qué parte del camino hacia el puntero recorre el foco 
 /* Con fondo propio, background-clip: text se lo comería: esos textos van en un <span>. */
 function tieneFondo(el) {
   const estilo = getComputedStyle(el);
-  return estilo.backgroundImage !== "none" || !/^(transparent|rgba\(.*,\s*0\))$/.test(estilo.backgroundColor);
+  return estilo.backgroundImage !== "none" || !/^transparent$|,\s*0\)$|\/\s*0\)$/.test(estilo.backgroundColor);
 }
 
 function token(nombre) {
