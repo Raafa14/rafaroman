@@ -610,7 +610,15 @@ html:has(.dialogo[open]) { overflow: hidden; }
 .portada__frase { color: var(--c-texto-suave); font-size: var(--t-subtitulo); max-inline-size: 30ch; line-height: 1.4; }
 /* Palabra destacada dentro de un texto (p. ej. «Diseño» y «gravedad» en la frase): el acento lila. */
 .destacado { color: var(--c-lila); font-weight: 700; }
-.portada__acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+/* Rejilla y no flex-wrap: cuántos botones caben por fila depende solo del ancho (--ancho-min-accion),
+   no de la letra. Así, cuando llega Manrope y sustituye a la de respaldo, nada salta de fila (CLS). */
+.portada__acciones {
+  display: grid;
+  justify-self: stretch;   /* el ancho de la columna, no el de los botones, decide cuántos caben */
+  grid-template-columns: repeat(auto-fill, minmax(var(--ancho-min-accion), max-content));
+  gap: var(--e-3);
+}
+.portada__acciones > .boton { justify-content: center; }
 .portada .agujero { justify-self: center; inline-size: min(100%, 24rem); }
 
 @container (min-width: 48rem) {

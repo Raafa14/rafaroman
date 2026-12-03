@@ -5,8 +5,8 @@
  * se abre y se cierra sin más. El aspecto vive en css/sobre-mi.css (.visor-cv).
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203t";
-import { subirEstela } from "./estela.js?v=20261203t";
+import { movimientoActivo } from "./movimiento.js?v=20261203u";
+import { subirEstela } from "./estela.js?v=20261203u";
 
 const token = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 const ms = (nombre, porDefecto) => parseFloat(token(nombre)) || porDefecto;

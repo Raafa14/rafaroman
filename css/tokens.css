@@ -63,6 +63,7 @@
   --e-8: clamp(3rem, 2rem + 5vw, 6rem);   /* separación entre secciones */
   --e-margen: clamp(1rem, 0.5rem + 3vw, 3rem); /* margen lateral de página (nunca < 16px) */
   --ancho-max: 75rem;  /* 1200px */
+  --ancho-min-accion: 8.5rem;  /* hueco de cada botón de la portada: más que el texto más largo, con cualquier letra */
   --ancho-dialogo: 34rem;   /* caja del formulario de contacto */
   --ancho-visor-cv: 46rem;  /* visor del CV: una hoja A4 que se lee sin ampliar en escritorio */
   --alto-mensaje: 8rem;     /* alto inicial del campo de mensaje */
