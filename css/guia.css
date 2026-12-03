@@ -72,6 +72,7 @@ code {
 .muestra[data-color="borde-control"] { --m: var(--c-borde-control); }
 .muestra[data-color="lila"] { --m: var(--c-lila); }
 .muestra[data-color="lila-claro"] { --m: var(--c-lila-claro); }
+.muestra[data-color="lila-oscuro"] { --m: var(--c-lila-oscuro); }
 .muestra[data-color="texto"] { --m: var(--c-texto); }
 .muestra[data-color="texto-suave"] { --m: var(--c-texto-suave); }
 .muestra[data-color="sobre-lila"] { --m: var(--c-sobre-lila); }

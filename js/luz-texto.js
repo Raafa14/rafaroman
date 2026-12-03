@@ -11,10 +11,12 @@
  * (palabras destacadas, enlaces), se alumbra entero desde fuera.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203b";
+import { movimientoActivo } from "./movimiento.js?v=20261203c";
 
 /* Nunca se alumbra lo que no se ve como texto (dibujos, campos, lo decorativo) ni el texto
    oscuro del botón relleno: la luz blanca lo borraría; ahí alumbra su lente. */
+/* Trozos con color propio dentro de un texto: se alumbran aparte para no perder su color. */
+const PROPIA = ".destacado";
 const SIN_LUZ = "svg, script, style, noscript, textarea, select, option, [aria-hidden=\"true\"], .boton--primario";
 const SEGUIR = 0.2;   /* qué parte del camino hacia el puntero recorre el foco en cada fotograma */
 
@@ -55,11 +57,14 @@ export function iniciarLuzTexto() {
       acceptNode: (n) => (n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
     });
     for (let n = paseo.nextNode(); n; n = paseo.nextNode()) {
-      /* data-luz: un texto hecho de trozos (la frase) se alumbra entero desde fuera */
-      const el = n.parentElement?.closest("[data-luz]") || n.parentElement;
+      /* data-luz: un texto hecho de trozos (la frase) se alumbra entero desde fuera,
+         salvo las palabras destacadas, que llevan su propia luz sobre su color */
+      const padre = n.parentElement;
+      const el = padre?.matches(PROPIA) ? padre : padre?.closest("[data-luz]") || padre;
       if (el && !vistos.has(el) && !el.closest(SIN_LUZ) && (encendidos.has(el) || !tieneFondo(el))) vistos.add(el);
     }
     return [...vistos].filter((el) => {
+      if (el.matches(PROPIA)) return true;
       for (let p = el.parentElement; p && p !== raiz; p = p.parentElement) if (vistos.has(p)) return false;
       return true;
     });

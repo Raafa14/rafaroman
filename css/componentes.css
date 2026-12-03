@@ -105,8 +105,8 @@ a:hover { color: var(--c-lila-claro); }
 }
 
 .boton--primario {
-  --orbita-borde: var(--c-lila);
-  --orbita-relleno: var(--c-lila);
+  --orbita-borde: var(--c-lila-oscuro);
+  --orbita-relleno: var(--c-lila-oscuro);
   --orbita-relleno-hover: var(--c-lila-claro);
   --onda-color: var(--c-sobre-lila);
   color: var(--c-sobre-lila);
@@ -271,6 +271,12 @@ a:hover { color: var(--c-lila-claro); }
   background: var(--orbita-relleno);
 }
 .boton:is(:hover, :focus-visible)::after { background: var(--orbita-relleno-hover); }
+/* Con ratón, el borde del botón se enciende solo donde está el puntero (--luz-x/--luz-y,
+   de js/efectos.js), sin halo ni anillo alrededor. Con teclado se queda la órbita entera. */
+.boton:hover:not(:focus-visible) {
+  background: radial-gradient(circle var(--borde-luz-radio) at var(--luz-x, 50%) var(--luz-y, 50%),
+    var(--c-lila-claro), color-mix(in oklab, var(--orbita-borde) 30%, var(--c-espacio)));
+}
 
 :is(.boton, .tarjeta):is(:hover, :focus-visible) {
   /* el borde se apaga para que destaquen las dos estelas del anillo */
@@ -278,6 +284,8 @@ a:hover { color: var(--c-lila-claro); }
   filter: var(--halo);
 }
 :is(.boton, .tarjeta):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
+.boton:hover:not(:focus-visible) { filter: none; }
+.boton:hover:not(:focus-visible)::before { opacity: 0; }
 .boton:active { scale: var(--tiron); }
 .tarjeta:is(:hover, :focus-visible) { translate: 0 -3px; }
 a.tarjeta:active { scale: 0.98; }
@@ -452,8 +460,9 @@ html:has(.dialogo[open]) { overflow: hidden; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* Las palabras destacadas conservan su lila cuando el texto que las rodea se alumbra. */
-.luz-texto .destacado { -webkit-text-fill-color: currentColor; }
+/* Las palabras destacadas llevan su propia luz (js/luz-texto.js); mientras no la tengan,
+   conservan su lila aunque el texto que las rodea esté alumbrado. */
+.luz-texto .destacado:not(.luz-texto) { -webkit-text-fill-color: currentColor; }
 
 /* ── Estela del ratón ─────────────────────────────────────────
  * Capa a pantalla completa en la capa superior (popover manual, js/estela.js),
