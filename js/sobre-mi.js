@@ -4,16 +4,16 @@
  * Las secciones aparecen con un fundido al entrar en pantalla (data-aparece → .aparecida).
  */
 
-import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261203v";
-import { iniciarTema } from "./tema.js?v=20261203v";
-import { Estrellas } from "./agujero-negro.js?v=20261203v";
-import { iniciarIdioma } from "./idioma.js?v=20261203v";
-import { iniciarEfectos } from "./efectos.js?v=20261203v";
-import { iniciarEstela } from "./estela.js?v=20261203v";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203v";
-import { iniciarContacto } from "./contacto.js?v=20261203v";
-import { iniciarVisorCv } from "./visor-cv.js?v=20261203v";
-import { iniciarAnalitica } from "./analitica.js?v=20261203v";
+import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261203w";
+import { iniciarTema } from "./tema.js?v=20261203w";
+import { Estrellas } from "./agujero-negro.js?v=20261203w";
+import { iniciarIdioma } from "./idioma.js?v=20261203w";
+import { iniciarEfectos } from "./efectos.js?v=20261203w";
+import { iniciarEstela } from "./estela.js?v=20261203w";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261203w";
+import { iniciarContacto } from "./contacto.js?v=20261203w";
+import { iniciarVisorCv } from "./visor-cv.js?v=20261203w";
+import { iniciarAnalitica } from "./analitica.js?v=20261203w";
 
 iniciarMovimiento();
 iniciarTema();

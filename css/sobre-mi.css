@@ -20,7 +20,7 @@
 .sobre-mi__titulo h2, .sobre-mi__cierre h2 { font-size: var(--t-titulo); }
 
 /* Currículum: dos líneas de tiempo (formación y experiencia) */
-.cv { display: grid; gap: var(--e-7); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.cv { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 .cv__columna { display: grid; gap: var(--e-5); align-content: start; }
 .cv__apartado { font-size: var(--t-subtitulo); color: var(--c-lila); }
 .linea {
