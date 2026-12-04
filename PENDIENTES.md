@@ -7,7 +7,7 @@ Revisado el 4 de diciembre de 2026.
 
 - [ ] **Proyectos reales.** La portada tiene tres tarjetas «Proyecto de ejemplo». Hay que
       cambiarlas por trabajos de verdad: año, nombre, qué problema resuelve y para quién,
-      tecnologías y, si se puede, enlace y captura en WebP. Pasos en `CLAUDE.md` › «Añadir un proyecto real».
+      tecnologías y, si se puede, enlace y captura en WebP. Pasos en `.claude/rules/html.md` › «Añadir un proyecto real».
       Ideas: esta misma web, algún proyecto de DAW, una automatización con IA.
 - [ ] **Una página por proyecto** (caso de estudio): problema, proceso, resultado y capturas.
       Es lo que más convence a un cliente que va a pagar una web.
