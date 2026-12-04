@@ -12,11 +12,6 @@ Revisado el 4 de diciembre de 2026.
 - [ ] **Una página por proyecto** (caso de estudio): problema, proceso, resultado y capturas.
       Es lo que más convence a un cliente que va a pagar una web.
 
-## Posicionamiento en Google (SEO)
-
-- [ ] Dar de alta la web en Google Search Console y enviar `https://rafaroman.com/sitemap.xml`
-      (lo hace Rafa con su cuenta de Google).
-
 ## Detalles
 
 - [ ] Página `404.html` con el estilo de la web (un agujero que se ha tragado la página).
