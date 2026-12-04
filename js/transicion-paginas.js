@@ -7,7 +7,7 @@
  * Con la animación apagada (selector Estática o sistema), la transición se salta.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261204a";
+import { movimientoActivo } from "./movimiento.js?v=20261204b";
 
 const CLAVE = "rr-origen-agujero";
 

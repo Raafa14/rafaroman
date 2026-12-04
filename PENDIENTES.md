@@ -23,7 +23,8 @@ Revisado el 4 de diciembre de 2026.
 - [ ] Icono para iPhone (`apple-touch-icon`, PNG 180×180).
 - [ ] «Sobre mí» no tiene `og:image:alt` ni las etiquetas `twitter:*` completas como la portada.
 - [ ] La sección «Contenido de la web» de la guía dice que Contacto abre un correo; ahora abre el formulario.
-- [ ] Probar el agujero negro en un móvil real de gama media (gasta mucha GPU).
+- [ ] Probar el agujero negro en un móvil real de gama media y en el ordenador de clase: ahora baja
+      solo la calidad si va lento (`js/rendimiento.js`); comprobar que va fluido y que no se ve peor de la cuenta.
 
 ## Para vender webs a clientes (cuando llegue)
 

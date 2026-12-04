@@ -12,7 +12,8 @@
  * Misma interfaz que AgujeroNegro (2D): .el, .medir(), evento "acelerar".
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261204a";
+import { movimientoActivo } from "./movimiento.js?v=20261204b";
+import { calidad, bajarCalidad, NIVEL_MINIMO, tocaDibujar } from "./rendimiento.js?v=20261204b";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 const aVec = (hex) => {
@@ -83,7 +84,8 @@ void main() {
     float r = length(pos);
     float dt = clamp(0.07 * (r - 0.6), 0.015, 2.0);
     vec3 antes = pos;
-    vel += -1.5 * h2 * pos / pow(r, 5.0) * dt;
+    float r2 = r * r;
+    vel += -1.5 * h2 * pos / (r2 * r2 * r) * dt;   // pow(r, 5) sale más caro en GPUs modestas
     pos += vel * dt;
     r = length(pos);
     rMin = min(rMin, r);
@@ -190,8 +192,14 @@ class Render {
 /* Proporción del lienzo respecto a la caja de .agujero (ver .agujero__lienzo en CSS):
    más ancho que la caja para que el disco no se corte por los lados. */
 const LIENZO_ANCHO = 1.8;
-/* ms por fotograma a partir de los cuales el WebGL se considera demasiado lento (~14 fps) */
+/* ms por fotograma a partir de los cuales el WebGL se considera demasiado lento (~14 fps)
+   incluso en el nivel de calidad más ligero: entonces se cambia al dibujo 2D */
 const LIMITE_FOTOGRAMA = 70;
+/* Ritmo mínimo aceptable en cada tope (ms entre fotogramas dibujados): por debajo se baja un nivel.
+   A 60 fps se pide ~38 fps; a 30 fps, ~20 fps (margen para monitores de 75 o 144 Hz). */
+const LIMITE_60 = 26;
+const LIMITE_30 = 50;
+const VENTANA = 40;   /* fotogramas que se miden antes de decidir */
 const LIMITE_ATASCO = 250;   /* tres fotogramas así y se cambia al 2D sin esperar */
 const LIENZO_ALTO = 1.2;
 
@@ -213,7 +221,15 @@ export class AgujeroWebGL {
     this.bucle = null;
     this.retirado = false;
     this.muestras = [];   /* duración de los primeros fotogramas, para saber si la GPU puede */
+    this.ritmo = [];      /* después, ritmo continuo para bajar la calidad si hace falta */
     this.alIrLento = null;
+    document.addEventListener("calidad", () => { this.W = 0; this.ritmo = []; this.medir(); });
+    /* con la pestaña oculta no se dibuja nada; al volver, el hueco no cuenta como lentitud */
+    document.addEventListener("visibilitychange", () => {
+      this.ritmo = [];
+      if (document.hidden && this.bucle) { cancelAnimationFrame(this.bucle); this.bucle = null; }
+      else this.arrancar();
+    });
 
     elemento.addEventListener("acelerar", (e) => { this.objetivo = e.detail; this.arrancar(); });
     document.addEventListener("movimiento", () => this.arrancar());
@@ -230,7 +246,7 @@ export class AgujeroWebGL {
     const ancho = this.el.offsetWidth;
     if (!ancho) return;
     /* resolución interna limitada: cada rayo es caro y el disco ya es suave */
-    const f = Math.min(window.devicePixelRatio || 1, 1.5, 900 / (ancho * LIENZO_ANCHO));
+    const f = Math.min(window.devicePixelRatio || 1, 1.5, 900 / (ancho * LIENZO_ANCHO)) * calidad().resolucion;
     const W = Math.round(ancho * f);
     if (W === this.W) return;
     this.W = W;
@@ -254,31 +270,56 @@ export class AgujeroWebGL {
   /* Sin tarjeta gráfica, cada fotograma puede tardar casi un segundo y la página se
      queda bloqueada. Se miden los primeros fotogramas: si van lentos, se avisa. */
   medirRitmo(ms) {
-    if (this.muestras === null) return;
+    if (ms > 1000) return;   /* la pestaña estuvo oculta o el equipo se durmió */
+    if (this.muestras === null) { this.medirContinuo(ms); return; }
     this.muestras.push(ms);
     /* muy lento (casi un segundo por fotograma): no se espera más, cada fotograma bloquea */
     const atascos = this.muestras.slice(3).filter((m) => m > LIMITE_ATASCO).length;   /* el arranque de la página no cuenta */
-    if (atascos >= 3) { this.muestras = null; this.alIrLento?.(); return; }
+    if (atascos >= 3) { this.muyLento(); return; }
     if (this.muestras.length < 12) return;
     const tipicos = this.muestras.slice(4).sort((a, b) => a - b);   /* los dos primeros incluyen el arranque */
     const mediana = tipicos[Math.floor(tipicos.length / 2)];
     this.muestras = null;
-    if (mediana > LIMITE_FOTOGRAMA) this.alIrLento?.();
+    if (mediana > LIMITE_FOTOGRAMA) this.muyLento();
+  }
+
+  /* Muy lento: primero se salta al nivel más ligero (unas cinco veces menos trabajo)
+     y se vuelve a medir el arranque; si ni así, al dibujo 2D. */
+  muyLento() {
+    if (bajarCalidad(NIVEL_MINIMO)) { this.muestras = []; return; }
+    this.muestras = null;
+    this.alIrLento?.();
+  }
+
+  /* Ritmo durante toda la visita: si la mediana de los últimos fotogramas va por debajo
+     del mínimo de su tope, se baja un nivel. En el más ligero y aún muy lento, al 2D. */
+  medirContinuo(ms) {
+    this.ritmo.push(ms);
+    if (this.ritmo.length < VENTANA) return;
+    const orden = this.ritmo.sort((a, b) => a - b);
+    const mediana = orden[orden.length >> 1];
+    this.ritmo = [];
+    const limite = calidad().fps >= 60 ? LIMITE_60 : LIMITE_30;
+    if (mediana <= limite) return;
+    if (!bajarCalidad() && mediana > LIMITE_FOTOGRAMA) this.alIrLento?.();
   }
 
   arrancar() {
     if (this.bucle || this.retirado) return;
-    if (!movimientoActivo() || !this.visible) { this.dibujar(); return; }
+    if (!movimientoActivo() || !this.visible || document.hidden) { this.dibujar(); return; }
     let anterior = performance.now();
     const paso = (t) => {
       if (this.retirado) return;
+      /* con tope de 30 fps, uno de cada dos fotogramas del navegador se deja pasar */
+      if (!tocaDibujar(t, anterior)) { this.bucle = requestAnimationFrame(paso); return; }
       this.medirRitmo(t - anterior);
-      const dt = Math.min((t - anterior) / 1000, 0.05);
+      /* hasta 0,1 s por paso: a 30 fps o menos el disco sigue girando a su velocidad real */
+      const dt = Math.min((t - anterior) / 1000, 0.1);
       anterior = t;
       this.velocidad += (this.objetivo - this.velocidad) * Math.min(1, dt * 3);
       this.tiempo += dt * this.velocidad;
       this.dibujar();
-      if (movimientoActivo() && this.visible) this.bucle = requestAnimationFrame(paso);
+      if (movimientoActivo() && this.visible && !document.hidden) this.bucle = requestAnimationFrame(paso);
       else this.bucle = null;
     };
     this.bucle = requestAnimationFrame(paso);
@@ -302,8 +343,8 @@ export class ViajeWebGL {
 
   preparar() {
     const r = this.lienzo.getBoundingClientRect();
-    /* presupuesto de píxeles: ~0,6 megapíxeles como mucho */
-    this.f = Math.min(window.devicePixelRatio || 1, Math.sqrt(600000 / Math.max(r.width * r.height, 1)));
+    /* presupuesto de píxeles: ~0,6 megapíxeles como mucho, menos en equipos lentos */
+    this.f = Math.min(window.devicePixelRatio || 1, Math.sqrt(600000 / Math.max(r.width * r.height, 1))) * calidad().resolucion;
     this.render.tamano(Math.round(r.width * this.f), Math.round(r.height * this.f));
     this.caja = r;
   }
