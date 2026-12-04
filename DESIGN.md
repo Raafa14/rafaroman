@@ -94,6 +94,7 @@ Duraciones y curvas solo desde los tokens. Se anima solo `transform`, `opacity` 
 | `--m-rapido` | 150 ms | Hover, foco, selectores |
 | `--m-medio` | 300 ms | Aparición de elementos |
 | `--m-lento` | 700 ms | Salir de la vista de proyectos, onda al pulsar, visor del CV |
+| `--m-cruzar-pagina` | 450 ms | Cada mitad de «Caer al agujero» al cambiar de página |
 | `--m-viaje` | 1600 ms | Transición completa «Cruzar el horizonte» |
 | `--m-orbita` | 2,6 s | Una vuelta del anillo de luz de botones y tarjetas |
 | `--m-giro-disco` | 14 s | Una vuelta del disco de acreción en reposo |
@@ -119,6 +120,7 @@ Curvas:
 | **Luz en el texto** | Un foco alumbra las letras bajo el ratón (blanco en el texto, lila claro en el nombre) | `js/luz-texto.js` |
 | **Estela** | Línea de luz fina que deja el ratón y se apaga en 450 ms | `js/estela.js` |
 | **Escupir / absorber** | El formulario de contacto sale del borde del botón «Contacto» con un muelle y vuelve a entrar | `js/contacto.js` |
+| **Caer al agujero** | Al pasar entre la portada y «Sobre mí»: la página que se va cae girando al agujero y la nueva sale de él (View Transitions entre documentos; sin soporte, cambio normal) | `js/transicion-paginas.js`, `css/componentes.css` |
 | **Visor del CV** | La hoja sale de «Ver mi CV» en un marco de cristal | `js/visor-cv.js` |
 
 ## 7. Componentes

@@ -683,3 +683,35 @@ html:has(.dialogo[open]) { overflow: hidden; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Cambiar de página: «Caer al agujero» ─────────────────────
+ * Al pasar entre la portada y «Sobre mí», la página que se va cae girando al agujero
+ * de la portada y la nueva sale de él (View Transitions entre documentos). Cada página
+ * se apunta con @view-transition en su CSS. js/transicion-paginas.js pone --origen-x/y
+ * en <html> con la posición del agujero y salta la transición con la animación apagada.
+ * Navegadores sin soporte: cambio de página normal.
+ */
+::view-transition { background: var(--c-vacio); }
+::view-transition-old(root),
+::view-transition-new(root) {
+  transform-origin: var(--origen-x, 50%) var(--origen-y, 50%);
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { animation: caer-al-agujero var(--m-cruzar-pagina) var(--ease-gravedad) both; }
+::view-transition-new(root) { animation: salir-del-agujero var(--m-cruzar-pagina) var(--ease-emerger) var(--m-cruzar-pagina) both; }
+@keyframes caer-al-agujero {
+  to { transform: scale(0) rotate(var(--giro-caida)); filter: var(--desenfoque-caida); opacity: 0; }
+}
+@keyframes salir-del-agujero {
+  from { transform: scale(0) rotate(calc(var(--giro-caida) * -1)); filter: var(--desenfoque-caida); opacity: 0; }
+}
+@keyframes fundido-salida { to { opacity: 0; } }
+@keyframes fundido-entrada { from { opacity: 0; } }
+/* Animación apagada: fundido corto. Manda el selector Animada / Estática; si aún no se
+   ha leído (la transición empieza antes que el JS), manda el sistema. */
+html[data-movimiento="off"]::view-transition-old(root) { animation: fundido-salida var(--m-rapido) linear both; }
+html[data-movimiento="off"]::view-transition-new(root) { animation: fundido-entrada var(--m-rapido) linear both; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-movimiento="on"])::view-transition-old(root) { animation: fundido-salida var(--m-rapido) linear both; }
+  html:not([data-movimiento="on"])::view-transition-new(root) { animation: fundido-entrada var(--m-rapido) linear both; }
+}

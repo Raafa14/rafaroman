@@ -11,7 +11,6 @@ Revisado el 4 de diciembre de 2026.
       Ideas: esta misma web, algún proyecto de DAW, una automatización con IA.
 - [ ] **Una página por proyecto** (caso de estudio): problema, proceso, resultado y capturas.
       Es lo que más convence a un cliente que va a pagar una web.
-- [ ] **LinkedIn.** Solo hay enlace a GitHub (en «Sobre mí»). Añadir LinkedIn si Rafa quiere.
 
 ## Posicionamiento en Google (SEO)
 
