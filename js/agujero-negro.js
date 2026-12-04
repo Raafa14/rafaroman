@@ -13,9 +13,9 @@
  * Con el movimiento desactivado, todo esto es un fundido corto.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261204b";
-import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261204b";
-import { calidad, bajarCalidad, NIVEL_MINIMO, tocaDibujar } from "./rendimiento.js?v=20261204b";
+import { movimientoActivo } from "./movimiento.js?v=20261204a";
+import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261204a";
+import { calidad, bajarCalidad, NIVEL_MINIMO, tocaDibujar } from "./rendimiento.js?v=20261204a";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 /* duración de un token en ms: acepta «700ms» y «2.4s» */

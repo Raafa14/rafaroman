@@ -11,7 +11,7 @@
  * (palabras destacadas, enlaces), se alumbra entero desde fuera.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261204b";
+import { movimientoActivo } from "./movimiento.js?v=20261204a";
 
 /* Nunca se alumbra lo que no se ve como texto (dibujos, campos, lo decorativo) ni el texto
    oscuro del botón relleno: la luz blanca lo borraría; ahí alumbra su lente. */
