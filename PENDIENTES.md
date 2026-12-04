@@ -15,11 +15,8 @@ Revisado el 4 de diciembre de 2026.
 
 ## Posicionamiento en Google (SEO)
 
-- [ ] `robots.txt` en la raíz.
-- [ ] `sitemap.xml` con la portada y «Sobre mí».
-- [ ] Decidir si la guía de estilos (`/guia/`) debe salir en Google o llevar `noindex`.
-- [ ] Datos estructurados (`schema.org/Person`) en la portada.
-- [ ] Dar de alta la web en Google Search Console.
+- [ ] Dar de alta la web en Google Search Console y enviar `https://rafaroman.com/sitemap.xml`
+      (lo hace Rafa con su cuenta de Google).
 
 ## Detalles
 

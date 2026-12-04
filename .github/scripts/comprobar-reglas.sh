@@ -6,8 +6,9 @@ fallos=0
 fallo() { echo "✗ $1"; fallos=$((fallos + 1)); }
 
 # 1. Nada de estilos ni scripts dentro del HTML
+#    (los datos estructurados JSON-LD no son código y sí se permiten)
 if grep -rnE '\sstyle=|<style|\son[a-z]+=' --include=*.html . \
-  || grep -rnE '<script(\s[^>]*)?>' --include=*.html . | grep -v 'src=' ; then
+  || grep -rnE '<script(\s[^>]*)?>' --include=*.html . | grep -vE 'src=|type="application/ld\+json"' ; then
   fallo "Hay estilos o scripts dentro del HTML (style=, <style>, on...=, <script> con código)."
 fi
 
