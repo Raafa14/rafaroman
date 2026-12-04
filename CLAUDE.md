@@ -24,6 +24,7 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 - Prohibido `<style>` dentro del HTML y atributos `style="..."`.
 - Prohibido `<script>` con código dentro del HTML y atributos `onclick` y similares.
   El HTML solo enlaza: `<link rel="stylesheet" href="...">` y `<script type="module" src="...">`.
+  Excepción: `<script type="application/ld+json">` con los datos estructurados para Google (son datos, no código).
 - Si hace falta un valor por elemento (un color, un tamaño), se usa una clase o un atributo
   `data-*` y la regla vive en el CSS.
 - JS solo cambia estado (clases, atributos, `hidden`, animaciones con la Web Animations API);
@@ -37,13 +38,15 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 ```
 DESIGN.md             resumen del sistema de diseño (colores, tipos, movimiento, efectos, referencias)
 PENDIENTES.md         lo que falta en la web
-index.html            portada: saludo, agujero negro y proyectos
+index.html            portada: saludo, agujero negro y proyectos (lleva los datos estructurados Person)
+robots.txt            permite rastrear todo y señala el sitemap
+sitemap.xml           páginas que Google debe conocer (portada y «Sobre mí»); añade aquí cada página nueva
 favicon.svg           icono del sitio
 img/og-rafaroman.jpg  tarjeta al compartir el enlace (Open Graph, 2400×1260, JPG por compatibilidad con WhatsApp)
 img/cv-rafael-roman-nieto.webp  la hoja del CV que se ve en el visor de «Sobre mí»
 cv/rafael-roman-nieto-cv.pdf    el CV en PDF (A4) que se descarga; si cambia, rehaz también la imagen WebP
 sobre-mi/index.html   «Sobre mí»: presentación, currículum, herramientas, lenguajes, IA y fuertes
-guia/index.html       guía de estilos viva, con la maqueta de la portada
+guia/index.html       guía de estilos viva, con la maqueta de la portada (noindex: no sale en Google)
 css/tokens.css        tokens de diseño: ÚNICA fuente de color, tipo, espacio y movimiento
 css/componentes.css   base y componentes reutilizables
 css/portada.css       estilos solo de la portada

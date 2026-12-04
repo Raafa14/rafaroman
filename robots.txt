@@ -1,0 +1,6 @@
+# Todas las páginas se pueden rastrear. La guía de estilos lleva noindex en su HTML
+# (no se bloquea aquí: Google tiene que poder leerla para ver ese noindex).
+User-agent: *
+Allow: /
+
+Sitemap: https://rafaroman.com/sitemap.xml
