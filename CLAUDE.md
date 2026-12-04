@@ -35,6 +35,8 @@ HTML, CSS y JS siempre en archivos distintos, para que todo esté ordenado y hay
 ## Estructura
 
 ```
+DESIGN.md             resumen del sistema de diseño (colores, tipos, movimiento, efectos, referencias)
+PENDIENTES.md         lo que falta en la web
 index.html            portada: saludo, agujero negro y proyectos
 favicon.svg           icono del sitio
 img/og-rafaroman.jpg  tarjeta al compartir el enlace (Open Graph, 2400×1260, JPG por compatibilidad con WhatsApp)
