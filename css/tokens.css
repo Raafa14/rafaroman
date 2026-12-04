@@ -169,14 +169,15 @@
   --m-estela: 450ms;   /* lo que tarda en apagarse la cola de la estela del ratón */
   --m-onda: 700ms;      /* onda gravitatoria al pulsar */
   --m-onda-expansiva: 2.4s; /* aros que se abren por el fondo al colapsar el agujero */
-  --m-cruzar-pagina: 450ms; /* cambiar de página: lo que tarda una página en caer al agujero y otro tanto la nueva en salir */
+  --m-cruzar-pagina: 350ms; /* cambiar de página: fundido suave entre la página que se va y la nueva */
   --m-latido: 2.4s;     /* punto que late en la insignia de estudios */
 
   --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);     /* general: rápido al inicio, suave al final */
   --ease-gravedad: cubic-bezier(0.55, 0, 0.9, 0.3);  /* caída: lento al inicio, acelera hacia el centro */
   --ease-emerger: cubic-bezier(0.16, 1, 0.3, 1);     /* salir del otro lado */
-  --giro-caida: 35deg;            /* lo que gira una página mientras cae al agujero al cambiar de página */
-  --desenfoque-caida: blur(6px);  /* lo borrosa que se ve una página en el fondo del agujero */
+  --escala-pagina-sale: 0.97;     /* cambiar de página: la que se va se aleja un poco */
+  --escala-pagina-entra: 1.03;    /* cambiar de página: la nueva llega desde un poco más cerca */
+  --desenfoque-pagina: blur(4px); /* cambiar de página: lo borrosa que está una página al irse o llegar */
 }
 
 /* ── Temas de color ────────────────────────────────────────
