@@ -29,10 +29,7 @@ sin npm ni compilación) publicada en GitHub Pages desde `main` en rafaroman.com
 ## Flujo y Git
 1. Trabaja en una rama, nunca en `main`. Commits pequeños en español: `feat:`, `fix:`, `estilo:`, `docs:`, `refactor:`.
 2. Vista previa: publica la web y la guía como Artifact para que Rafa las vea sin desplegar.
-3. **Cambio pequeño** (corrige o ajusta algo existente, sin archivos ni secciones nuevas, sin tocar el
-   diseño ni el viaje, menos de ~30 líneas y comprobaciones en verde): se sube y se fusiona solo; avisa
-   a Rafa en una línea.
-4. **Cambio mediano o grande** (o si dudas): pregunta «¿Lo subo a GitHub?» y luego «¿Lo fusiono?»,
+3. Todo cambio, aunque sea pequeño o solo de docs: pregunta «¿Lo subo a GitHub?» y luego «¿Lo fusiono?»,
    cada vez con una tarjeta de decisión Sí / No, nunca solo en texto. Nada llega a `main` sin ese sí.
-5. Antes de fusionar: `/code-review` y `/security-review` sobre el diff (arregla lo que salga), Actions en
+4. Antes de fusionar: `/code-review` y `/security-review` sobre el diff (arregla lo que salga), Actions en
    verde, y una línea en el PR con lo que dijo cada revisión.
