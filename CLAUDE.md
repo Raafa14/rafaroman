@@ -56,6 +56,7 @@ js/movimiento.js      preferencia de animación (sistema + selector Animada / Es
 js/tema.js            color de la web: morado (principal), rojo o naranja; se mantiene entre páginas, al recargar, morado
 js/agujero-negro.js   estrellas, agujero 2D de respaldo y transición «Cruzar el horizonte»
 js/agujero-webgl.js   agujero negro en WebGL: trazado de la luz curvada por la gravedad
+js/rendimiento.js     niveles de calidad del agujero y las estrellas según lo que aguante el equipo
 js/idioma.js          textos ES/EN y selector de idioma
 js/efectos.js         efecto «Órbita»: onda al pulsar, lente de las tarjetas, agujero que se agita
 js/contacto.js        diálogo del formulario de contacto y envío a Web3Forms
@@ -170,6 +171,9 @@ propios, su `css/<pagina>.css`. Lo reutilizable va a `componentes.css`.
 7. Rendimiento:
    - Imágenes en WebP y con `width`/`height` para que la página no salte al cargar.
    - Como mucho un lienzo WebGL dibujando a la vez (el agujero de la portada o el del viaje).
+   - Los lienzos animados leen `calidad()` de `js/rendimiento.js` (resolución y tope de 30 fps)
+     y escuchan el evento `calidad`. El agujero mide su ritmo y baja de nivel solo si va lento.
+     Para probar un nivel: `localStorage.setItem("rr-calidad", "3:" + Date.now())` (0 completo, 3 ligero).
    - Nada de librerías nuevas sin el visto bueno de Rafa.
    - Siempre que se pueda, probar en un móvil real: el agujero negro gasta mucha GPU.
 8. Accesibilidad: foco visible en todo, objetivos de 44 px, contraste AA y `aria-hidden` en lo decorativo.
