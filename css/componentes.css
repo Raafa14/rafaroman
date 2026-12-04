@@ -707,7 +707,11 @@ html:has(.dialogo[open]) { overflow: hidden; }
 }
 @keyframes fundido-salida { to { opacity: 0; } }
 @keyframes fundido-entrada { from { opacity: 0; } }
+/* Animación apagada: fundido corto. Manda el selector Animada / Estática; si aún no se
+   ha leído (la transición empieza antes que el JS), manda el sistema. */
+html[data-movimiento="off"]::view-transition-old(root) { animation: fundido-salida var(--m-rapido) linear both; }
+html[data-movimiento="off"]::view-transition-new(root) { animation: fundido-entrada var(--m-rapido) linear both; }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root) { animation: fundido-salida var(--m-rapido) linear both; }
-  ::view-transition-new(root) { animation: fundido-entrada var(--m-rapido) linear both; }
+  html:not([data-movimiento="on"])::view-transition-old(root) { animation: fundido-salida var(--m-rapido) linear both; }
+  html:not([data-movimiento="on"])::view-transition-new(root) { animation: fundido-entrada var(--m-rapido) linear both; }
 }
