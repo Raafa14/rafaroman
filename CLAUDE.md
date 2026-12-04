@@ -62,6 +62,7 @@ js/contacto.js        diálogo del formulario de contacto y envío a Web3Forms
 js/visor-cv.js        visor del CV: sale de «Ver mi CV» con la hoja en un marco de cristal
 js/estela.js          estela de luz que deja el ratón al moverse
 js/luz-texto.js       foco de luz que alumbra las letras bajo el ratón
+js/transicion-paginas.js  «Caer al agujero» al cambiar entre portada y «Sobre mí»
 js/analitica.js       carga Umami (analítica sin cookies) solo en rafaroman.com
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
