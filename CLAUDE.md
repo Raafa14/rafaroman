@@ -68,6 +68,7 @@ js/analitica.js       carga Umami (analítica sin cookies) solo en rafaroman.com
 js/portada.js         arranque de la portada (viaje, historial, idioma)
 js/guia.js            arranque de la página de la guía
 js/sobre-mi.js        arranque de la página «Sobre mí»
+.claude/settings.json               archivos que Claude no lee, para ahorrar tokens (`.claudeignore` no funciona: las reglas van aquí)
 .github/workflows/calidad.yml       comprobaciones automáticas en cada PR
 .github/scripts/comprobar-reglas.sh reglas de este archivo que se pueden comprobar con grep
 .htmlvalidate.json    configuración del validador de HTML
