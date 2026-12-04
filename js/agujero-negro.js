@@ -13,8 +13,9 @@
  * Con el movimiento desactivado, todo esto es un fundido corto.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261203w";
-import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261203w";
+import { movimientoActivo } from "./movimiento.js?v=20261204b";
+import { AgujeroWebGL, ViajeWebGL } from "./agujero-webgl.js?v=20261204b";
+import { calidad, bajarCalidad, NIVEL_MINIMO, tocaDibujar } from "./rendimiento.js?v=20261204b";
 
 const leerToken = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 /* duración de un token en ms: acepta «700ms» y «2.4s» */
@@ -51,13 +52,16 @@ export class Estrellas {
     document.addEventListener("tema", () => { this.lila = aRgb(leerToken("--c-lila-claro") || "#d9ccff"); });
     new ResizeObserver(() => this.medir()).observe(lienzo);
     document.addEventListener("movimiento", () => this.arrancar());
+    document.addEventListener("calidad", () => this.medir());
+    document.addEventListener("visibilitychange", () => this.arrancar());
     this.medir();
   }
 
   medir() {
     const r = this.lienzo.getBoundingClientRect();
     if (!r.width) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    /* en equipos lentos, menos píxeles: las estrellas son puntos y se siguen viendo igual */
+    const dpr = Math.min(window.devicePixelRatio || 1, calidad().resolucion < 1 ? 1.25 : 2);
     this.w = r.width;
     this.h = r.height;
     this.lienzo.width = Math.round(r.width * dpr);
@@ -118,13 +122,17 @@ export class Estrellas {
     if (this.bucle) return;
     const animar = movimientoActivo() || this.modo !== "reposo";
     if (!animar) { this.dibujar(0); return; }
+    if (document.hidden) return;   /* pestaña oculta: nada que ver; vuelve con visibilitychange */
     let anterior = performance.now();
     const paso = (t) => {
+      /* en reposo respeta el tope de fps del equipo; durante el viaje, todos los fotogramas */
+      if (this.modo === "reposo" && !tocaDibujar(t, anterior)) { this.bucle = requestAnimationFrame(paso); return; }
       const dt = Math.min((t - anterior) / 1000, 0.05);
       anterior = t;
       this.actualizar(t, dt);
       this.dibujar(t);
-      if (movimientoActivo() || this.modo !== "reposo") this.bucle = requestAnimationFrame(paso);
+      if (document.hidden) this.bucle = null;
+      else if (movimientoActivo() || this.modo !== "reposo") this.bucle = requestAnimationFrame(paso);
       else this.bucle = null;
     };
     this.bucle = requestAnimationFrame(paso);
@@ -263,6 +271,8 @@ export class AgujeroNegro {
     });
     elemento.addEventListener("acelerar", (e) => { this.objetivo = e.detail; this.arrancar(); });
     document.addEventListener("movimiento", () => this.arrancar());
+    document.addEventListener("calidad", () => { this.W = 0; this.medir(); });
+    document.addEventListener("visibilitychange", () => this.arrancar());
     new ResizeObserver(() => this.medir()).observe(elemento);
     new IntersectionObserver(([entrada]) => {
       this.visible = entrada.isIntersecting;
@@ -304,7 +314,7 @@ export class AgujeroNegro {
   medir() {
     const ancho = this.el.offsetWidth;
     if (!ancho) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2) * Math.max(calidad().resolucion, 0.6);
     const W = Math.round(ancho * dpr);
     if (W === this.W) return;
     this.W = W;
@@ -411,15 +421,16 @@ export class AgujeroNegro {
 
   arrancar() {
     if (this.bucle) return;
-    if (!movimientoActivo() || !this.visible) { this.dibujar(); return; }
+    if (!movimientoActivo() || !this.visible || document.hidden) { this.dibujar(); return; }
     let anterior = performance.now();
     const paso = (t) => {
-      const dt = Math.min((t - anterior) / 1000, 0.05);
+      if (!tocaDibujar(t, anterior)) { this.bucle = requestAnimationFrame(paso); return; }
+      const dt = Math.min((t - anterior) / 1000, 0.1);
       anterior = t;
       this.velocidad += (this.objetivo - this.velocidad) * Math.min(1, dt * 3);
       this.fase += dt * this.velocidad;
       this.dibujar();
-      if (movimientoActivo() && this.visible) this.bucle = requestAnimationFrame(paso);
+      if (movimientoActivo() && this.visible && !document.hidden) this.bucle = requestAnimationFrame(paso);
       else this.bucle = null;
     };
     this.bucle = requestAnimationFrame(paso);
@@ -505,6 +516,7 @@ let gpuLenta = (() => {
 })();
 
 export function crearAgujero(elemento) {
+  if (gpuLenta) bajarCalidad(NIVEL_MINIMO);   /* ya se sabe que este equipo va justo */
   const gl = gpuLenta ? null : AgujeroWebGL.crear(elemento);
   if (!gl) return new AgujeroNegro(elemento);
   gl.lienzo.classList.add("agujero__lienzo--amplio");
@@ -513,6 +525,7 @@ export function crearAgujero(elemento) {
   let actual = gl;
   gl.alIrLento = () => {
     gpuLenta = true;
+    bajarCalidad(NIVEL_MINIMO);   /* el 2D que lo sustituye también va ligero (30 fps) */
     try { localStorage.setItem(CLAVE_GPU, String(Date.now())); } catch { /* sin almacenamiento: solo esta visita */ }
     gl.retirar();
     /* un lienzo con contexto WebGL no admite 2D: se cambia por uno nuevo */
