@@ -4,19 +4,21 @@
  * Las secciones aparecen con un fundido al entrar en pantalla (data-aparece → .aparecida).
  */
 
-import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261203w";
-import { iniciarTema } from "./tema.js?v=20261203w";
-import { Estrellas } from "./agujero-negro.js?v=20261203w";
-import { iniciarIdioma } from "./idioma.js?v=20261203w";
-import { iniciarEfectos } from "./efectos.js?v=20261203w";
-import { iniciarEstela } from "./estela.js?v=20261203w";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203w";
-import { iniciarContacto } from "./contacto.js?v=20261203w";
-import { iniciarVisorCv } from "./visor-cv.js?v=20261203w";
-import { iniciarAnalitica } from "./analitica.js?v=20261203w";
+import { iniciarMovimiento, movimientoActivo } from "./movimiento.js?v=20261204a";
+import { iniciarTema } from "./tema.js?v=20261204a";
+import { Estrellas } from "./agujero-negro.js?v=20261204a";
+import { iniciarIdioma } from "./idioma.js?v=20261204a";
+import { iniciarEfectos } from "./efectos.js?v=20261204a";
+import { iniciarEstela } from "./estela.js?v=20261204a";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261204a";
+import { iniciarContacto } from "./contacto.js?v=20261204a";
+import { iniciarVisorCv } from "./visor-cv.js?v=20261204a";
+import { iniciarAnalitica } from "./analitica.js?v=20261204a";
+import { iniciarTransicionPaginas } from "./transicion-paginas.js?v=20261204a";
 
 iniciarMovimiento();
 iniciarTema();
+iniciarTransicionPaginas();
 iniciarAnalitica();
 iniciarIdioma(document.documentElement, true);
 new Estrellas(document.querySelector(".escena__estrellas"));

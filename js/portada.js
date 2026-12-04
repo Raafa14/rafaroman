@@ -5,15 +5,16 @@
  * y el botón Atrás del navegador hace el viaje de vuelta.
  */
 
-import { iniciarMovimiento } from "./movimiento.js?v=20261203w";
-import { iniciarTema } from "./tema.js?v=20261203w";
-import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261203w";
-import { iniciarIdioma } from "./idioma.js?v=20261203w";
-import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261203w";
-import { iniciarContacto } from "./contacto.js?v=20261203w";
-import { iniciarEstela } from "./estela.js?v=20261203w";
-import { iniciarLuzTexto } from "./luz-texto.js?v=20261203w";
-import { iniciarAnalitica } from "./analitica.js?v=20261203w";
+import { iniciarMovimiento } from "./movimiento.js?v=20261204a";
+import { iniciarTema } from "./tema.js?v=20261204a";
+import { Estrellas, crearAgujero, crearViaje } from "./agujero-negro.js?v=20261204a";
+import { iniciarIdioma } from "./idioma.js?v=20261204a";
+import { iniciarEfectos, agitarAlApuntar } from "./efectos.js?v=20261204a";
+import { iniciarContacto } from "./contacto.js?v=20261204a";
+import { iniciarEstela } from "./estela.js?v=20261204a";
+import { iniciarLuzTexto } from "./luz-texto.js?v=20261204a";
+import { iniciarAnalitica } from "./analitica.js?v=20261204a";
+import { iniciarTransicionPaginas } from "./transicion-paginas.js?v=20261204a";
 
 const escena = document.getElementById("escena");
 const portada = document.getElementById("portada");
@@ -32,6 +33,8 @@ iniciarMovimiento();
 iniciarTema();
 iniciarAnalitica();
 iniciarIdioma(document.documentElement, true);
+
+iniciarTransicionPaginas(portada.querySelector(".agujero"));
 
 const motor = crearAgujero(portada.querySelector(".agujero"));
 

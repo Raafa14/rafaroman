@@ -133,3 +133,6 @@ html:not(.con-js) #proyectos:not(:target) { display: none; }
 .rejilla-proyectos:has(> :last-child:nth-child(6)) { --n: 6; }
 .rejilla-proyectos:has(> :last-child:nth-child(7)) { --n: 7; }
 .rejilla-proyectos:has(> :last-child:nth-child(8)) { --n: 8; }
+
+/* Cambiar de página cayendo al agujero (ver «Cambiar de página» en componentes.css) */
+@view-transition { navigation: auto; }
