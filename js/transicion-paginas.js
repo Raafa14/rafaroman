@@ -1,13 +1,13 @@
 /*
- * «Caer al agujero» al cambiar de página (View Transitions entre documentos).
- * El aspecto vive en css/componentes.css; aquí solo se decide desde dónde:
- * la página que se va cae al agujero de la portada y la nueva sale de él.
+ * Fundido suave al cambiar de página (View Transitions entre documentos).
+ * El aspecto vive en css/componentes.css; aquí solo se decide desde dónde
+ * se aleja y se acerca la página: desde el agujero de la portada.
  * · En la portada se mide el agujero en el momento (al salir y al llegar) y se guarda.
  * · En «Sobre mí», que no tiene agujero, se usa la posición guardada al salir de la portada.
  * Con la animación apagada (selector Estática o sistema), la transición se salta.
  */
 
-import { movimientoActivo } from "./movimiento.js?v=20261204b";
+import { movimientoActivo } from "./movimiento.js?v=20261204c";
 
 const CLAVE = "rr-origen-agujero";
 

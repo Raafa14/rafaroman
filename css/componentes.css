@@ -684,9 +684,10 @@ html:has(.dialogo[open]) { overflow: hidden; }
   }
 }
 
-/* ── Cambiar de página: «Caer al agujero» ─────────────────────
- * Al pasar entre la portada y «Sobre mí», la página que se va cae girando al agujero
- * de la portada y la nueva sale de él (View Transitions entre documentos). Cada página
+/* ── Cambiar de página: fundido suave ─────────────────────────
+ * Al pasar entre la portada y «Sobre mí», la página que se va se aleja un poco y se
+ * emborrona mientras la nueva se asienta (View Transitions entre documentos). Elegido
+ * por Rafa frente al giro hacia el agujero: discreto, el agujero ya luce en «Proyectos». Cada página
  * se apunta con @view-transition en su CSS. js/transicion-paginas.js pone --origen-x/y
  * en <html> con la posición del agujero y salta la transición con la animación apagada.
  * Navegadores sin soporte: cambio de página normal.
@@ -697,13 +698,13 @@ html:has(.dialogo[open]) { overflow: hidden; }
   transform-origin: var(--origen-x, 50%) var(--origen-y, 50%);
   mix-blend-mode: normal;
 }
-::view-transition-old(root) { animation: caer-al-agujero var(--m-cruzar-pagina) var(--ease-gravedad) both; }
-::view-transition-new(root) { animation: salir-del-agujero var(--m-cruzar-pagina) var(--ease-emerger) var(--m-cruzar-pagina) both; }
-@keyframes caer-al-agujero {
-  to { transform: scale(0) rotate(var(--giro-caida)); filter: var(--desenfoque-caida); opacity: 0; }
+::view-transition-old(root) { animation: pagina-sale var(--m-cruzar-pagina) var(--ease-salida) both; }
+::view-transition-new(root) { animation: pagina-entra var(--m-cruzar-pagina) var(--ease-salida) both; }
+@keyframes pagina-sale {
+  to { transform: scale(var(--escala-pagina-sale)); filter: var(--desenfoque-pagina); opacity: 0; }
 }
-@keyframes salir-del-agujero {
-  from { transform: scale(0) rotate(calc(var(--giro-caida) * -1)); filter: var(--desenfoque-caida); opacity: 0; }
+@keyframes pagina-entra {
+  from { transform: scale(var(--escala-pagina-entra)); filter: var(--desenfoque-pagina); opacity: 0; }
 }
 @keyframes fundido-salida { to { opacity: 0; } }
 @keyframes fundido-entrada { from { opacity: 0; } }
